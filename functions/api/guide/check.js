@@ -1,4 +1,4 @@
-import { json, noDb, adminRole, forbidden, ensureResidentTables, accessEmail } from "../../_lib.js";
+import { json, noDb, adminRole, forbidden, ensureResidentTables, accessEmail, accessService } from "../../_lib.js";
 import { FIELDS, LIMIT, clip } from "../guide.js";
 
 // POST /api/guide/check -> a weekly check is brought into the book.
@@ -24,16 +24,40 @@ import { FIELDS, LIMIT, clip } from "../guide.js";
 //     auto:     [ { place, field: "ratings" | "auto_updated", v } ],
 //     findings: [ { place, field, was, now } ],
 //     adds:     [ { name, record } ] }
+//
+// The check can also deliver itself (source/bring_in_check.py), so that no
+// person has to carry the file in. It comes through the Access lock on a
+// service token, and this route accepts exactly one: the token whose client
+// id is set as GUIDE_SERVICE_ID. That token can read the system's reading
+// here (GET) and bring a check in (POST), and has no role anywhere else.
+//
+// GET /api/guide/check -> { sys, names, weekly }: what a check is compared
+// against. names are the places the team added, by name only.
 const AUTO = ["ratings", "auto_updated"];
 const PLACE = /^[a-z0-9-]{1,80}$/;
+const isService = (request, env) => !!env.GUIDE_SERVICE_ID && accessService(request) === env.GUIDE_SERVICE_ID;
+
+export async function onRequestGet({ request, env }) {
+  const err = noDb(env); if (err) return err;
+  const role = await adminRole(request, env);
+  if (!isService(request, env) && (!role || role === "desk")) return forbidden();
+  await ensureResidentTables(env);
+  const sys = {};
+  for (const r of (await env.DB.prepare("SELECT place_id, field, v, at FROM guide_sys").all()).results)
+    (sys[r.place_id] = sys[r.place_id] || {})[r.field] = { v: r.v || "", at: r.at || "" };
+  const names = (await env.DB.prepare("SELECT place FROM guide_added").all()).results
+    .map(r => { try { return JSON.parse(r.place).name || ""; } catch (e) { return ""; } }).filter(Boolean);
+  const w = await env.DB.prepare("SELECT at, note FROM guide_runs WHERE kind='weekly' ORDER BY id DESC LIMIT 1").first();
+  return json({ sys, names, weekly: w ? { at: w.at, run: w.note || "" } : null });
+}
 
 export async function onRequestPost({ request, env }) {
   const err = noDb(env); if (err) return err;
-  const role = await adminRole(request, env);
-  if (!role || role === "desk") return forbidden();
+  const role = await adminRole(request, env), service = isService(request, env);
+  if (!service && (!role || role === "desk")) return forbidden();
   await ensureResidentTables(env);
   let b; try { b = await request.json(); } catch (e) { return json({ error: "That is not a check." }, 400); }
-  const by = (await accessEmail(request)) || env.DEV_ROLE || role;
+  const by = service ? "Weekly check" : (await accessEmail(request)) || env.DEV_ROLE || role;
   const at = new Date().toISOString();
   const run = clip(b.run, 40) || at.slice(0, 10);
   const stmts = [];

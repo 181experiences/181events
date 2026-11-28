@@ -390,6 +390,18 @@ export async function accessEmail(request) {
   return payload && typeof payload.email === "string" ? payload.email.toLowerCase().trim() : "";
 }
 
+// A machine admitted by the Access lock with a service token carries no
+// email; its login token names the token instead (common_name = its client
+// id). Only the real domain is trusted for this, where Access stands in front
+// of every /api request. A route that accepts a service names the one id it
+// accepts; everywhere else a service has no role at all.
+export function accessService(request) {
+  if (new URL(request.url).hostname.endsWith(".pages.dev")) return "";
+  const jwt = request.headers.get("cf-access-jwt-assertion") || "";
+  const payload = jwt ? b64urlJson(jwt.split(".")[1] || "") : null;
+  return payload && !payload.email && typeof payload.common_name === "string" ? payload.common_name.trim() : "";
+}
+
 export async function adminRole(request, env) {
   const email = await accessEmail(request);
   if (!email) return env.DEV_ROLE || null;   // DEV_ROLE is the local dev server's stand-in

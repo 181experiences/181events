@@ -358,6 +358,35 @@ date of the last weekly check. More than ten days without one and it reads
 "No weekly check since ..." in red: if the research ever stops arriving, the
 silence shows, and the website look and the desk's calls carry on regardless.
 
+### The check delivers itself
+
+So that nobody has to carry the weekly file in by hand, the check ends by
+running `source/bring_in_check.py <its guide_places.proposed.json>`. The
+script does what Bring in a weekly check does: compares the file with the
+system's reading (`GET /api/guide/check`) and hands over the difference
+(`POST /api/guide/check`). Findings still wait on the cards for a person.
+
+The admin sits behind the Access lock, so the script needs a key of its own.
+Set up once, by whoever administers Cloudflare (menu names may differ a
+little):
+
+1. **Zero Trust, Access, Service Auth, Create Service Token.** Name it
+   "Black Book weekly check". Copy the Client ID and the Client Secret; the
+   secret is shown once.
+2. **Zero Trust, Access, Applications, "181 admin", Policies, Add a policy.**
+   Action **Service Auth**, include **Service Token**, choose that token.
+3. **Pages project, Settings, Environment variables (Production):** add
+   `GUIDE_SERVICE_ID` with the Client ID as its value, then redeploy.
+4. **On the computer that runs the check,** create the file
+   `.181residents\blackbook-key.json` in the user's home folder:
+   `{"id": "<Client ID>", "secret": "<Client Secret>"}`. It never goes in
+   the repository.
+
+The site accepts that one token on `/api/guide/check` only; on every other
+address it has no role and is refused. To retire it, delete the token in
+Zero Trust. Without a key on the computer the script says so and stops, and
+the file is brought in by hand as above.
+
 `source/guide_places.json` is now the book's starting point, not its living
 copy. It can still be replaced in a build; a reading in the database older
 than the file's own date for that place gives way to the file.

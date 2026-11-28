@@ -1028,6 +1028,13 @@ class H(SimpleHTTPRequestHandler):
         if p.path == "/api/analytics":
             days = max(1, min(90, int((q.get("days") or ["30"])[0])))
             return self._json(sample_analytics(days))
+        if p.path == "/api/guide/check":
+            # Mirrors functions/api/guide/check.js GET: what a check is compared against.
+            if self._role() == "desk": return self._json({"error": "forbidden"}, 403)
+            w = next((r for r in reversed(load_store("guide_runs", [])) if r["kind"] == "weekly"), None)
+            return self._json({"sys": load_store("guide_sys", {}),
+                               "names": [a["place"]["name"] for a in load_store("guide_added", [])],
+                               "weekly": dict(at=w["at"], run=w.get("note") or "") if w else None})
         if p.path == "/api/guide":
             log = [dict(place=h["label"], at=h["at"], who=h["who"], action=h["action"], changes=h.get("changes"))
                    for h in reversed(load_store("changelog", [])) if h["kind"] == "guide"][:2000]
