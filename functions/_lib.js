@@ -152,6 +152,32 @@ export const RESIDENT_TABLES = [
     place_id TEXT PRIMARY KEY, place TEXT NOT NULL, added TEXT, added_by TEXT,
     removed TEXT, removed_by TEXT
   )`,
+  // The Black Book keeps itself, without a change to the site's code:
+  //   guide_sys        the system's own reading, laid over the file field by
+  //                    field: what a person took from a check, plus the facts
+  //                    the system owns outright (ratings, the checked-on date)
+  //   guide_proposals  what a check found that a person has yet to settle,
+  //                    and the notices the website look raises (field _down,
+  //                    _page, _phone, _closing), and suggested places (_add)
+  //   guide_runs       each check brought in and each look at the websites
+  //   guide_sites      the print of each place's website from the last look
+  `CREATE TABLE IF NOT EXISTS guide_sys (
+    place_id TEXT NOT NULL, field TEXT NOT NULL, v TEXT, at TEXT,
+    PRIMARY KEY (place_id, field)
+  )`,
+  `CREATE TABLE IF NOT EXISTS guide_proposals (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, place_id TEXT NOT NULL, field TEXT NOT NULL,
+    was TEXT, now TEXT, run TEXT, at TEXT, status TEXT NOT NULL DEFAULT 'open',
+    settled_at TEXT, settled_by TEXT
+  )`,
+  `CREATE TABLE IF NOT EXISTS guide_runs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, at TEXT NOT NULL,
+    by TEXT, checked INTEGER, found INTEGER, note TEXT
+  )`,
+  `CREATE TABLE IF NOT EXISTS guide_sites (
+    place_id TEXT PRIMARY KEY, checked_at TEXT, status TEXT, print TEXT,
+    phone_seen INTEGER, closing INTEGER, fails INTEGER NOT NULL DEFAULT 0
+  )`,
   `CREATE TABLE IF NOT EXISTS notes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     resident_id INTEGER NOT NULL,
@@ -421,6 +447,10 @@ let tablesEnsured = false;
 export async function ensureResidentTables(env) {
   if (tablesEnsured) return;
   await env.DB.batch(RESIDENT_TABLES.map(s => env.DB.prepare(s)));
+  // A place from the file taken out of the book by the team (a closure): the
+  // stamp hides it; Restore clears it.
+  try { await env.DB.prepare("ALTER TABLE guide_notes ADD COLUMN removed TEXT").run(); } catch (e) {}
+  try { await env.DB.prepare("ALTER TABLE guide_notes ADD COLUMN removed_by TEXT").run(); } catch (e) {}
   try { await env.DB.prepare("ALTER TABLE residents ADD COLUMN feed_token TEXT").run(); } catch (e) {}
   // When a calendar app last fetched this resident's own RSVP feed, and which
   // family of app. It lets their pages say "already on its way to your

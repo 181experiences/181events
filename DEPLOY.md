@@ -292,8 +292,8 @@ can say when it last spoke:
 - **The house**: our connection there (a name, a number, a note), same table.
 
 Every write goes through `PUT /api/guide/<place id>` (actions `edit`,
-`verify`, `resolve`, `connection`), `POST /api/guide` (a place added) or
-`DELETE /api/guide/<place id>` (a team place removed), and lands in `change_log` with kind
+`verify`, `resolve`, `connection`, `settle`, `seen`, `restore`), `POST /api/guide`
+(a place added) or `DELETE /api/guide/<place id>` (a place taken out), and lands in `change_log` with kind
 `guide`. A listing's History merges those rows with the file's own `history`,
 so it reads as one record: who or System, the date and time, and what changed.
 
@@ -320,8 +320,47 @@ own pages count as a source (Google's results panel or Maps page, Yelp's own
 listing); a number from an aggregator is never entered. The team cannot edit
 them; the weekly check refreshes them.
 
-Applying a weekly check: copy its `guide_places.proposed.json` over
-`source/guide_places.json`, rebuild, commit, and push on the owner's word.
+### The book keeps itself
+
+Nothing about keeping the book current needs a change to the site's code, a
+push, or any one person. Three things do the work, in the database:
+
+- **The website look.** When anyone opens the Black Book and the last look is
+  a week old, the page has the site look at every restaurant's own website, a
+  few at a time (`POST /api/guide/sites`). No assistant, no outside service.
+  It keeps a short print of each site (the phone numbers and clock times on
+  it, table `guide_sites`) and compares it with last week's. It raises a
+  notice on the card when the print changed, when the site did not answer on
+  two looks running, when the card's phone number was on the site and no
+  longer is, or when the site speaks of closing. The first look only takes
+  the print. A site that refuses automated readers is marked blocked and left
+  alone. "Look at the websites now", under the heading, runs one by hand.
+- **A weekly check, brought in.** The careful reading (hours, how to book,
+  the Michelin lists, the ratings) is research done outside the site; it
+  produces `guide_places.proposed.json`, the whole book as the check found
+  it. Anyone signed in as owner or staff opens Services > Black Book, chooses
+  **Bring in a weekly check**, and picks that file (`POST /api/guide/check`).
+  Ratings and the "automatically updated on" date apply at once. Everything a
+  resident could be told waits on its card as a finding (`guide_proposals`)
+  until a person presses Take or Keep the card as it is; taken values become
+  the system's reading (`guide_sys`), laid over the file. A place the book
+  does not hold waits as a suggestion; Add it opens the form filled in, and
+  the person sets the dot. A file older than the book is refused, and the
+  same file brought in twice changes nothing.
+- **The desk's own calls.** "To settle" gathers every card with something
+  waiting. "Due for a call" lists the places nobody has verified by phone in
+  sixty days, longest first. A closed restaurant is taken out with Remove
+  from the book (inside Edit, any tier) and can be restored from the line
+  under the heading.
+
+The line under the heading says when the websites were last looked at and the
+date of the last weekly check. More than ten days without one and it reads
+"No weekly check since ..." in red: if the research ever stops arriving, the
+silence shows, and the website look and the desk's calls carry on regardless.
+
+`source/guide_places.json` is now the book's starting point, not its living
+copy. It can still be replaced in a build; a reading in the database older
+than the file's own date for that place gives way to the file.
 
 The map is our own drawing, not a map service. `source/guide_map.json` holds
 two line drawings (about 1.3 miles around the tower, and the whole city) made

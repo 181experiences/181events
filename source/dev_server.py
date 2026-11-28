@@ -783,6 +783,41 @@ def log_change(role, kind, ref_id, label, action, changes=None):
                      changes=changes if changes else None))
     save_store("changelog", rows)
 
+# ---- the Black Book keeping itself; mirrors functions/api/guide/sites.js
+def guide_read_page(html):
+    ld = " ".join(re.findall(r"<script[^>]*application/ld\+json[^>]*>[\s\S]*?</script>", html, re.I))
+    ld = re.sub(r"<[^>]+>", " ", ld)
+    tel = " ".join(re.findall(r"""href=["']tel:[^"']+""", html, re.I))
+    text = re.sub(r"<script[\s\S]*?</script>", " ", html, flags=re.I)
+    text = re.sub(r"<style[\s\S]*?</style>", " ", text, flags=re.I)
+    text = re.sub(r"<[^>]+>", " ", text) + " " + ld + " " + tel
+    text = re.sub(r"\s+", " ", text.replace("&nbsp;", " ").replace("&#160;", " ").replace("&amp;", "&"))
+    phones = {re.sub(r"\D", "", m)[-10:] for m in re.findall(r"(?:\+?1[\s.\-]?)?\(?\b\d{3}\)?[\s.\-]?\d{3}[\s.\-]\d{4}\b", text)}
+    phones |= {re.sub(r"\D", "", m)[-10:] for m in re.findall(r"\d[\d\s.\-()]{8,}\d", tel)}
+    times = {re.sub(r"[\s.]", "", m.lower()) for m in re.findall(r"\b\d{1,2}(?::\d{2})?\s?(?:a\.?m\.?|p\.?m\.?)(?![a-z])", text, re.I)}
+    times |= set(re.findall(r'"(?:opens|closes)"\s*:\s*"(\d{1,2}:\d{2})', ld))
+    for m in re.findall(r'"openingHours"\s*:\s*(\[[^\]]*\]|"[^"]*")', ld): times |= set(re.findall(r"\d{1,2}:\d{2}", m))
+    closing = bool(re.search(r"permanently closed|closed permanently|closed for good|we have closed|has closed its doors|closing our doors|our (?:last|final) (?:day|night|service)|final (?:day|night) of service", text, re.I))
+    return phones, times, closing
+
+def guide_look(url):
+    import urllib.request, urllib.error
+    try:
+        rq = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; site-check/1.0)", "Accept": "text/html,*/*"})
+        with urllib.request.urlopen(rq, timeout=9) as r:
+            return ("ok",) + guide_read_page(r.read(700000).decode("utf-8", "replace"))
+    except urllib.error.HTTPError as e:
+        return ("blocked" if e.code in (401, 403, 406, 429, 451, 503) else "down", set(), set(), False)
+    except Exception:
+        return ("down", set(), set(), False)
+
+def guide_raise(props, place, field, was, now, run, at):
+    for o in props:
+        if o["place"] == place and o["field"] == field and o["status"] == "open":
+            o["status"] = "superseded"; o["settled_at"] = at
+    props.append(dict(id=max([o["id"] for o in props] or [0]) + 1, place=place, field=field, was=was, now=now,
+                      run=run, at=at, status="open", settled_at=None, settled_by=None))
+
 def feed_agent(ua):
     ua = ua or ""
     if re.search(r"Google-Calendar-Importer", ua, re.I): return "Google"
@@ -996,8 +1031,18 @@ class H(SimpleHTTPRequestHandler):
         if p.path == "/api/guide":
             log = [dict(place=h["label"], at=h["at"], who=h["who"], action=h["action"], changes=h.get("changes"))
                    for h in reversed(load_store("changelog", [])) if h["kind"] == "guide"][:2000]
+            runs = load_store("guide_runs", [])
+            last = lambda kind: next((dict(at=r["at"], by=r.get("by") or "", checked=r.get("checked") or 0, found=r.get("found") or 0, note=r.get("note") or "")
+                                      for r in reversed(runs) if r["kind"] == kind and r.get("note") != "running"), None)
             return self._json({"notes": load_store("guide", {}), "log": log,
-                               "added": [a["place"] for a in load_store("guide_added", []) if not a.get("removed")]})
+                               "added": [a["place"] for a in load_store("guide_added", []) if not a.get("removed")],
+                               "sys": load_store("guide_sys", {}),
+                               "props": [dict(id=o["id"], place=o["place"], field=o["field"], was=o.get("was") or "", now=o.get("now") or "",
+                                              run=o.get("run") or "", at=o.get("at") or "")
+                                         for o in load_store("guide_props", []) if o["status"] == "open"],
+                               "runs": {"weekly": last("weekly"), "site": last("site")},
+                               "sites": {k: dict(at=v.get("checked_at") or "", status=v.get("status") or "")
+                                         for k, v in load_store("guide_sites", {}).items()}})
         if p.path == "/api/feeds":
             if self._role() == "desk": return self._json({"error": "forbidden"}, 403)
             since = (datetime.date.today() - datetime.timedelta(days=13)).isoformat()
@@ -1290,6 +1335,91 @@ class H(SimpleHTTPRequestHandler):
         ip = self.client_address[0]
 
         # ---- admin api
+        # The Black Book: a weekly check is brought in. Mirrors functions/api/guide/check.js.
+        if p.path == "/api/guide/check":
+            if self._role() == "desk": return self._json({"error": "forbidden"}, 403)
+            b = self._body_json(); at = now_iso(); run = str(b.get("run") or at[:10])[:40]
+            limit = dict(description=700, desk_note=400, hours_note=300, book_url=400, website=300)
+            fields = ["name", "cuisines", "neighborhood", "address", "phone", "website", "email", "book_how", "book_url",
+                      "price", "michelin", "description", "hours_note", "desk_note"] + ["hours_" + d for d in "mon tue wed thu fri sat sun".split()]
+            ok_id = lambda s: bool(re.fullmatch(r"[a-z0-9-]{1,80}", s or ""))
+            sysl = load_store("guide_sys", {}); auto = 0
+            for a in (b.get("auto") or [])[:400]:
+                if ok_id(a.get("place")) and a.get("field") in ("ratings", "auto_updated"):
+                    sysl.setdefault(a["place"], {})[a["field"]] = dict(v=str(a.get("v") or "")[:400], at=at); auto += 1
+            save_store("guide_sys", sysl)
+            props = load_store("guide_props", []); raised = known = 0
+            def raise_(place, field, was, now):
+                nonlocal raised, known
+                prev = next((o for o in reversed(props) if o["place"] == place and o["field"] == field and o["status"] in ("open", "kept")), None)
+                if prev and prev["now"] == now: known += 1; return
+                guide_raise(props, place, field, was, now, run, at); raised += 1
+            for f in (b.get("findings") or [])[:1500]:
+                if ok_id(f.get("place")) and f.get("field") in fields:
+                    n = limit.get(f["field"], 200)
+                    raise_(f["place"], f["field"], str(f.get("was") or "").strip()[:n], str(f.get("now") or "").strip()[:n])
+            for a in (b.get("adds") or [])[:40]:
+                name = str(a.get("name") or "").strip()[:120]
+                slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:60]
+                if slug: raise_("new-" + slug, "_add", "", json.dumps(a.get("record") or {}, ensure_ascii=False)[:6000])
+            save_store("guide_props", props)
+            runs = load_store("guide_runs", [])
+            runs.append(dict(kind="weekly", at=at, by=f"{self._role()}@local.dev", checked=int(b.get("checked") or 0), found=raised, note=run))
+            save_store("guide_runs", runs)
+            return self._json({"ok": True, "raised": raised, "known": known, "auto": auto})
+        # The Black Book looks at the websites itself. Mirrors functions/api/guide/sites.js.
+        if p.path == "/api/guide/sites":
+            b = self._body_json(); at = now_iso(); runs = load_store("guide_runs", [])
+            if b.get("start"):
+                since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=20)).isoformat()
+                if any(r["kind"] == "site" and r.get("note") == "running" and r["at"] > since for r in runs):
+                    return self._json({"busy": True})
+                runs = [r for r in runs if not (r["kind"] == "site" and r.get("note") == "running")]
+                runs.append(dict(kind="site", at=at, by=f"{self._role()}@local.dev", note="running")); save_store("guide_runs", runs)
+                return self._json({"run": at})
+            run = str(b.get("run") or "")
+            if not re.match(r"\d{4}-\d{2}-\d{2}T", run): return self._json({"error": "No look is under way."}, 400)
+            if b.get("finish"):
+                sites = load_store("guide_sites", {}); props = load_store("guide_props", [])
+                checked = sum(1 for v in sites.values() if (v.get("checked_at") or "") >= run)
+                found = sum(1 for o in props if o.get("run") == run)
+                for r in runs:
+                    if r["kind"] == "site" and r.get("note") == "running": r.update(note=None, at=at, checked=checked, found=found)
+                save_store("guide_runs", runs)
+                return self._json({"ok": True, "checked": checked, "found": found})
+            from concurrent.futures import ThreadPoolExecutor
+            places = []
+            for pl in (b.get("places") or [])[:6]:
+                urls = [u for u in dict.fromkeys(pl.get("urls") or []) if re.match(r"https?://[^/\s]+\.[^/\s]+", str(u))][:3]
+                if re.fullmatch(r"[a-z0-9-]{1,80}", str(pl.get("id") or "")) and urls:
+                    places.append(dict(id=pl["id"], phone=re.sub(r"\D", "", str(pl.get("phone") or ""))[-10:], urls=urls))
+            with ThreadPoolExecutor(max_workers=12) as ex:
+                read = [(pl, list(ex.map(guide_look, pl["urls"]))) for pl in places]
+            sites = load_store("guide_sites", {}); props = load_store("guide_props", [])   # after the slow part, never before
+            for pl, pages in read:
+                was = sites.get(pl["id"]); ok = [x for x in pages if x[0] == "ok"]
+                state = "ok" if ok else "blocked" if any(x[0] == "blocked" for x in pages) else "down"
+                row = dict(was or dict(print="", phone_seen=None, closing=0, fails=0))
+                if state == "ok":
+                    phones = set().union(*[x[1] for x in ok]); times = set().union(*[x[2] for x in ok]); shut = any(x[3] for x in ok)
+                    now = (",".join(sorted(phones)) + "|" + ",".join(sorted(times)))[:1500]
+                    seen = (1 if pl["phone"] in phones else 0) if pl["phone"] else None
+                    if was and was.get("status"):
+                        if len(was.get("print") or "") > 1 and len(now) > 1 and now != was["print"]:
+                            op, ot = was["print"].split("|", 1); np_, nt = now.split("|", 1)
+                            guide_raise(props, pl["id"], "_page", "", "The phone numbers and the times shown on its website changed." if op != np_ and ot != nt
+                                        else "A phone number shown on its website changed." if op != np_ else "The times shown on its website changed.", run, at)
+                        if was.get("phone_seen") == 1 and seen == 0 and phones:
+                            guide_raise(props, pl["id"], "_phone", "", "The phone number on this card was on its website and no longer is.", run, at)
+                        if shut and not was.get("closing"):
+                            guide_raise(props, pl["id"], "_closing", "", "Its website now speaks of closing.", run, at)
+                    row.update(print=now, phone_seen=seen, closing=1 if shut else 0, fails=0)
+                elif state == "down":
+                    row["fails"] = (row.get("fails") or 0) + 1
+                    if row["fails"] == 2: guide_raise(props, pl["id"], "_down", "", "Its website did not answer on two looks running.", run, at)
+                row.update(checked_at=at, status=state); sites[pl["id"]] = row
+            save_store("guide_sites", sites); save_store("guide_props", props)
+            return self._json({"ok": True, "looked": len(places)})
         # The Black Book: the team adds a place. Mirrors functions/api/guide.js.
         if p.path == "/api/guide":
             b = self._body_json(); limit = dict(description=700, desk_note=400, hours_note=300, book_url=400, website=300)
@@ -1774,11 +1904,37 @@ class H(SimpleHTTPRequestHandler):
             clip = lambda v, n: str("" if v is None else v).strip()[:n]
             by, at = f"{self._role()}@local.dev", now_iso()
             notes = load_store("guide", {})
-            row = dict(connected=False, contact="", phone="", note="", updated="", updated_by="", verified_at="", verified_by="", edits={})
+            row = dict(connected=False, contact="", phone="", note="", updated="", updated_by="", verified_at="", verified_by="", edits={}, removed="", removed_by="")
             row.update(notes.get(pid) or {})
             logs = []
             act = b.get("action")
-            if act == "connection":
+            props = load_store("guide_props", [])
+            def seen():
+                for o in props:
+                    if o["place"] == pid and o["status"] == "open" and o["field"].startswith("_") and o["field"] != "_add":
+                        o.update(status="seen", settled_at=at, settled_by=by)
+                save_store("guide_props", props)
+            if act == "seen":
+                seen(); logs.append(("Website notice seen", None))
+            elif act == "restore":
+                if not row.get("removed"): return self._json({"error": "That place is in the book."}, 400)
+                row["removed"] = ""; row["removed_by"] = ""; logs.append(("Restored to the book", None))
+            elif act == "settle":
+                waiting = [o for o in props if o["place"] == pid and o["status"] == "open" and (not o["field"].startswith("_") or o["field"] == "_add")]
+                if not waiting: return self._json({"error": "Nothing is waiting on that place."}, 400)
+                sysl = load_store("guide_sys", {}); ch = {}
+                for o in waiting:
+                    if b.get("take") and o["field"] != "_add":
+                        sysl.setdefault(pid, {})[o["field"]] = dict(v=o.get("now") or "", at=at); row["edits"].pop(o["field"], None)
+                    o.update(status="taken" if b.get("take") else "kept", settled_at=at, settled_by=by)
+                    if o["field"] != "_add": ch[o["field"]] = [o.get("was") or "", o.get("now") or ""]
+                save_store("guide_sys", sysl); save_store("guide_props", props)
+                if any(o["field"] == "_add" for o in waiting): return self._json({"ok": True})
+                logs.append(("Took what the weekly check found" if b.get("take") else "Kept the card over the weekly check", ch))
+                if b.get("take"): row["updated"] = at; row["updated_by"] = by
+            if act in ("seen", "restore", "settle"):
+                pass
+            elif act == "connection":
                 nxt = dict(connected=bool(b.get("connected")), contact=clip(b.get("contact"), 80), phone=clip(b.get("phone"), 40), note=clip(b.get("note"), 240))
                 if not nxt["connected"]: nxt["contact"] = nxt["phone"] = ""
                 say = lambda r: ("Yes" if r["connected"] else "No") + (", " + r["contact"] if r["contact"] else "") + (", " + r["phone"] if r["phone"] else "")
@@ -1800,10 +1956,10 @@ class H(SimpleHTTPRequestHandler):
                     else: row["edits"][f] = dict(v=v, base=base)
                     ch[f] = [before, v]
                 if ch: logs.append(("Edited", ch)); row["updated"] = at; row["updated_by"] = by
-                if b.get("verify"): row["verified_at"] = at; row["verified_by"] = by; logs.append(("Verified by phone", None))
+                if b.get("verify"): row["verified_at"] = at; row["verified_by"] = by; logs.append(("Verified by phone", None)); seen()
                 if not logs: return self._json({"ok": True, "note": row if pid in notes else None, "unchanged": True})
             elif act == "verify":
-                row["verified_at"] = at; row["verified_by"] = by; logs.append(("Verified by phone", None))
+                row["verified_at"] = at; row["verified_by"] = by; logs.append(("Verified by phone", None)); seen()
             elif act == "resolve":
                 f = str(b.get("field") or ""); e = row["edits"].get(f)
                 if f not in fields or not e: return self._json({"error": "Nothing to settle on that field."}, 400)
@@ -2124,12 +2280,21 @@ class H(SimpleHTTPRequestHandler):
         # The Black Book: a place the team added leaves the book; the row stays.
         if p.path.startswith("/api/guide/"):
             pid = p.path.rsplit("/", 1)[1].lower()
-            rows = load_store("guide_added", [])
-            row = next((a for a in rows if a["place"]["id"] == pid and not a.get("removed")), None)
-            if not row: return self._json({"error": "Only a place the team added can be removed here."}, 400)
-            row["removed"] = now_iso(); row["removed_by"] = f"{self._role()}@local.dev"
-            save_store("guide_added", rows)
-            log_change(self._role(), "guide", None, pid, "Removed from the book", {"name": [row["place"]["name"], ""]})
+            if not re.fullmatch(r"[a-z0-9-]{1,80}", pid): return self._json({"error": "Unknown place."}, 400)
+            if pid.startswith("t-"):
+                rows = load_store("guide_added", [])
+                row = next((a for a in rows if a["place"]["id"] == pid and not a.get("removed")), None)
+                if not row: return self._json({"error": "That place is not in the book."}, 400)
+                row["removed"] = now_iso(); row["removed_by"] = f"{self._role()}@local.dev"
+                save_store("guide_added", rows); name = row["place"]["name"]
+            else:
+                try: name = str(self._body_json().get("name") or pid)[:120]
+                except Exception: name = pid
+                notes = load_store("guide", {})
+                note = dict(connected=False, contact="", phone="", note="", updated="", updated_by="", verified_at="", verified_by="", edits={})
+                note.update(notes.get(pid) or {}); note["removed"] = now_iso(); note["removed_by"] = f"{self._role()}@local.dev"
+                notes[pid] = note; save_store("guide", notes)
+            log_change(self._role(), "guide", None, pid, "Removed from the book", {"name": [name, ""]})
             return self._json({"ok": True})
         if p.path.startswith("/api/assets/") and len(parts) == 5 and parts[4] in ASSET_KINDS:
             fp = os.path.join(ASSET_DIR, f"{parts[3]}__{parts[4]}")

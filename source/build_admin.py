@@ -430,6 +430,16 @@ HTML = f'''<!DOCTYPE html>
   .gdfoot{{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line-2);padding-top:10px}}
   .gdprov{{font-size:12px;color:var(--ink-soft);line-height:1.6;margin:2px 0 10px}}
   .gdrate{{font-size:11.5px;color:var(--stone);align-self:center;margin-left:4px;letter-spacing:.01em}}
+  #gd-upkeep{{font-size:12px;color:var(--ink-soft);margin:-8px 0 16px;line-height:1.7}}
+  #gd-upkeep .warn{{color:#8a2b2b;font-weight:600}}
+  #gd-upkeep .gdlink{{padding-left:12px}}
+  .chip.wait{{border-style:dashed}}
+  .gdnote .pl{{margin-top:5px}}
+  .gdnote .pl i{{font-style:normal;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-right:5px}}
+  .gdsug{{margin-bottom:12px}}
+  .gdgone{{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}}
+  .gdgone .hh{{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);margin-bottom:6px}}
+  .gdgone .g{{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line-2)}}
   .gdpos{{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft)}}
   .gdmap.placing{{border-color:#e8b23a;box-shadow:0 0 0 2px #e8b23a}}
   .gdmap.placing .gdsvg,.gdmap.placing .gddot{{cursor:crosshair}}
@@ -1182,8 +1192,9 @@ HTML = f'''<!DOCTYPE html>
 
 <!-- ================= THE BLACK BOOK ================= -->
 <section class="screen" id="scr-guide"><div class="wrap">
-  <div class="phead" style="display:flex;align-items:center;justify-content:flex-start;gap:10px"><h1>The Black Book</h1>{info("The front desk&rsquo;s own city guide, for the moment a resident calls down asking where to eat. Type what they asked for; every card answers with the address, today&rsquo;s hours, the phone, how to book, how far it is from the tower, and what kind of place it is. Choose a card and the map moves in on the streets between the tower and that place, with their names; the buttons in its corner zoom by hand, and the square shows the whole map again. Email to a resident writes the note in Outlook; Print makes a clean page of one place or the whole list. Our connection is the team&rsquo;s own line, saved here by anyone on the team and never sent to a resident. Every card carries two dates. Information automatically updated on is the weekly check of each restaurant&rsquo;s own website. Location information last verified on is a person on the team who phoned the place: press Mark verified by phone after the call, and your name goes beside the date. Edit corrects anything on a card, and History lists every change to a listing, by whom, and when. Add a place puts a restaurant of the team&rsquo;s own into the book: fill in the card, choose Set on the map, and click the spot where it stands. The small grey line of Google and Yelp scores is for reference only; the weekly check refreshes it.")}</div>
+  <div class="phead" style="display:flex;align-items:center;justify-content:flex-start;gap:10px"><h1>The Black Book</h1>{info("The front desk&rsquo;s own city guide, for the moment a resident calls down asking where to eat. Type what they asked for; every card answers with the address, today&rsquo;s hours, the phone, how to book, how far it is from the tower, and what kind of place it is. Choose a card and the map moves in on the streets between the tower and that place, with their names; the buttons in its corner zoom by hand, and the square shows the whole map again. Email to a resident writes the note in Outlook; Print makes a clean page of one place or the whole list. Our connection is the team&rsquo;s own line, saved here by anyone on the team and never sent to a resident. Every card carries two dates. Information automatically updated on is the weekly check of each restaurant&rsquo;s own website. Location information last verified on is a person on the team who phoned the place: press Mark verified by phone after the call, and your name goes beside the date. Edit corrects anything on a card, and History lists every change to a listing, by whom, and when. Add a place puts a restaurant of the team&rsquo;s own into the book: fill in the card, choose Set on the map, and click the spot where it stands. The small grey line of Google and Yelp scores is for reference only; the weekly check refreshes it. The book keeps itself: when it is opened and a week has passed, it looks at every restaurant&rsquo;s website on its own and puts a notice on the card of any whose phone numbers or times changed, that stopped answering, or that speaks of closing. What a weekly check finds also waits on the card: Take the new one, or Keep the card as it is. The To settle chip gathers every card with something waiting, and Due for a call lists the places nobody has phoned in sixty days, longest first. A place that has closed is taken out with Remove from the book, inside Edit, and can be restored from the line under the heading.")}</div>
   <div class="psub" id="gd-sub">Loading&hellip;</div>
+  <div id="gd-upkeep"></div>
   <div class="gd">
     <div class="gdmap">
       <div class="gdmapbar"><span class="gdtabs"><button data-gd="map|near" class="on">Nearby</button><button data-gd="map|city">The city</button></span><span id="gd-mapnote"></span></div>

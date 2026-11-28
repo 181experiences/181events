@@ -413,6 +413,16 @@
   .gdfoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line-2);padding-top:10px}
   .gdprov{font-size:12px;color:var(--ink-soft);line-height:1.6;margin:2px 0 10px}
   .gdrate{font-size:11.5px;color:var(--stone);align-self:center;margin-left:4px;letter-spacing:.01em}
+  #gd-upkeep{font-size:12px;color:var(--ink-soft);margin:-8px 0 16px;line-height:1.7}
+  #gd-upkeep .warn{color:#8a2b2b;font-weight:600}
+  #gd-upkeep .gdlink{padding-left:12px}
+  .chip.wait{border-style:dashed}
+  .gdnote .pl{margin-top:5px}
+  .gdnote .pl i{font-style:normal;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-right:5px}
+  .gdsug{margin-bottom:12px}
+  .gdgone{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+  .gdgone .hh{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);margin-bottom:6px}
+  .gdgone .g{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line-2)}
   .gdpos{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft)}
   .gdmap.placing{border-color:#e8b23a;box-shadow:0 0 0 2px #e8b23a}
   .gdmap.placing .gdsvg,.gdmap.placing .gddot{cursor:crosshair}
@@ -1175,8 +1185,9 @@
 
 <!-- ================= THE BLACK BOOK ================= -->
 <section class="screen" id="scr-guide"><div class="wrap">
-  <div class="phead" style="display:flex;align-items:center;justify-content:flex-start;gap:10px"><h1>The Black Book</h1><span class="iwrap"><button type="button" class="ib" aria-label="What this does">i</button><span class="ipop">The front desk&rsquo;s own city guide, for the moment a resident calls down asking where to eat. Type what they asked for; every card answers with the address, today&rsquo;s hours, the phone, how to book, how far it is from the tower, and what kind of place it is. Choose a card and the map moves in on the streets between the tower and that place, with their names; the buttons in its corner zoom by hand, and the square shows the whole map again. Email to a resident writes the note in Outlook; Print makes a clean page of one place or the whole list. Our connection is the team&rsquo;s own line, saved here by anyone on the team and never sent to a resident. Every card carries two dates. Information automatically updated on is the weekly check of each restaurant&rsquo;s own website. Location information last verified on is a person on the team who phoned the place: press Mark verified by phone after the call, and your name goes beside the date. Edit corrects anything on a card, and History lists every change to a listing, by whom, and when. Add a place puts a restaurant of the team&rsquo;s own into the book: fill in the card, choose Set on the map, and click the spot where it stands. The small grey line of Google and Yelp scores is for reference only; the weekly check refreshes it.</span></span></div>
+  <div class="phead" style="display:flex;align-items:center;justify-content:flex-start;gap:10px"><h1>The Black Book</h1><span class="iwrap"><button type="button" class="ib" aria-label="What this does">i</button><span class="ipop">The front desk&rsquo;s own city guide, for the moment a resident calls down asking where to eat. Type what they asked for; every card answers with the address, today&rsquo;s hours, the phone, how to book, how far it is from the tower, and what kind of place it is. Choose a card and the map moves in on the streets between the tower and that place, with their names; the buttons in its corner zoom by hand, and the square shows the whole map again. Email to a resident writes the note in Outlook; Print makes a clean page of one place or the whole list. Our connection is the team&rsquo;s own line, saved here by anyone on the team and never sent to a resident. Every card carries two dates. Information automatically updated on is the weekly check of each restaurant&rsquo;s own website. Location information last verified on is a person on the team who phoned the place: press Mark verified by phone after the call, and your name goes beside the date. Edit corrects anything on a card, and History lists every change to a listing, by whom, and when. Add a place puts a restaurant of the team&rsquo;s own into the book: fill in the card, choose Set on the map, and click the spot where it stands. The small grey line of Google and Yelp scores is for reference only; the weekly check refreshes it. The book keeps itself: when it is opened and a week has passed, it looks at every restaurant&rsquo;s website on its own and puts a notice on the card of any whose phone numbers or times changed, that stopped answering, or that speaks of closing. What a weekly check finds also waits on the card: Take the new one, or Keep the card as it is. The To settle chip gathers every card with something waiting, and Due for a call lists the places nobody has phoned in sixty days, longest first. A place that has closed is taken out with Remove from the book, inside Edit, and can be restored from the line under the heading.</span></span></div>
   <div class="psub" id="gd-sub">Loading&hellip;</div>
+  <div id="gd-upkeep"></div>
   <div class="gd">
     <div class="gdmap">
       <div class="gdmapbar"><span class="gdtabs"><button data-gd="map|near" class="on">Nearby</button><button data-gd="map|city">The city</button></span><span id="gd-mapnote"></span></div>
@@ -5989,16 +6000,42 @@
     try { map = JSON.parse($("#guide-map").textContent); } catch (e) {}
     const home = map ? map.home : { lat: 37.789788, lon: -122.395356 };
     gd = { base: places, added: [], places: [], map, home, verified, notes: {}, log: [], q: "", flags: new Set(), active: null, hover: null,
-      pick: "near", view: "near", shown: [], editing: null, history: null, placing: false, draft: null };
+      pick: "near", view: "near", shown: [], editing: null, history: null, placing: false, draft: null,
+      sys: {}, props: [], runs: {}, sites: {}, removed: [], checking: null, prefill: null, addFrom: null, showGone: false };
     gdBuild(); gdDrawMaps(); gdRender();
-    api("/api/guide").then(r => { gd.notes = (r && r.notes) || {}; gd.log = (r && r.log) || []; gd.added = (r && r.added) || []; gdBuild(); gdRender(); }).catch(() => {});
+    gdReload().then(() => gdLook(false));
   }
+  // Everything the book keeps in the database, read fresh: the team's notes,
+  // the places it added, the system's own reading, and what waits on a person.
+  function gdTake(r) {
+    r = r || {};
+    gd.notes = r.notes || {}; gd.log = r.log || []; gd.added = r.added || [];
+    gd.sys = r.sys || {}; gd.props = r.props || []; gd.runs = r.runs || {}; gd.sites = r.sites || {};
+    const keep = gd.active; gdBuild(); gdRender(); gd.active = keep; gdMark();
+  }
+  async function gdReload() { try { gdTake(await api("/api/guide")); } catch (e) {} }
+  // The system's reading of one place: the file, with what a person has taken
+  // from a check and the facts the system owns (ratings, the checked-on date)
+  // laid over it. A reading older than the file's own date gives way to the file.
+  function gdSysOf(b0) {
+    const s = gd.sys[b0.id] || {}, fresh = k => s[k] && (!b0.auto_updated || String(s[k].at).slice(0, 10) >= b0.auto_updated);
+    let b = b0;
+    if (fresh("ratings")) { try { b = { ...b, ratings: JSON.parse(s.ratings.v) }; } catch (e) {} }
+    if (fresh("auto_updated")) b = { ...b, auto_updated: s.auto_updated.v };
+    const file = gdFlat(b);
+    for (const k of Object.keys(file)) if (fresh(k)) file[k] = s[k].v;
+    return { b, file };
+  }
+  const GD_ALERT = { _down: "Its website is not answering.", _page: "Its website changed.", _phone: "Its phone number may have changed.", _closing: "It may be closing." };
+  const gdWaits = p => p.props.length || p.alerts.length || p.conflicts.length;
+  const gdDue = p => { const n = gd.notes[p.id]; return !n || !n.verified_at || Date.now() - Date.parse(n.verified_at) > 60 * 86400000; };
   // The listing the desk sees: the file's record with the team's edits laid
   // over it. A team edit wins until someone settles it; when the weekly check
   // later changes a field the team had corrected, both readings are shown.
   function gdBuild() {
-    gd.places = [...gd.base, ...gd.added].map(b => {
-      const file = gdFlat(b), flat = { ...file }, n = gd.notes[b.id], conflicts = [];
+    gd.removed = [];
+    gd.places = [...gd.base, ...gd.added].map(b0 => {
+      const { b, file } = gdSysOf(b0), flat = { ...file }, n = gd.notes[b.id], conflicts = [];
       for (const [k, e] of Object.entries((n && n.edits) || {})) {
         if (!(k in flat) || e.v === file[k]) continue;
         if (e.base !== file[k] && k !== "latlon") conflicts.push({ field: k, ours: e.v, theirs: file[k] });
@@ -6006,11 +6043,15 @@
       }
       const p = gdUnflat(b, flat);
       p.file = file; p.flat = flat; p.conflicts = conflicts;
+      // what a check found and nobody has settled, and the website look's notices
+      p.props = gd.props.filter(x => x.place === b.id && x.field[0] !== "_" && x.field in flat && x.now !== flat[x.field]);
+      p.alerts = gd.props.filter(x => x.place === b.id && x.field[0] === "_" && x.field !== "_add");
       p.mi = gdMiles(gd.home, p); p.dir = gdCompass(gd.home, p);
       p.hay = " " + gdPlain([p.name, p.kind, (p.cuisines || []).join(" "), p.neighborhood, (p.good_for || []).join(" "), p.description,
         p.price, p.michelin ? "michelin " + (p.michelin === "bib" ? "bib gourmand" : p.michelin === "guide" ? "guide" : "star starred") : ""].join(" ")).replace(/[^a-z0-9$]+/g, " ");
+      if (n && n.removed) { gd.removed.push(p); return null; }     // taken out of the book by the team
       return p;
-    });
+    }).filter(Boolean);
     gd.places.sort((a, b) => a.mi - b.mi);
   }
 
@@ -6021,8 +6062,12 @@
     const asked = gdPlain(gd.q).replace(/\b(one|two|three|1|2|3)[\s-]*(michelin[\s-]*)?stars?\b/, (m, n) => { stars = { one: "1", two: "2", three: "3" }[n] || n; return " "; });
     const tokens = gdTokens(asked);
     const word = (p, t) => p.hay.includes(" " + t) || (t.length > 3 && t.endsWith("s") && p.hay.includes(" " + t.slice(0, -1)));
-    return gd.places.filter(p => {
+    const since = p => (gd.notes[p.id] || {}).verified_at || "";
+    const pool = gd.flags.has("call") ? gd.places.slice().sort((a, b) => since(a).localeCompare(since(b)) || a.mi - b.mi) : gd.places;
+    return pool.filter(p => {
       if (stars && p.michelin !== stars) return false;
+      if (gd.flags.has("settle") && !gdWaits(p)) return false;
+      if (gd.flags.has("call") && !gdDue(p)) return false;
       if (gd.flags.has("michelin") && !p.michelin) return false;
       if (gd.flags.has("open") && !gdStatus(p).open) return false;
       if (gd.flags.has("walk") && p.mi > 0.8) return false;
@@ -6061,11 +6106,14 @@
       if (k === "latlon") return `<div class="c"><i>Map position</i> the dot was moved</div>`;
       return `<div class="c"><i>${esc(GD_LABEL[k] || k)}</i> ${a ? `&ldquo;${esc(a)}&rdquo;` : "<em>empty</em>"} &rarr; ${b ? `&ldquo;${esc(b)}&rdquo;` : "<em>empty</em>"}</div>`;
     }).join("");
+    // a finding that was declined changed nothing: say what was read and what stayed
+    const kept = c => !c ? "" : Object.entries(c).map(([k, v]) =>
+      `<div class="c"><i>${esc(GD_LABEL[k] || k)}</i> the check read ${v[1] ? `&ldquo;${esc(v[1])}&rdquo;` : "<em>nothing</em>"}; the card stayed as it was</div>`).join("");
     const rows = [...gd.log.filter(h => h.place === p.id).map(h => ({ at: h.at, who: gdWho(h.who), action: h.action, changes: h.changes })),
       ...(p.history || []).map(h => ({ at: h.at, who: "System", action: h.action, changes: h.changes }))]
       .sort((a, b) => String(b.at).localeCompare(String(a.at)));
     return `<div class="gdhist"><div class="hh">History of this listing · newest first</div>${rows.map(h =>
-      `<div class="h"><span class="w">${esc(gdStamp(h.at))}</span><span class="who">${esc(h.who)}</span><span class="what"><b>${esc(h.action)}</b>${say(h.changes)}</span></div>`).join("")
+      `<div class="h"><span class="w">${esc(gdStamp(h.at))}</span><span class="who">${esc(h.who)}</span><span class="what"><b>${esc(h.action)}</b>${/^Kept the card/.test(h.action) ? kept(h.changes) : say(h.changes)}</span></div>`).join("")
       || '<div class="h">Nothing yet.</div>'}</div>`;
   }
   // The edit form: every fact on the card, as the team would correct it after
@@ -6100,7 +6148,7 @@
       </div>
       <label class="gdcheck"><input type="checkbox" id="gde-verify"> I confirmed these details by phone just now</label>
       <div class="gdfoot"><span class="ver">${p.isNew ? "Added under your name, with the date." : "Saved under your name, with the date and what changed."}</span>
-        ${p.team && !p.isNew ? `<button class="mini ghost" data-gd="remove|${p.id}">Remove from the book</button>` : ""}
+        ${!p.isNew ? `<button class="mini ghost" data-gd="remove|${p.id}">Remove from the book</button>` : ""}
         <button class="btn" data-gd="save|${p.id}">${p.isNew ? "Add to the book" : "Save changes"}</button><button class="mini ghost" data-gd="cancel|${p.id}">Cancel</button></div>
     </article>`;
   }
@@ -6108,8 +6156,9 @@
   function gdBlank() {
     const b = { id: "new", name: "", kind: "Restaurant", team: true, cuisines: [], neighborhood: "", address: "", lat: null, lon: null,
       hours: null, book: {}, description: "", good_for: [] };
-    const flat = gdFlat(b);
-    return { ...b, flat, file: flat, conflicts: [], isNew: true };
+    // a place the weekly check suggested arrives with what the check knows of it
+    const flat = gd.prefill ? { ...gdFlat(b), ...gd.prefill, latlon: "" } : gdFlat(b);
+    return { ...b, flat, file: flat, conflicts: [], props: [], alerts: [], isNew: true };
   }
   // The line beside "Set on the map": where the dot is, in the book's own terms.
   function gdPosLine() {
@@ -6148,6 +6197,11 @@
       ${p.desk_note ? `<div class="gdnote"><strong>Before you quote it.</strong> ${esc(p.desk_note)}</div>` : ""}
       ${p.conflicts.map(c => `<div class="gdnote alt"><strong>The weekly check found something different.</strong> ${esc(GD_LABEL[c.field] || c.field)}: its website now reads ${c.theirs ? `&ldquo;${esc(c.theirs)}&rdquo;` : "nothing"}; the team&rsquo;s entry reads ${c.ours ? `&ldquo;${esc(c.ours)}&rdquo;` : "nothing"}.
         <span class="acts"><button class="mini" data-gd="keep|${p.id}|${c.field}">Keep ours</button><button class="mini ghost" data-gd="take|${p.id}|${c.field}">Take the new one</button></span></div>`).join("")}
+      ${p.props.length ? `<div class="gdnote alt"><strong>The weekly check found something different.</strong> Brought in ${esc(gdDate(p.props[0].at))}.
+        ${p.props.map(c => `<div class="pl"><i>${esc(GD_LABEL[c.field] || c.field)}</i> the check read ${c.now ? `&ldquo;${esc(c.now)}&rdquo;` : "nothing"}; the card reads ${p.flat[c.field] ? `&ldquo;${esc(p.flat[c.field])}&rdquo;` : "nothing"}</div>`).join("")}
+        <span class="acts"><button class="mini" data-gd="ptake|${p.id}">${p.props.length === 1 ? "Take the new one" : "Take all " + p.props.length}</button><button class="mini ghost" data-gd="pkeep|${p.id}">Keep the card as it is</button></span></div>` : ""}
+      ${p.alerts.map(a => `<div class="gdnote"><strong>${esc(GD_ALERT[a.field] || "A notice from the website look.")}</strong> ${esc(a.now)} Noticed ${esc(gdDate(a.at))}. Look or call, correct the card if it needs it, then mark it verified.
+        <span class="acts">${site ? `<button class="mini" data-gd="open|${p.id}">Open its website</button>` : ""}<button class="mini ghost" data-gd="seen|${p.id}">Seen</button></span></div>`).join("")}
       ${gdProv(p)}
       <div class="gdfoot">
         <button class="mini" data-gd="verify|${p.id}">Mark verified by phone</button><button class="mini ghost" data-gd="edit|${p.id}">Edit</button><button class="mini ghost" data-gd="hist|${p.id}">${gd.history === p.id ? "Hide history" : "History"}</button>
@@ -6159,6 +6213,8 @@
 
   function gdRender() {
     if (!gd) return;
+    // once the last waiting card is settled, the To settle filter lets go by itself
+    if (gd.flags.has("settle") && !gd.places.some(gdWaits)) gd.flags.delete("settle");
     const found = gd.shown = gdFind(), list = found.slice();
     // a listing being edited, or the one being added, stays on screen whatever is typed or filtered
     if (gd.editing && !list.some(p => p.id === gd.editing)) { const e = gd.editing === "new" ? gdBlank() : gd.places.find(p => p.id === gd.editing); if (e) list.unshift(e); else gd.editing = null; }
@@ -6167,21 +6223,142 @@
     gd.hover = null; gd.hoverWant = null;
     const qWord = gdTokens(gd.q).join(" ");
     $("#gd-chips").innerHTML = GD_QUICK.map(c => `<span class="chip${gdPlain(c) === qWord ? " done" : ""}" data-gd="quick|${c}">${c}</span>`).join("")
-      + GD_FLAGS.map(([k, label]) => `<span class="chip${gd.flags.has(k) ? " done" : ""}" data-gd="flag|${k}">${label}</span>`).join("");
+      + GD_FLAGS.map(([k, label]) => `<span class="chip${gd.flags.has(k) ? " done" : ""}" data-gd="flag|${k}">${label}</span>`).join("")
+      // what waits on the desk, shown only while something does
+      + [["settle", "To settle", gd.places.filter(gdWaits).length], ["call", "Due for a call", gd.places.filter(gdDue).length]]
+        .filter(([k, , n]) => n || gd.flags.has(k))
+        .map(([k, label, n]) => `<span class="chip wait${gd.flags.has(k) ? " done" : ""}" data-gd="flag|${k}">${label} · ${n}</span>`).join("");
     const asked = gd.q.trim() || gd.flags.size;
     const adder = gd.editing === "new" ? "" : `<button class="mini ghost" data-gd="add|">Add a place</button>`;
     $("#gd-count").innerHTML = found.length
       ? `<span><strong>${found.length}</strong> ${found.length === 1 ? "place" : "places"}${gd.q.trim() ? ` for &ldquo;${esc(gd.q.trim())}&rdquo;` : ""} · nearest first</span>
-         <span class="acts">${adder}<button class="mini ghost" data-gd="print-all|">Print ${asked ? "these" : "the whole book"}</button></span>`
+         <span class="acts">${adder}<button class="mini ghost" data-gd="print-all|">Print ${asked ? "these" : "the whole book"}</button></span>`.replace("nearest first", gd.flags.has("call") ? "longest since a call first" : "nearest first")
       : `<span>Nothing in the book for &ldquo;${esc(gd.q.trim())}&rdquo;${gd.flags.size ? " with those filters" : ""}. The book holds restaurants for now; try a cuisine, a neighborhood, or a name. Know the place they mean? Add it.</span><span class="acts">${adder}</span>`;
     // a redraw must never eat what someone is halfway through typing
     const typed = {}; let ticked = false;
     if (gd.editing) { $$("#gd-list [data-gdf]").forEach(el => { typed[el.dataset.gdf] = el.value; }); const t = $("#gde-verify"); ticked = !!(t && t.checked); }
-    $("#gd-list").innerHTML = list.map(gdCard).join("");
+    const suggested = gd.editing === "new" ? "" : gd.props.filter(x => x.field === "_add").map(a => {
+      let r = {}; try { r = JSON.parse(a.now) || {}; } catch (e) {}
+      return `<div class="gdnote alt gdsug"><strong>The weekly check suggests adding ${esc(r.name || "a place")}.</strong> ${esc([(r.cuisines || []).join(", "), r.neighborhood, r.michelin ? GD_MICH[r.michelin] : ""].filter(Boolean).join(" · "))}
+        <span class="acts"><button class="mini" data-gd="sadd|${a.place}">Add it</button><button class="mini ghost" data-gd="sno|${a.place}">Not for the book</button></span></div>`;
+    }).join("");
+    const gone = gd.showGone && gd.removed.length ? `<div class="gdgone"><div class="hh">Taken out of the book</div>${gd.removed.map(p => {
+      const n = gd.notes[p.id] || {};
+      return `<div class="g"><span><b>${esc(p.name)}</b> · ${esc(gdDate(n.removed))} by ${esc(gdWho(n.removed_by))}</span><button class="mini ghost" data-gd="restore|${p.id}">Restore</button></div>`;
+    }).join("")}</div>` : "";
+    $("#gd-list").innerHTML = suggested + list.map(gdCard).join("") + gone;
     if (gd.editing) { $$("#gd-list [data-gdf]").forEach(el => { if (el.dataset.gdf in typed) el.value = typed[el.dataset.gdf]; }); const t = $("#gde-verify"); if (t) t.checked = ticked; gdPosLine(); }
     const called = gd.places.filter(p => (gd.notes[p.id] || {}).verified_at).length, ours = gd.places.filter(p => p.team).length;
-    $("#gd-sub").textContent = `${gd.places.length} restaurants${ours ? `, ${ours} added by the team` : ""}. Checked against their own websites ${gdDate(gd.verified)}; ${called ? called : "none"} verified by phone so far. Type what the resident asked for.`;
+    $("#gd-sub").textContent = `${gd.places.length} restaurants${ours ? `, ${ours} added by the team` : ""}. ${called ? called : "None"} verified by phone so far. Type what the resident asked for.`;
+    gdUpkeep();
     gdMark();
+  }
+  // The line under the heading: how the book is being kept, and by what. If
+  // the checks stop coming, it is here that the silence shows.
+  function gdUpkeep() {
+    const el = $("#gd-upkeep"); if (!el) return;
+    // a check is dated by what it read, not by the day someone brought it in
+    const s = gd.runs.site, w = gd.runs.weekly, last = w ? (/^\d{4}-\d{2}-\d{2}/.test(w.note) ? w.note : w.at) : gd.verified;
+    const stale = last && Date.now() - Date.parse(last) > 10 * 86400000;
+    const parts = [
+      gd.checking ? `Looking at the restaurants&rsquo; websites: ${gd.checking.done} of ${gd.checking.total}`
+        : s ? `Websites looked at ${esc(gdDate(s.at))}` : "Websites not looked at yet",
+      `<span class="${stale ? "warn" : ""}">${stale ? "No weekly check since " : "Weekly check of "}${esc(gdDate(last))}</span>`,
+    ];
+    const acts = [
+      role !== "desk" ? `<button class="gdlink" data-gd="bring|">Bring in a weekly check</button>` : "",
+      gd.checking ? "" : `<button class="gdlink" data-gd="look|">Look at the websites now</button>`,
+      gd.removed.length ? `<button class="gdlink" data-gd="gone|">${gd.showGone ? "Hide" : "Show"} the ${gd.removed.length} taken out</button>` : "",
+    ].join("");
+    el.innerHTML = parts.join(" · ") + acts;
+  }
+
+  // ---- the book keeps itself
+  // A look at the restaurants' own websites, run by this page a few places at
+  // a time whenever the book is opened and the last look is a week old. The
+  // server keeps a print of each site and raises a notice on the card when it
+  // changes, stops answering, drops the card's phone number, or speaks of closing.
+  async function gdLook(force) {
+    if (!gd || gd.checking) return;
+    const last = gd.runs.site && gd.runs.site.at;
+    if (!force && last && Date.now() - Date.parse(last) < 7 * 86400000) return;
+    const list = gd.places.filter(p => gdUrl(p.website)).map(p => ({ id: p.id, phone: p.phone || "",
+      urls: [p.website, ...(p.sources || []).filter(u => gdUrl(u) && gdHost(u) === gdHost(p.website))].filter((u, i, a) => a.indexOf(u) === i).slice(0, 3) }));
+    if (!list.length) return;
+    try {
+      const st = await api("/api/guide/sites", { method: "POST", body: JSON.stringify({ start: true }) });
+      if (st.busy) { if (force) toast("Someone else's look at the websites is under way."); return; }
+      gd.checking = { done: 0, total: list.length }; gdUpkeep();
+      for (let i = 0; i < list.length; i += 6) {
+        await api("/api/guide/sites", { method: "POST", body: JSON.stringify({ run: st.run, places: list.slice(i, i + 6) }) });
+        gd.checking.done = Math.min(list.length, i + 6); gdUpkeep();
+      }
+      const end = await api("/api/guide/sites", { method: "POST", body: JSON.stringify({ run: st.run, finish: true }) });
+      gd.checking = null; await gdReload();
+      if (force || end.found) toast(end.found ? `Looked at ${end.checked} websites. ${end.found} ${end.found === 1 ? "notice is" : "notices are"} on the cards, under To settle.` : `Looked at ${end.checked} websites. Nothing new to act on.`);
+    } catch (e) { gd.checking = null; gdUpkeep(); if (force) toast(e.message, "warn"); }
+  }
+  // A weekly check arrives as a file of the whole book as the check found it.
+  // The page compares it with the system's reading and hands the difference to
+  // the book: ratings and checked-on dates apply at once, everything a resident
+  // could be told waits on its card for a person, and a place the book does
+  // not hold waits as a suggestion. Nothing about the site's code changes.
+  function gdBring() {
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json";
+    inp.onchange = async () => {
+      const f = inp.files[0]; if (!f) return;
+      let j = null; try { j = JSON.parse(await f.text()); } catch (e) {}
+      if (!j || !Array.isArray(j.places) || !j.places.length) { toast("That file is not a weekly check: it holds no list of places.", "warn"); return; }
+      gdBringIn(j);
+    };
+    inp.click();
+  }
+  async function gdBringIn(j) {
+    const byId = new Map(gd.base.map(b => [b.id, b])), findings = [], auto = [], adds = [], touched = new Set(), refreshed = new Set();
+    const known = new Set([...gd.places, ...gd.removed].map(p => gdPlain(p.name)));
+    let newest = "", ours = "";
+    for (const q of j.places) {
+      if (!q || !q.id) continue;
+      if ((q.auto_updated || "") > newest) newest = q.auto_updated || "";
+      const b0 = byId.get(q.id);
+      if (!b0) {
+        if (q.name && !known.has(gdPlain(q.name))) adds.push({ name: q.name, record: { name: q.name, cuisines: q.cuisines || [], neighborhood: q.neighborhood || "",
+          address: q.address || "", hours: q.hours || null, hours_note: q.hours_note || null, phone: q.phone || null, website: q.website || null, email: q.email || null,
+          book: q.book || {}, price: q.price || null, michelin: q.michelin || null, description: q.description || "", desk_note: q.desk_note || null } });
+        continue;
+      }
+      const { b, file } = gdSysOf(b0), now = gdFlat(q);
+      if ((b.auto_updated || "") > ours) ours = b.auto_updated || "";
+      for (const k of Object.keys(now)) if (k !== "latlon" && now[k] !== file[k]) { findings.push({ place: q.id, field: k, was: file[k], now: now[k] }); touched.add(q.id); }
+      if (q.ratings && JSON.stringify(q.ratings) !== JSON.stringify(b.ratings || null)) { auto.push({ place: q.id, field: "ratings", v: JSON.stringify(q.ratings) }); refreshed.add(q.id); }
+      if (q.auto_updated && q.auto_updated !== b.auto_updated) { auto.push({ place: q.id, field: "auto_updated", v: q.auto_updated }); refreshed.add(q.id); }
+    }
+    if (newest && ours && newest < ours) {
+      await dialog("This check is older than the book", `Its newest date is ${esc(gdDate(newest))}; the book was last checked ${esc(gdDate(ours))}. Bringing it in would walk the book backwards, so nothing was done. Choose the newest check instead.`,
+        [{ label: "Understood", kind: "primary", value: null }]);
+      return;
+    }
+    const left = gd.base.filter(b => !j.places.some(q => q && q.id === b.id)).length;
+    const say = [`${j.places.length} places were read.`,
+      findings.length ? `<strong>${findings.length} ${findings.length === 1 ? "finding" : "findings"} on ${touched.size} ${touched.size === 1 ? "place" : "places"}</strong> will wait on the cards for someone to settle.` : "It found nothing that differs from the cards.",
+      refreshed.size ? `Ratings and checked-on dates refresh on ${refreshed.size} places at once.` : "",
+      adds.length ? `${adds.length} ${adds.length === 1 ? "place is" : "places are"} suggested for the book.` : "",
+      left ? `${left} ${left === 1 ? "place in the book is" : "places in the book are"} not in this file and stay as they are.` : ""].filter(Boolean).join(" ");
+    const go = await dialog(`Bring in the check of ${gdDate(newest || j.auto_updated)}?`, say,
+      [{ label: "Bring it in", kind: "primary", value: "go" }, { label: "Cancel", kind: "quiet", value: null }]);
+    if (!go) return;
+    try {
+      const res = await api("/api/guide/check", { method: "POST", body: JSON.stringify({ run: newest || j.auto_updated || "", checked: j.places.length, auto, findings, adds }) });
+      await gdReload();
+      if (res.raised) { gd.flags.add("settle"); gdRender(); }
+      toast(res.raised ? `Brought in. ${res.raised} to settle${res.known ? `, ${res.known} already known` : ""}.` : `Brought in. Nothing new to settle${res.known ? ` (${res.known} already known)` : ""}.`);
+    } catch (e) { toast(e.message, "warn"); }
+  }
+  async function gdSettle(id, take, said) {
+    try {
+      await api("/api/guide/" + encodeURIComponent(id), { method: "PUT", body: JSON.stringify({ action: "settle", take }) });
+      await gdReload(); toast(said);
+    } catch (e) { toast(e.message, "warn"); }
   }
 
   // ---- the map
@@ -6460,6 +6637,8 @@
       if (res.note) gd.notes[p.id] = res.note;
       if (res.logged) gd.log.unshift(...res.logged.slice().reverse());
       if (res.unchanged) { toast("Nothing was changed."); return false; }
+      // a call, or a notice marked seen, clears the website look's notices on this place
+      if (body.verify || body.action === "verify" || body.action === "seen") gd.props = gd.props.filter(x => !(x.place === p.id && x.field[0] === "_" && x.field !== "_add"));
       const keep = gd.active; gdBuild(); gdRender(); gd.active = keep; gdMark();
       toast(said);
       return true;
@@ -6490,6 +6669,8 @@
       if (res.note) gd.notes[res.place.id] = res.note;
       if (res.logged) gd.log.unshift(...res.logged.slice().reverse());
       gd.editing = null; gd.q = ""; $("#gd-q").value = ""; gd.flags.clear();
+      const from = gd.addFrom; gd.prefill = null; gd.addFrom = null;
+      if (from) { try { await api("/api/guide/" + encodeURIComponent(from), { method: "PUT", body: JSON.stringify({ action: "settle", take: true }) }); gd.props = gd.props.filter(x => x.place !== from); } catch (e) {} }
       gdBuild(); gd.active = res.place.id; gdRender(); gd.active = res.place.id; gdMark();
       const c = $(`[data-gdcard="${res.place.id}"]`); if (c) c.scrollIntoView({ block: "center", behavior: "smooth" });
       toast("Added to the book.");
@@ -6497,13 +6678,14 @@
   }
   async function gdRemove(p) {
     const v = await dialog(`Take ${p.name} out of the book?`,
-      "It leaves the list and the map for everyone at the desk. The record of it is kept.",
+      p.team ? "It leaves the list and the map for everyone at the desk. The record of it is kept."
+        : "For a place that has closed or should no longer be recommended. It leaves the list and the map for everyone at the desk; its record is kept, and it can be restored from the line under the heading.",
       [{ label: "Remove it", kind: "primary", value: "yes" }, { label: "Keep it", kind: "quiet", value: null }]);
     if (!v) return;
     try {
-      await api("/api/guide/" + encodeURIComponent(p.id), { method: "DELETE" });
-      gd.added = gd.added.filter(a => a.id !== p.id); gd.editing = null; gd.active = null;
-      gdBuild(); gdRender(); toast("Removed from the book.");
+      await api("/api/guide/" + encodeURIComponent(p.id), { method: "DELETE", body: JSON.stringify({ name: p.name }) });
+      gd.editing = null; gd.active = null;
+      await gdReload(); toast("Removed from the book.");
     } catch (e) { toast(e.message, "warn"); }
   }
   async function gdVerify(p) {
@@ -6553,12 +6735,24 @@
       else if (verb === "print" && p) gdPrint([p]);
       else if (verb === "print-all") gdPrint(gd.shown);
       else if (verb === "conn" && p) gdEditConn(p);
-      else if (verb === "add") { gd.editing = "new"; gd.placing = false; gd.draft = null; gd.active = null; gdRender(); const c = $('[data-gdcard="new"]'); if (c) { c.scrollIntoView({ block: "start", behavior: "smooth" }); const n = $("#gde-name"); if (n) n.focus({ preventScroll: true }); } }
+      else if (verb === "ptake" && p) gdSettle(p.id, true, "Taken. The card now reads what the check found.");
+      else if (verb === "pkeep" && p) gdSettle(p.id, false, "Kept. The card stands, and the same finding will not come back.");
+      else if (verb === "seen" && p) gdPut(p, { action: "seen" }, "Noted.");
+      else if (verb === "open" && p) { const u = gdUrl(p.website); if (u) window.open(u, "_blank", "noopener"); }
+      else if (verb === "sadd") { const a = gd.props.find(x => x.place === arg && x.field === "_add"); let r = {}; try { r = JSON.parse(a.now) || {}; } catch (e) {}
+        gd.prefill = gdFlat(r); gd.addFrom = arg; gd.editing = "new"; gd.placing = false; gd.draft = null; gd.active = null; gdRender();
+        const c = $('[data-gdcard="new"]'); if (c) c.scrollIntoView({ block: "start", behavior: "smooth" }); }
+      else if (verb === "sno") gdSettle(arg, false, "Left out. It will not be suggested again.");
+      else if (verb === "bring") gdBring();
+      else if (verb === "look") gdLook(true);
+      else if (verb === "gone") { gd.showGone = !gd.showGone; gdRender(); if (gd.showGone) { const g = $(".gdgone"); if (g) g.scrollIntoView({ block: "center", behavior: "smooth" }); } }
+      else if (verb === "restore") { const r = gd.removed.find(x => x.id === arg); if (r) api("/api/guide/" + encodeURIComponent(arg), { method: "PUT", body: JSON.stringify({ action: "restore" }) }).then(() => gdReload()).then(() => toast("Back in the book.")).catch(e => toast(e.message, "warn")); }
+      else if (verb === "add") { gd.prefill = null; gd.addFrom = null; gd.editing = "new"; gd.placing = false; gd.draft = null; gd.active = null; gdRender(); const c = $('[data-gdcard="new"]'); if (c) { c.scrollIntoView({ block: "start", behavior: "smooth" }); const n = $("#gde-name"); if (n) n.focus({ preventScroll: true }); } }
       else if (verb === "place") { gd.placing = !gd.placing; gdPosLine(); gdMark(); if (gd.placing && window.matchMedia("(max-width: 900px)").matches) $(".gdmap").scrollIntoView({ block: "start", behavior: "smooth" }); }
       else if (verb === "save" && arg === "new") gdAddSave();
       else if (verb === "remove" && p) gdRemove(p);
       else if (verb === "edit" && p) { gd.placing = false; gd.draft = null; gd.editing = p.id; gd.active = p.id; gdRender(); gd.active = p.id; gdMark(); const c = $(`[data-gdcard="${p.id}"]`); if (c) c.scrollIntoView({ block: "start", behavior: "smooth" }); }
-      else if (verb === "cancel") { gd.editing = null; gd.placing = false; gd.draft = null; const keep = gd.active; gdRender(); gd.active = keep; gdMark(); }
+      else if (verb === "cancel") { gd.editing = null; gd.placing = false; gd.draft = null; gd.prefill = null; gd.addFrom = null; const keep = gd.active; gdRender(); gd.active = keep; gdMark(); }
       else if (verb === "save" && p) gdSaveEdit(p);
       else if (verb === "verify" && p) gdVerify(p);
       else if (verb === "hist" && p) { gd.history = gd.history === p.id ? null : p.id; const keep = gd.active; gdRender(); gd.active = keep; gdMark(); }

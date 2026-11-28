@@ -18,7 +18,15 @@ import { json, noDb, adminRole, forbidden, ensureResidentTables, accessEmail, lo
 // that starts "t-" so it can never collide with one. Corrections, the phone
 // stamp and the connection work on it exactly as on any other place.
 //
+// And the book keeps itself (see guide/check.js and guide/sites.js): the
+// system's own reading (sys) lies over the file, what a check found waits as
+// proposals (props) until a person settles it, and runs says when the last
+// check was brought in and when the websites were last looked at.
+//
 // GET  /api/guide -> { notes: { <place id>: {...} }, added: [ place, ... ],
+//                      sys: { <place id>: { <field>: { v, at } } },
+//                      props: [ { id, place, field, was, now, run, at } ],
+//                      runs: { weekly, site }, sites: { <place id>: { at, status } },
 //                      log: [ {place, at, who, action, changes} ] }
 // POST /api/guide -> add a place: { fields: { <flat field>: text, latlon: "lat,lon" } }
 // Every tier reads and adds; the desk is who the book is for.
@@ -28,7 +36,7 @@ export async function onRequestGet({ request, env }) {
   if (!role) return forbidden();
   await ensureResidentTables(env);
   const { results } = await env.DB.prepare(
-    "SELECT place_id, connected, contact, phone, note, updated, updated_by, verified_at, verified_by, edits FROM guide_notes").all();
+    "SELECT place_id, connected, contact, phone, note, updated, updated_by, verified_at, verified_by, edits, removed, removed_by FROM guide_notes").all();
   const notes = {};
   for (const r of results) notes[r.place_id] = noteView(r);
   const log = (await env.DB.prepare(
@@ -36,8 +44,23 @@ export async function onRequestGet({ request, env }) {
   const added = (await env.DB.prepare(
     "SELECT place FROM guide_added WHERE removed IS NULL ORDER BY added").all()).results
     .map(r => { try { return JSON.parse(r.place); } catch (e) { return null; } }).filter(Boolean);
-  return json({ notes, added, log: log.map(r => ({ place: r.label || "", at: r.at, who: r.who || "", action: r.action,
-    changes: r.changes ? JSON.parse(r.changes) : null })) });
+  const sys = {};
+  for (const r of (await env.DB.prepare("SELECT place_id, field, v, at FROM guide_sys").all()).results)
+    (sys[r.place_id] = sys[r.place_id] || {})[r.field] = { v: r.v || "", at: r.at || "" };
+  const props = (await env.DB.prepare(
+    "SELECT id, place_id, field, was, now, run, at FROM guide_proposals WHERE status='open' ORDER BY id").all()).results
+    .map(r => ({ id: r.id, place: r.place_id, field: r.field, was: r.was || "", now: r.now || "", run: r.run || "", at: r.at || "" }));
+  const lastRun = async kind => {
+    const r = await env.DB.prepare(
+      "SELECT at, by, checked, found, note FROM guide_runs WHERE kind=? AND (note IS NULL OR note != 'running') ORDER BY id DESC LIMIT 1").bind(kind).first();
+    return r ? { at: r.at, by: r.by || "", checked: r.checked || 0, found: r.found || 0, note: r.note || "" } : null;
+  };
+  const sites = {};
+  for (const r of (await env.DB.prepare("SELECT place_id, checked_at, status FROM guide_sites").all()).results)
+    sites[r.place_id] = { at: r.checked_at || "", status: r.status || "" };
+  return json({ notes, added, sys, props, runs: { weekly: await lastRun("weekly"), site: await lastRun("site") }, sites,
+    log: log.map(r => ({ place: r.label || "", at: r.at, who: r.who || "", action: r.action,
+      changes: r.changes ? JSON.parse(r.changes) : null })) });
 }
 
 export const FIELDS = ["name", "cuisines", "neighborhood", "address", "phone", "website", "email", "book_how", "book_url",
@@ -101,5 +124,6 @@ export function noteView(r) {
   try { edits = r.edits ? JSON.parse(r.edits) : {}; } catch (e) { edits = {}; }
   return { connected: !!r.connected, contact: r.contact || "", phone: r.phone || "", note: r.note || "",
     updated: r.updated || "", updated_by: r.updated_by || "",
-    verified_at: r.verified_at || "", verified_by: r.verified_by || "", edits };
+    verified_at: r.verified_at || "", verified_by: r.verified_by || "", edits,
+    removed: r.removed || "", removed_by: r.removed_by || "" };
 }
