@@ -83,6 +83,8 @@ After steps 6 and 7, trigger one deploy by hand (**Deployments**, **Retry deploy
 - Session duration: 1 month, so nobody types a code every morning.
 
 They enter their email, get a six-digit code, and are in. Nothing to install, nothing to remember.
+Once the site is running, people are added and removed on the site itself, not here: see
+**The team list** below.
 Resident sign-in is NOT Access: residents use personal codes (step 9). Never add an Access
 application on the root path; it would put an email wall in front of the public calendar and the
 QR standee links.
@@ -103,6 +105,9 @@ admin's **Residents** screen. Three settings switch it on (add them in step 6's 
    passing, editing, cancelling, and promoting from the waitlist. It cannot touch the calendar
    itself. Anyone else the Access lock admits (Scott, Leigh Anne, Carley-Ann) gets full events
    and residents powers, with message bodies redacted.
+
+(Once the team list is started on Settings, Team, roles come from that list: `DESK_EMAILS` is
+no longer read, and `OWNER_EMAILS` becomes the spare keys. See **The team list** below.)
 
 Then add `concierge@181sf.com` to the "181 admin" Access policy (same application, one more
 email), so the front desk can sign in for late-night code rescues: look the person up, Rotate,
@@ -176,6 +181,74 @@ the live site (there is only one), so treat it as a place to look, not to save; 
 the preview lock enabled, all locked areas on pages.dev addresses bounce to the live domain,
 which is the safe default. The server verifies the Access login token's signature on preview
 hosts, so the wall cannot be talked around with forged headers.
+
+## The team list (Settings > Team)
+
+Who is staff is decided on the site itself, by the owners, on **Settings, Team**. Nobody needs
+Cloudflare to add a person or to remove one.
+
+- **Before the list is started** the old rule stands: everyone the "181 admin" lock admits is
+  staff, `DESK_EMAILS` is the desk, `OWNER_EMAILS` are owners.
+- **Starting it.** An owner opens Settings, Team, builds the list (name, address, and one of
+  owner, staff, front desk), and presses **Start using this list**. The screen offers the
+  addresses the lock admits today, the desk's address, and anyone who has changed something on
+  the site in six months; none is added unless picked. Whoever starts the list is on it as owner.
+- **From then on the list alone decides.** `adminRole` in `functions/_lib.js` reads the `team`
+  table on every admin request. An address the lock admits but the list does not name has no
+  role: every route refuses it and the admin shows "This address is not on the staff list".
+  `DESK_EMAILS` is no longer read.
+- **Removing a person** takes effect on their next click, takes their address off the inventory
+  report list, and tells the Cloudflare lock to refuse them at the door (below). Their name stays
+  in the history, as it should.
+- **The rules that keep the building from waiting on one person.** Nobody removes themselves or
+  changes their own role. An owner cannot be removed or stepped down unless two owners remain.
+  An owner reads the text of resident messages, so choose the second owner with that in mind.
+- **Spare keys.** `OWNER_EMAILS` still opens the site as owner without being on the list, so a
+  bad edit or a lost table can never lock the building out. The Team screen lists those
+  addresses; an owner can **Retire** one there (and it is retired on its own when its holder is
+  removed from the list). Whoever holds the Cloudflare account can always cut a new spare key by
+  changing `OWNER_EMAILS`. If the database cannot answer at all, spare keys work, retired or
+  not, and nobody else does.
+- Every change is in `change_log` with kind `team`, shown on the screen under Recent changes.
+
+### Let the Cloudflare lock follow the list, once
+
+The site's own check is the wall that counts. The lock in front of `/admin` is the outer wall,
+and the site keeps it in step by rewriting one Access rule group through Cloudflare's API.
+Whoever administers Cloudflare sets this up once; after that Cloudflare is not needed for
+people again. Menu names may differ a little. **Keep the order**: steps 5 and 6 last.
+
+1. **Zero Trust, Access, Rule groups, Add a group.** Name it "181 admin team". Include,
+   **Emails**: your own address is enough, the site fills in the rest. Save, open it again, and
+   copy its **Group ID** (the 36-character code on the page, or at the end of the page address).
+2. **Zero Trust, Access, Applications, "181 admin", Policies**, the Allow policy: under
+   Include add **Rule group**, "181 admin team". Leave the listed emails where they are for
+   now. Do the same on the preview lock (the application named for the Pages project). Leave
+   the Service Auth policy for the Black Book key alone.
+3. **Manage Account, Account API Tokens, Create Token**, Custom token, one permission only:
+   Account, **Access: Groups**, Edit (if the list offers no groups-only choice, use
+   **Access: Organizations, Identity Providers, and Groups**, Edit). Account resources: this
+   account only. Copy the token once. It can change who is in Access rule groups and nothing
+   else: no DNS, no Pages, no billing.
+4. **Pages project, Settings, Environment variables (Production):** add `CF_ACCESS_TOKEN`
+   (the token, marked secret) and `CF_ACCESS_GROUP` (the Group ID). `CF_ACCOUNT_ID` is already
+   there from step 6. Redeploy.
+5. **Admin, Settings, Team:** build the list and start it (or, if it is already started, press
+   **Bring it in step**). The screen should say "The Cloudflare lock is in step with this
+   list." If it says the key was refused or the group is unknown, the token or the two values
+   in step 4 are wrong; the list is in force on the site either way.
+6. **Back on both policies**, remove the individually listed emails, leaving the rule group.
+   From here the group is the only way through the door, and the site keeps the group.
+
+What the lock follows: everyone on the list, plus the spare keys still in use. Other kinds of
+rule in the group, and its name, are left as found. Until this is set up the Team screen says
+the lock does not follow: a new person must also be added to the lock by hand before they can
+sign in, and a removed person still reaches the sign-in page and then finds nothing.
+
+The site does not end a removed person's Cloudflare session (that needs a much broader key).
+It does not need to: with a live session they reach an empty shell, and once the session runs
+out the door refuses them. To retire the token, delete it under Account API Tokens; the list
+keeps ruling the site.
 
 ## Board meetings and spaces
 

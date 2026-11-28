@@ -178,6 +178,13 @@ export const RESIDENT_TABLES = [
     place_id TEXT PRIMARY KEY, checked_at TEXT, status TEXT, print TEXT,
     phone_seen INTEGER, closing INTEGER, fails INTEGER NOT NULL DEFAULT 0
   )`,
+  // Who is staff, and as what (owner, staff, desk). Kept by the owners on
+  // Settings, Team; read by adminRole on every admin request. Removing a row
+  // is the removal; change_log (kind 'team') keeps who did it and when.
+  `CREATE TABLE IF NOT EXISTS team (
+    email TEXT PRIMARY KEY, name TEXT, role TEXT NOT NULL,
+    added_at TEXT, added_by TEXT
+  )`,
   `CREATE TABLE IF NOT EXISTS notes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     resident_id INTEGER NOT NULL,
@@ -402,10 +409,43 @@ export function accessService(request) {
   return payload && !payload.email && typeof payload.common_name === "string" ? payload.common_name.trim() : "";
 }
 
+// The team list (Settings, Team) is where the building says who is staff. Once
+// it holds anyone, it is the only word on it: an address the Access lock
+// admits but the list does not name has no role, and every route refuses it.
+// So a person is removed on the site itself, and it holds on their next click,
+// whatever Cloudflare still believes.
+//
+// OWNER_EMAILS stays as the spare key: those addresses open the site as owner
+// without being on the list, so a bad edit or a lost table can never lock the
+// building out. An owner can retire a spare key from the Team screen (settings
+// key team_retired), and whoever holds the Cloudflare account can always cut a
+// new one. If the database cannot answer, the spare keys still work and
+// nobody else does.
+//
+// Before the list is started (an empty or missing table) the old rule stands:
+// DESK_EMAILS is the desk, and anyone else the lock admits is staff.
+export const TEAM_ROLES = ["owner", "staff", "desk"];
+export const spareKeys = env => emailList(env.OWNER_EMAILS);
 export async function adminRole(request, env) {
   const email = await accessEmail(request);
   if (!email) return env.DEV_ROLE || null;   // DEV_ROLE is the local dev server's stand-in
-  if (emailList(env.OWNER_EMAILS).includes(email)) return "owner";
+  const spare = spareKeys(env).includes(email);
+  let row = null;
+  if (env.DB) {
+    try {
+      row = await env.DB.prepare(
+        `SELECT (SELECT role FROM team WHERE email = ?1) AS role, (SELECT COUNT(*) FROM team) AS n,
+                (SELECT value FROM settings WHERE key = 'team_retired') AS retired`).bind(email).first();
+    } catch (e) {
+      if (!/no such table/i.test(String((e && e.message) || e))) return spare ? "owner" : null;
+    }
+  }
+  if (row && row.n) {
+    let retired = []; try { retired = JSON.parse(row.retired || "[]"); } catch (e) {}
+    if (spare && !(Array.isArray(retired) && retired.includes(email))) return "owner";
+    return TEAM_ROLES.includes(row.role) ? row.role : null;
+  }
+  if (spare) return "owner";
   if (emailList(env.DESK_EMAILS).includes(email)) return "desk";
   return "staff";
 }

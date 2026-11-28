@@ -1,4 +1,4 @@
-import { json } from "../_lib.js";
+import { json, adminRole, forbidden } from "../_lib.js";
 
 // GET /api/analytics?days=30
 // Reads Cloudflare Web Analytics (free, privacy-first, no cookies) through the GraphQL API.
@@ -30,6 +30,7 @@ export const SOURCES = { "/q/lobby/": "QR, Lobby", "/q/coffee/": "QR, Coffee Bar
   "/q/level39/": "QR, Level 39 landing", "/q/elevator/": "QR, Elevator" };
 
 export async function onRequestGet({ request, env }) {
+  if (!(await adminRole(request, env))) return forbidden();   // an address off the team list reads nothing
   const days = Math.min(90, Math.max(1, Number(new URL(request.url).searchParams.get("days") || 30)));
   const until = new Date(), since = new Date(until.getTime() - (days - 1) * 86400000);
   const iso = d => d.toISOString().slice(0, 10);

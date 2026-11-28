@@ -783,6 +783,56 @@ def log_change(role, kind, ref_id, label, action, changes=None):
                      changes=changes if changes else None))
     save_store("changelog", rows)
 
+# ---- the team list; mirrors functions/api/team.js and adminRole in functions/_lib.js.
+# The dev identities are <role>@local.dev, chosen by /dev/role/<role>. owner@ and
+# spare@ stand in for OWNER_EMAILS (the spare keys). dev_team_group.json stands in
+# for the Cloudflare Access group; dev_team_cfmode.json ("ok", "unset", "fail")
+# chooses how the stand-in lock answers.
+TEAM_ROLES = ("owner", "staff", "desk")
+DEV_SPARE = ["owner@local.dev", "spare@local.dev"]
+def team_mail(v):
+    s = re.sub(r"\s+", " ", str(v or "")).strip().lower()[:120]
+    return s if re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", s) else ""
+def team_guess(email):
+    return re.sub(r"\b[a-z]", lambda m: m.group(0).upper(), re.sub(r"[._-]+", " ", email.split("@")[0]).strip())
+def team_sorted():
+    return sorted(load_store("team", []), key=lambda t: (TEAM_ROLES.index(t["role"]) if t["role"] in TEAM_ROLES else 9, (t.get("name") or "").lower()))
+def team_admitted():
+    retired = load_store("team_retired", [])
+    out = [t["email"] for t in load_store("team", [])]
+    return out + [e for e in DEV_SPARE if e not in retired and e not in out]
+def team_cf(want=None):
+    mode = load_store("team_cfmode", "ok")
+    if mode == "unset": return {"set": False}
+    if mode == "fail": return {"set": True, "ok": False, "error": "Cloudflare refused the key (403)"}
+    has = load_store("team_group", ["owner@local.dev", "staff@local.dev", "desk@local.dev", "former.colleague@local.dev"])
+    if want is not None and sorted(has) != sorted(want):
+        if not want: return {"set": True, "ok": False, "emails": has, "error": "The list is empty, so the lock was left alone"}
+        has = list(want); save_store("team_group", has)
+    return {"set": True, "ok": True, "emails": has}
+def team_view(me, cf=None, note=None):
+    team, retired = team_sorted(), load_store("team_retired", [])
+    on, want = bool(team), team_admitted()
+    cf = cf or team_cf(); at = cf.get("emails") or []
+    out = {"on": on, "me": me, "team": team, "roles": list(TEAM_ROLES),
+           "spare": [dict(email=e, retired=e in retired, listed=any(t["email"] == e for t in team)) for e in DEV_SPARE],
+           "cf": {"set": bool(cf.get("set")), "ok": bool(cf.get("ok")), "error": cf.get("error") or "",
+                  "extra": [e for e in at if e not in want] if on and cf.get("ok") else [],
+                  "missing": [e for e in want if e not in at] if on and cf.get("ok") else []}}
+    if not on:
+        skip, sug = set([me] + DEV_SPARE), {}
+        def offer(e, role, why):
+            e = team_mail(e)
+            if e and e not in skip and e not in sug: sug[e] = dict(email=e, name=team_guess(e), role=role, **{"from": why})
+        offer("desk@local.dev", "desk", "desk")
+        for e in at: offer(e, "staff", "lock")
+        for h in load_store("changelog", []) + load_store("history", []): offer(h.get("who"), "staff", "seen")
+        out["suggest"] = list(sug.values())
+    out["log"] = [dict(label=h["label"], at=h["at"], who=h["who"], action=h["action"], changes=h.get("changes"))
+                  for h in reversed(load_store("changelog", [])) if h["kind"] == "team"][:25]
+    if note: out["note"] = note
+    return out
+
 # ---- the Black Book keeping itself; mirrors functions/api/guide/sites.js
 def guide_read_page(html):
     ld = " ".join(re.findall(r"<script[^>]*application/ld\+json[^>]*>[\s\S]*?</script>", html, re.I))
@@ -969,8 +1019,17 @@ class H(SimpleHTTPRequestHandler):
                 out[unquote_plus(k)] = unquote_plus(v)
         return out
 
-    def _role(self):
+    def _cookie_role(self):
         return read_cookie(self, "dev_role") or os.environ.get("DEV_ROLE", "owner")
+    def _me(self):
+        return f"{self._cookie_role()}@local.dev"
+    def _role(self):
+        # Mirrors adminRole: once the team list holds anyone, it alone decides.
+        r, team = self._cookie_role(), load_store("team", [])
+        if not team: return r
+        if self._me() in DEV_SPARE and self._me() not in load_store("team_retired", []): return "owner"
+        row = next((t for t in team if t["email"] == self._me()), None)
+        return row["role"] if row and row["role"] in TEAM_ROLES else "none"
 
     def end_headers(self):
         self.send_header("cache-control", "no-store")
@@ -993,7 +1052,11 @@ class H(SimpleHTTPRequestHandler):
             return self._json({"db": True, "publish": True, "email": False, "analytics": False,
                                "signin": True, "roles": True, "mode": "local"})
         if p.path == "/api/whoami":
-            return self._json({"role": self._role(), "email": f"{self._role()}@local.dev"})
+            return self._json({"role": self._role(), "email": self._me()})
+        if p.path.startswith("/api/") and self._role() == "none": return self._json({"error": "This part of the admin is not available to this account."}, 403)
+        if p.path == "/api/team":   # Mirrors functions/api/team.js GET.
+            if self._role() != "owner": return self._json({"error": "forbidden"}, 403)
+            return self._json(team_view(self._me()))
         if p.path == "/cdn-cgi/access/logout":   # Access sign-out is a live-site feature
             return self._redirect("/admin.html", status=302)
         if p.path == "/api/events":
@@ -1342,6 +1405,85 @@ class H(SimpleHTTPRequestHandler):
         ip = self.client_address[0]
 
         # ---- admin api
+        # An address off the team list reads and writes nothing, as on the live site.
+        if p.path.startswith("/api/") and self._role() == "none": return self._json({"error": "This part of the admin is not available to this account."}, 403)
+        # The team list. Mirrors functions/api/team.js.
+        if p.path == "/api/team":
+            if self._role() != "owner": return self._json({"error": "forbidden"}, 403)
+            b = self._body_json(); me = self._me(); at = now_iso(); act = b.get("action")
+            team, retired = load_store("team", []), load_store("team_retired", [])
+            owners = sum(1 for t in team if t["role"] == "owner")
+            email = team_mail(b.get("email")); row = next((t for t in team if t["email"] == email), None)
+            clip = lambda v, n: re.sub(r"\s+", " ", str(v or "")).strip()[:n]
+            refuse = lambda msg: self._json({"error": msg}, 400)
+            log = lambda label, action, changes=None: log_change(self._cookie_role(), "team", None, label, action, changes)
+            if act == "start":
+                if team: return refuse("The list is already in use.")
+                people = {}
+                for q in (b.get("people") or [])[:60]:
+                    e = team_mail((q or {}).get("email"))
+                    if e and e not in people:
+                        people[e] = dict(email=e, name=clip(q.get("name"), 80) or team_guess(e), role=q.get("role") if q.get("role") in TEAM_ROLES else "staff")
+                people[me] = dict(email=me, name=(people.get(me) or {}).get("name") or team_guess(me), role="owner")
+                rows = [dict(q, added_at=at, added_by=me) for q in people.values()]
+                save_store("team", rows)
+                for q in rows: log(q["name"], "Added", {"email": ["", q["email"]], "role": ["", q["role"]]})
+                return self._json(team_view(me, team_cf(team_admitted()), "The list is in use. From here it alone decides who is staff."))
+            if not team: return refuse("Start the list first.")
+            if act == "sync": return self._json(team_view(me, team_cf(team_admitted())))
+            if act == "add":
+                if not email: return refuse("That is not an email address.")
+                if row: return refuse(f"{row.get('name') or email} is already on the list.")
+                name, role = clip(b.get("name"), 80), b.get("role")
+                if not name: return refuse("Give the person a name.")
+                if role not in TEAM_ROLES: return refuse("Choose what they are: owner, staff, or front desk.")
+                team.append(dict(email=email, name=name, role=role, added_at=at, added_by=me)); save_store("team", team)
+                log(name, "Added", {"email": ["", email], "role": ["", role]})
+                return self._json(team_view(me, team_cf(team_admitted()), f"{name} is on the list."))
+            if act == "set":
+                if not row: return refuse("That address is not on the list.")
+                name = clip(b["name"], 80) if "name" in b else row["name"]; role = str(b["role"]) if "role" in b else row["role"]
+                if not name: return refuse("Give the person a name.")
+                if role not in TEAM_ROLES: return refuse("Choose owner, staff, or front desk.")
+                if role != row["role"]:
+                    if email == me: return refuse("You cannot change your own role. Another owner can.")
+                    if row["role"] == "owner" and owners - 1 < 2: return refuse("There are always two owners. Name another owner first.")
+                changes = {}
+                if name != row["name"]: changes["name"] = [row["name"] or "", name]
+                if role != row["role"]: changes["role"] = [row["role"], role]
+                if not changes: return self._json(team_view(me))
+                row["name"], row["role"] = name, role; save_store("team", team)
+                log(name, "Changed", changes)
+                return self._json(team_view(me, None, "Saved."))
+            if act == "remove":
+                if not row: return refuse("That address is not on the list.")
+                if email == me: return refuse("You cannot remove yourself. Another owner can.")
+                if row["role"] == "owner" and owners - 1 < 2: return refuse("There are always two owners. Name another owner first.")
+                save_store("team", [t for t in team if t["email"] != email])
+                changes = {"email": [email, ""], "role": [row["role"], ""]}
+                note = f"{row.get('name') or email} is removed, and is shut out on their next click."
+                sp = os.path.join(HERE, "settings_live.json")
+                try: stored = json.load(open(sp, encoding="utf-8"))
+                except Exception: stored = {}
+                if email in clean_emails(stored.get("inv_recipients")):
+                    stored["inv_recipients"] = [e for e in clean_emails(stored.get("inv_recipients")) if e != email]
+                    json.dump(stored, open(sp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+                    changes["inventory_reports"] = ["on the list", "taken off"]; note += " Taken off the inventory report list."
+                if email in DEV_SPARE and email not in retired:
+                    save_store("team_retired", retired + [email]); changes["spare_key"] = ["in use", "retired"]; note += " Their spare key is retired."
+                log(row.get("name") or email, "Removed", changes)
+                if row.get("name") and any(str(h).strip().lower() == row["name"].strip().lower() for h in load_all_settings().get("hosts", [])):
+                    note += f' "{row["name"]}" is still offered as a host on events: take the name off Hosts, above, if it should go.'
+                return self._json(team_view(me, team_cf(team_admitted()), note))
+            if act == "retire":
+                if email not in DEV_SPARE: return refuse("That address is not a spare key.")
+                off = bool(b.get("off"))
+                if off and email == me: return refuse("You are signed in with that key. Another owner can retire it.")
+                if off == (email in retired): return self._json(team_view(me))
+                save_store("team_retired", retired + [email] if off else [e for e in retired if e != email])
+                log(email, "Spare key retired" if off else "Spare key restored")
+                return self._json(team_view(me, team_cf(team_admitted()), "Retired. That address no longer opens the site by itself." if off else "Restored."))
+            return refuse("Nothing to do.")
         # The Black Book: a weekly check is brought in. Mirrors functions/api/guide/check.js.
         if p.path == "/api/guide/check":
             if self._role() == "desk": return self._json({"error": "forbidden"}, 403)
@@ -1900,6 +2042,7 @@ class H(SimpleHTTPRequestHandler):
     def do_PUT(self):
         p = urlparse(self.path)
         parts = p.path.split("/")
+        if p.path.startswith("/api/") and self._role() == "none": return self._json({"error": "This part of the admin is not available to this account."}, 403)
         # The Black Book: four acts on one place, mirroring functions/api/guide/[id].js.
         if p.path.startswith("/api/guide/"):
             pid = p.path.rsplit("/", 1)[1].lower()
@@ -2028,6 +2171,7 @@ class H(SimpleHTTPRequestHandler):
     # ------------------------------------------------------------ PATCH
     def do_PATCH(self):
         p = urlparse(self.path)
+        if p.path.startswith("/api/") and self._role() == "none": return self._json({"error": "This part of the admin is not available to this account."}, 403)
         if p.path.startswith("/api/events/"):
             if self._role() == "desk": return self._json({"error": "forbidden"}, 403)
             rid = p.path.rsplit("/", 1)[1]; events = load_events(); body = self._body_json()
@@ -2284,6 +2428,7 @@ class H(SimpleHTTPRequestHandler):
     def do_DELETE(self):
         p = urlparse(self.path)
         parts = p.path.split("/")
+        if p.path.startswith("/api/") and self._role() == "none": return self._json({"error": "This part of the admin is not available to this account."}, 403)
         # The Black Book: a place the team added leaves the book; the row stays.
         if p.path.startswith("/api/guide/"):
             pid = p.path.rsplit("/", 1)[1].lower()

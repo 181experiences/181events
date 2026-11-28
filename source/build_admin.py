@@ -79,6 +79,8 @@ def radios(name, options, checked=0):
     return "".join(f'<input class="state" type="radio" name="{name}" id="{name}-{i}"{" checked" if i == checked else ""}>'
                    for i in range(len(options)))
 
+TEAM_INFO = 'The people who can sign in to the staff side, kept here instead of in Cloudflare. <b>Owner</b>: everything, including the text of resident messages and this list. <b>Staff</b>: events, residents, services and operations, with message text hidden. <b>Front desk</b>: the dashboard, residents and their codes, RSVPs, spaces, the Black Book and the count. A person who is added signs in with a one-time code sent to that address. A person who is removed is shut out on their next click, their address leaves the inventory report list, and the Cloudflare lock is told to refuse them at the door. Nobody can remove themselves or change their own role, and two owners always remain, so the site never waits on one person. Every change is kept under Recent changes.'
+
 def info(text):
     """A quiet i beside a label; the explanation waits in a popover instead of
     holding a paragraph of open space on the form."""
@@ -606,6 +608,26 @@ HTML = f'''<!DOCTYPE html>
   .mshade{{height:16px;max-width:520px;border-radius:100px;margin:6px 0 2px;
     background:repeating-linear-gradient(90deg,#e6ded2 0 16px,#efe9e0 16px 34px)}}
   .mrow{{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:8px}}
+  body:not(.role-owner) .owneronly{{display:none !important}}
+  .tmrow{{display:grid;grid-template-columns:1fr 150px 92px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}}
+  .tmrow:first-child{{border-top:0;padding-top:0}}
+  .tmname{{width:100%;border:1px solid transparent;background:transparent;font-family:var(--fd);font-weight:600;font-size:15px;
+    color:var(--ink);padding:3px 7px;margin-left:-8px;border-radius:3px}}
+  .tmname:hover,.tmname:focus{{border-color:var(--line);background:var(--paper-2);outline:none}}
+  .tmmail{{display:block;font-size:12.5px;color:var(--stone);word-break:break-all}}
+  .tmsel{{padding:6px 9px;font-size:13px}}
+  .tmfixed{{font-size:13.5px;color:var(--ink)}}
+  .tmyou{{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin-left:8px}}
+  .tmact{{text-align:right}}
+  .tmadd{{display:grid;grid-template-columns:1fr 1.3fr 150px auto;gap:10px;align-items:center;margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}}
+  .tmnote{{font-size:13px;line-height:1.5;color:var(--ink-soft);margin-top:14px;padding:10px 12px;border-left:3px solid var(--line);background:var(--paper-2)}}
+  .tmnote.warn{{border-left-color:var(--red);color:var(--ink)}}
+  .tmnote .mini{{margin-left:8px}}
+  .tmh{{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);font-weight:600;margin:22px 0 6px}}
+  .tmsug{{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}}
+  .tmsug .why{{color:var(--stone);font-size:12.5px;flex:1;min-width:160px}}
+  @media(max-width:640px){{.tmrow{{grid-template-columns:1fr 132px}}.tmact{{grid-column:1/-1;text-align:left}}
+    .tmadd{{grid-template-columns:1fr}}.tmrow .mini,.tmadd .mini,.tmsug .mini{{min-height:40px}}}}
   .lrow{{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}}
   .lrow:first-child{{border-top:0}}
   .lwhen{{color:var(--stone);font-size:13px;line-height:1.5}}
@@ -1376,6 +1398,12 @@ HTML = f'''<!DOCTYPE html>
         <button class="mini" data-addhost>Add Host</button>
       </div>
     </div>
+  </div>
+
+  <div class="sec owneronly" id="set-teamsec" style="margin-top:34px">
+    <div style="display:flex;align-items:center;gap:10px"><h2>Team</h2>{info(TEAM_INFO)}</div>
+    <div class="sd">Who can sign in to the staff side of the site, and as what.</div>
+    <div class="card"><div id="set-team"><div class="hint" style="margin:0">Loading the list.</div></div></div>
   </div>
 
   <div class="sec" id="set-logsec" style="margin-top:34px">

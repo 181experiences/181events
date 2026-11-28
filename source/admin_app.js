@@ -1895,7 +1895,7 @@
     w.print();
   }
   document.addEventListener("input", ev => { if (ev.target.id === "log-find") renderChangeLog(); });
-  document.addEventListener("change", ev => { if (ev.target.id === "s-inst" && ev.target.checked) { loadChangeLog(); loadFeedHits(); } });
+  document.addEventListener("change", ev => { if (ev.target.id === "s-inst" && ev.target.checked) { loadChangeLog(); loadFeedHits(); loadTeam(); } });
 
   // --------------------------------------------------- calendar subscriptions
   // Counts of calendar apps returning for each feed, by app family. The one
@@ -1922,6 +1922,132 @@
         <div>last asked <b style="color:var(--ink);font-weight:500">${esc(agoText(r.last))}</b><div class="lch">${r.today} today &middot; ${r.total} in fourteen days</div></div>
       </div>`).join("")}`).join("");
   }
+
+
+  // ------------------------------------------------------------------ the team
+  // Who is staff, kept by the owners (Settings, Team). Until the list is
+  // started the screen holds a draft and nothing changes; from then on every
+  // change saves as it is made and the server tells the Cloudflare lock.
+  let tm = null, tmDraft = null;
+  const TM_ROLE = { owner: "Owner", staff: "Staff", desk: "Front desk" };
+  const TM_WHY = { lock: "on the Cloudflare lock today", seen: "has made changes here", desk: "the front desk address" };
+  const TM_FIELD = { email: "Email", role: "Role", name: "Name", inventory_reports: "Inventory reports", spare_key: "Spare key" };
+  const tmGuess = e => String(e).split("@")[0].replace(/[._-]+/g, " ").trim().replace(/\b[a-z]/g, c => c.toUpperCase());
+  const tmSel = (attr, v) => `<select class="inp tmsel" ${attr} aria-label="Role">${Object.keys(TM_ROLE).map(r =>
+    `<option value="${r}"${r === v ? " selected" : ""}>${TM_ROLE[r]}</option>`).join("")}</select>`;
+  const tmList = l => l.map(e => `<b>${esc(e)}</b>`).join(", ");
+
+  function tmRow(p, mine) {
+    return `<div class="tmrow">
+      <div><input class="tmname" data-tmname="${esc(p.email)}" value="${esc(p.name || "")}" placeholder="Name" autocapitalize="words" autocomplete="off" aria-label="Name">
+        <span class="tmmail">${esc(p.email)}</span></div>
+      <div>${mine ? `<span class="tmfixed">${TM_ROLE[p.role] || esc(p.role)}</span><span class="tmyou">you</span>` : tmSel(`data-tmrole="${esc(p.email)}"`, p.role)}</div>
+      <div class="tmact">${mine ? "" : `<button class="mini ghost" data-tm="remove|${esc(p.email)}">Remove</button>`}</div>
+    </div>`;
+  }
+  function tmCfLine() {
+    const c = tm.cf || {};
+    if (!c.set) return `<div class="tmnote">The Cloudflare lock does not follow this list yet. The list decides who is staff either way; but until the lock is connected (once, in DEPLOY.md under The team list), a new person must also be added to the lock in Cloudflare before they can sign in, and a removed person still reaches the sign-in page and then finds nothing.</div>`;
+    if (!c.ok) return `<div class="tmnote warn">The Cloudflare lock could not be read or updated: ${esc(c.error || "no reason given")}. This list is in force on the site either way. <button class="mini" data-tm="sync">Try again</button></div>`;
+    if (c.extra.length || c.missing.length) return `<div class="tmnote warn">The Cloudflare lock is out of step with this list.${c.extra.length ? ` It still admits ${tmList(c.extra)}.` : ""}${c.missing.length ? ` It does not yet admit ${tmList(c.missing)}.` : ""} <button class="mini" data-tm="sync">Bring it in step</button></div>`;
+    return `<div class="tmnote">The Cloudflare lock is in step with this list.</div>`;
+  }
+  function tmLogLines(h) {
+    if (!h.changes) return "";
+    return Object.entries(h.changes).map(([f, [o, n]]) => {
+      const say = v => f === "role" ? (TM_ROLE[v] || v) : v;
+      if (o && n) return `${TM_FIELD[f] || f}: ${esc(say(o))} &rarr; <b>${esc(say(n))}</b>`;
+      return `${TM_FIELD[f] || f}: <b>${esc(say(n || o))}</b>`;
+    }).join(" &middot; ");
+  }
+  function renderTeam() {
+    const box = $("#set-team"); if (!box || !tm) return;
+    const keep = {}; ["tm-name", "tm-email", "tm-role"].forEach(id => { const el = $("#" + id); if (el) keep[id] = el.value; });
+    const add = `<div class="tmadd">
+        <input class="inp" id="tm-name" placeholder="Name" autocapitalize="words" autocomplete="off">
+        <input class="inp" id="tm-email" type="email" inputmode="email" placeholder="Email" autocapitalize="none" autocomplete="off" spellcheck="false">
+        ${tmSel('id="tm-role"', "staff")}
+        <button class="mini" data-tm="add">Add person</button>
+      </div>`;
+    let html = "";
+    if (!tm.on) {
+      const listed = new Set(tmDraft.map(p => p.email));
+      const sug = (tm.suggest || []).filter(s => !listed.has(s.email));
+      html = `<div class="tmnote" style="margin:0 0 14px">The list has not been started. Today, everyone the Cloudflare lock admits is staff. Build the list here, then start it: from that moment only the people on it can use the staff side.</div>`
+        + tmDraft.map(p => tmRow(p, p.email === tm.me)).join("") + add
+        + (sug.length ? `<div class="tmh">Others you may want</div>` + sug.map(s => `<div class="tmsug"><b>${esc(s.name)}</b><span class="why">${esc(s.email)} &middot; ${TM_WHY[s.from] || ""}</span><button class="mini ghost" data-tm="sug|${esc(s.email)}">Add to the list</button></div>`).join("") : "")
+        + (tmDraft.filter(p => p.role === "owner").length < 2 ? `<div class="tmnote warn">One owner so far. Name a second, so the site never waits on one person. An owner reads the text of resident messages.</div>` : "")
+        + `<div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" data-tm="start">Start using this list</button><span class="hint" style="margin:0">${tmDraft.length} ${tmDraft.length === 1 ? "person" : "people"}. Nothing changes until you press this.</span></div>`;
+    } else {
+      const spare = (tm.spare || []);
+      html = tm.team.map(p => tmRow(p, p.email === tm.me)).join("") + add
+        + (tm.team.filter(p => p.role === "owner").length < 2 ? `<div class="tmnote warn">One owner on the list. Name a second, so the site never waits on one person. An owner reads the text of resident messages.</div>` : "")
+        + tmCfLine()
+        + (spare.length ? `<div class="tmh">Spare keys</div><div class="hint" style="margin:0 0 6px">Addresses set in Cloudflare that open the site as owner even if this list were lost. Retire one when its holder moves on.</div>`
+            + spare.map(s => `<div class="tmsug"><b>${esc(s.email)}</b><span class="why">${s.retired ? "retired" : s.email === tm.me ? "in use &middot; the key you are signed in with" : "in use"}</span>${s.email === tm.me ? "" : `<button class="mini ghost" data-tm="${s.retired ? "unretire" : "retire"}|${esc(s.email)}">${s.retired ? "Restore" : "Retire"}</button>`}</div>`).join("") : "")
+        + ((tm.log || []).length ? `<div class="tmh">Recent changes</div>` + tm.log.map(h => `<div class="lrow">
+            <div class="lwhen">${esc(logWhen(h.at))}<span class="lwho">${esc(h.who || "")}</span></div>
+            <div><span class="lact">${esc(h.action)}</span><span class="lwhom">${esc(h.label)}</span>${h.changes ? `<div class="lch">${tmLogLines(h)}</div>` : ""}</div>
+          </div>`).join("") : "");
+    }
+    box.innerHTML = html;
+    Object.keys(keep).forEach(id => { const el = $("#" + id); if (el && keep[id]) el.value = keep[id]; });
+  }
+  async function loadTeam() {
+    const box = $("#set-team"); if (!box || role !== "owner") return;
+    try { tm = await api("/api/team"); }
+    catch (e) { box.innerHTML = `<div class="hint" style="margin:0">${esc(e.message)}</div>`; return; }
+    if (!tm.on && !tmDraft) tmDraft = [{ email: tm.me, name: tmGuess(tm.me), role: "owner" }];
+    renderTeam();
+  }
+  async function tmPost(body, clear) {
+    try {
+      tm = await api("/api/team", { method: "POST", body: JSON.stringify(body) });
+      if (clear) ["tm-name", "tm-email", "tm-role"].forEach(id => { const el = $("#" + id); if (el) el.value = id === "tm-role" ? "staff" : ""; });
+      if (tm.on) tmDraft = null;
+      renderTeam();
+      if (tm.note) toast(tm.note);
+      return true;
+    } catch (e) { toast(e.message, "warn"); renderTeam(); return false; }
+  }
+  function tmAdd() {
+    const name = $("#tm-name").value.trim(), email = $("#tm-email").value.trim().toLowerCase(), r = $("#tm-role").value;
+    if (!name) { toast("Give the person a name.", "warn"); $("#tm-name").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast("That is not an email address.", "warn"); $("#tm-email").focus(); return; }
+    if (tm.on) { tmPost({ action: "add", name, email, role: r }, true); return; }
+    if (tmDraft.some(p => p.email === email)) { toast("That address is already on the list.", "warn"); return; }
+    tmDraft.push({ email, name, role: r });
+    $("#tm-name").value = ""; $("#tm-email").value = ""; $("#tm-role").value = "staff"; renderTeam();
+  }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-tm]"); if (!b || !tm) return;
+    const [verb, arg] = b.dataset.tm.split("|");
+    if (verb === "add") tmAdd();
+    else if (verb === "sug") { const s = (tm.suggest || []).find(x => x.email === arg); if (s && !tm.on) { tmDraft.push({ email: s.email, name: s.name, role: s.role }); renderTeam(); } }
+    else if (verb === "start") {
+      const owners = tmDraft.filter(p => p.role === "owner").length;
+      if (!confirm(`Start the list with ${tmDraft.length} ${tmDraft.length === 1 ? "person" : "people"}? From this moment only they can use the staff side.${owners < 2 ? " There is one owner; name a second soon." : ""}`)) return;
+      tmPost({ action: "start", people: tmDraft });
+    }
+    else if (verb === "remove") {
+      if (!tm.on) { tmDraft = tmDraft.filter(p => p.email !== arg); renderTeam(); return; }
+      const p = tm.team.find(x => x.email === arg); if (!p) return;
+      if (confirm(`Remove ${p.name || p.email}? They are shut out on their next click, and their address leaves the inventory report list.`)) tmPost({ action: "remove", email: arg });
+    }
+    else if (verb === "retire" || verb === "unretire") {
+      if (verb === "retire" && !confirm(`Retire the spare key ${arg}? That address will no longer open the site by itself.`)) return;
+      tmPost({ action: "retire", email: arg, off: verb === "retire" });
+    }
+    else if (verb === "sync") tmPost({ action: "sync" });
+  });
+  document.addEventListener("change", ev => {
+    const t = ev.target; if (!tm || !t.dataset) return;
+    const email = t.dataset.tmrole || t.dataset.tmname; if (!email) return;
+    const patch = t.dataset.tmrole ? { role: t.value } : { name: t.value.trim() };
+    if (!tm.on) { const p = tmDraft.find(x => x.email === email); if (p) Object.assign(p, patch); renderTeam(); return; }
+    tmPost(Object.assign({ action: "set", email }, patch));
+  });
+  document.addEventListener("keydown", ev => { if (ev.key === "Enter" && (ev.target.id === "tm-name" || ev.target.id === "tm-email")) { ev.preventDefault(); tmAdd(); } });
 
   function exitResEdit() {
     editingResId = null;
@@ -4479,13 +4605,19 @@
     catch (e) { role = "none"; }
     if (role === "none") {
       document.querySelectorAll(".navbar, .subnav").forEach(n => { n.style.display = "none"; });
-      document.querySelector(".body").innerHTML = `<div class="wrap" style="max-width:520px;padding:70px 20px;text-align:center">
+      // Signed in, but not on the team list: say so plainly, and who can fix it.
+      document.querySelector(".body").innerHTML = whoEmail
+        ? `<div class="wrap" style="max-width:520px;padding:70px 20px;text-align:center">
+        <h1 style="font-size:21px">This address is not on the staff list</h1>
+        <p style="color:var(--ink-soft);margin:12px 0 22px">You are signed in as <b>${esc(whoEmail)}</b>, and that address is not
+        on the staff list for 181residents.com, so nothing is shown. An owner can add it under Settings, Team.</p></div>`
+        : `<div class="wrap" style="max-width:520px;padding:70px 20px;text-align:center">
         <h1 style="font-size:21px">Sign in to continue</h1>
         <p style="color:var(--ink-soft);margin:12px 0 22px">This is the staff side of 181residents.com. Your sign-in
         did not carry through, so nothing is shown. Reload to try again, or sign out above and sign back in.</p>
         <button class="btn" onclick="location.reload()">Reload</button></div>`;
-      $("#who").innerHTML = "Not signed in";
-      const gbar = $("#sysbar"); if (gbar) gbar.textContent = "Sign-in required · nothing loads without it";
+      $("#who").innerHTML = whoEmail ? `Not on the staff list<strong>${esc(whoEmail)}</strong>` : "Not signed in";
+      const gbar = $("#sysbar"); if (gbar) gbar.textContent = whoEmail ? "Not on the staff list · nothing loads" : "Sign-in required · nothing loads without it";
       return;
     }
     meEmail = whoEmail;
@@ -4523,6 +4655,7 @@
     loadWindow();
     loadNotes();
     loadInventory();
+    loadTeam();
     applyDashFold();
     // the sticky map sits just under the chrome, whatever its height today
     const chrome = document.querySelector(".chrome");
