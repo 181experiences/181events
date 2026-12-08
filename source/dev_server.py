@@ -2186,6 +2186,11 @@ class H(SimpleHTTPRequestHandler):
                         return self._json(e)
                     before = dict(e)
                     old_key = f"{e.get('Date')}_{e.get('Slug')}"; old_title = e.get("Title")
+                    # One event, one entry a day; mirrors functions/api/events/[id].js.
+                    to_date, to_slug = body.get("Date", e.get("Date")), body.get("Slug", e.get("Slug"))
+                    if to_date and to_slug and (to_date != e.get("Date") or to_slug != e.get("Slug")) and any(
+                            x["id"] != rid and x.get("Date") == to_date and x.get("Slug") == to_slug and (x.get("Status") or "Draft") != "Archived" for x in events):
+                        return self._json({"error": "That day already holds this event. Open that date to change it, or remove this one instead."}, 409)
                     e.update({k: v for k, v in body.items() if k != "id"})
                     e["Draft"] = None   # publishing or saving fields IS the apply
                     save_store("events", events)

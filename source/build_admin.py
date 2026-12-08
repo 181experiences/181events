@@ -264,6 +264,7 @@ HTML = f'''<!DOCTYPE html>
   .inp{{width:100%;padding:8px 11px;font-family:var(--fb);font-size:13.5px;color:var(--ink);background:var(--paper-2);
     border:1px solid var(--line);border-radius:var(--radius);min-height:36px}}
   textarea.inp{{min-height:110px;resize:vertical;line-height:1.5;font-size:13.5px}}
+  .inp:disabled{{color:var(--stone);background:transparent;border-style:dashed;cursor:not-allowed}}
   .hint{{font-size:11.5px;color:var(--stone);margin-top:4px;line-height:1.45}}
   /* ---------- info popovers: the form's help, one tap away ---------- */
   .flrow{{display:flex;align-items:center;gap:6px;margin-bottom:5px}}
@@ -907,7 +908,7 @@ HTML = f'''<!DOCTYPE html>
     <div class="field f-full"><label class="fl" for="f-title">Event title</label><input class="inp" id="f-title" autocapitalize="words"></div>
     <div class="field f-full"><div class="flrow"><label class="fl">Category</label>{info("Categories match the budget line items, so the monthly report rolls up against what Scott already sees. When an event could sit in two, the budget that pays for it decides.")}</div><div class="picks">{picks("cat", CATEGORIES)}</div></div>
     <div class="field f-full drow">
-      <div><label class="fl" for="f-date">Event start date</label><input class="inp" type="date" id="f-date"></div>
+      <div><div class="flrow"><label class="fl" for="f-date" id="f-date-label">Event start date</label><span id="ed-dateinfo" style="display:none">{info("This is the next date of the series, shown for reference. Editing the whole series changes the details on every upcoming date and leaves the dates themselves where they are. To move one date or take one off the calendar, choose that date in the picker at the top of this form.")}</span></div><input class="inp" type="date" id="f-date"></div>
       <div id="ed-date2"><div class="flrow"><label class="fl" for="f-date2">Event end date</label>{info("Leave blank for a single-day event. A later day makes one entry per day, so a three-day Fleet Week becomes three; each day can then be moved or skipped on its own, and residents RSVP per day.")}</div><input class="inp" type="date" id="f-date2"></div>
       <div><label class="fl" for="f-start">Start time</label><input class="inp" id="f-start" placeholder="5:30 PM" inputmode="text"></div>
       <div><label class="fl" for="f-end">End time</label><input class="inp" id="f-end" placeholder="7:30 PM"></div>

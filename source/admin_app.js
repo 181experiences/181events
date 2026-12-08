@@ -433,6 +433,12 @@
     const wholeSeries = series && $("#ed-occ").style.display !== "none" && $("#f-occ").value === "__all";
     $("#ed-delete").style.display = row && (row.Status || "Draft") === "Draft" && !wholeSeries ? "" : "none";
     $("#ed-delete").textContent = series ? "Delete this date" : "Delete draft";
+    // The whole-series view edits details, never dates: the date shown is only
+    // the next one, and changing it used to move that one date onto another
+    // date of the same series, which put the event on the calendar twice.
+    $("#f-date").disabled = wholeSeries;
+    $("#f-date-label").textContent = wholeSeries ? "Next date of the series" : "Event start date";
+    $("#ed-dateinfo").style.display = wholeSeries ? "" : "none";
     $("#ed-draftnote").style.display = draft ? "" : "none";
     if (draft) $("#ed-draftnote").innerHTML =
       "<strong>A saved draft is loaded below, and it is not on the resident site.</strong> " +
@@ -598,6 +604,11 @@
     const f = readForm();
     f.Status = newStatus;
     const err = validate(f); if (err) { toast(err, "warn"); return; }
+    // One event, one entry a day: a date cannot move onto a day its own series already holds.
+    if (editing.row && f.Date !== editing.row.Date && editing.group
+        && editing.group.rows.some(r => r.id !== editing.row.id && r.Date === f.Date && (r.Status || "Draft") !== "Archived")) {
+      toast(`This series already has ${fmt(f.Date)}. Open that date to change it, or remove this one instead.`, "warn"); return;
+    }
     // The outside-guest box is an action, not a field: read it now, act once
     // the event row exists, and only for a single date.
     const guestBox = $("#f-guests");

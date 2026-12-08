@@ -245,6 +245,7 @@
   .inp{width:100%;padding:8px 11px;font-family:var(--fb);font-size:13.5px;color:var(--ink);background:var(--paper-2);
     border:1px solid var(--line);border-radius:var(--radius);min-height:36px}
   textarea.inp{min-height:110px;resize:vertical;line-height:1.5;font-size:13.5px}
+  .inp:disabled{color:var(--stone);background:transparent;border-style:dashed;cursor:not-allowed}
   .hint{font-size:11.5px;color:var(--stone);margin-top:4px;line-height:1.45}
   /* ---------- info popovers: the form's help, one tap away ---------- */
   .flrow{display:flex;align-items:center;gap:6px;margin-bottom:5px}
@@ -898,7 +899,7 @@
     <div class="field f-full"><label class="fl" for="f-title">Event title</label><input class="inp" id="f-title" autocapitalize="words"></div>
     <div class="field f-full"><div class="flrow"><label class="fl">Category</label><span class="iwrap"><button type="button" class="ib" aria-label="What this does">i</button><span class="ipop">Categories match the budget line items, so the monthly report rolls up against what Scott already sees. When an event could sit in two, the budget that pays for it decides.</span></span></div><div class="picks"><label class="pick" for="cat-0">Morning Offering</label><label class="pick" for="cat-1">Happy Hour</label><label class="pick" for="cat-2">Community Dinner</label><label class="pick" for="cat-3">Culinary Experience</label><label class="pick" for="cat-4">Enrichment Experience</label><label class="pick" for="cat-5">Signature Event</label><label class="pick" for="cat-6">Board Meeting</label></div></div>
     <div class="field f-full drow">
-      <div><label class="fl" for="f-date">Event start date</label><input class="inp" type="date" id="f-date"></div>
+      <div><div class="flrow"><label class="fl" for="f-date" id="f-date-label">Event start date</label><span id="ed-dateinfo" style="display:none"><span class="iwrap"><button type="button" class="ib" aria-label="What this does">i</button><span class="ipop">This is the next date of the series, shown for reference. Editing the whole series changes the details on every upcoming date and leaves the dates themselves where they are. To move one date or take one off the calendar, choose that date in the picker at the top of this form.</span></span></span></div><input class="inp" type="date" id="f-date"></div>
       <div id="ed-date2"><div class="flrow"><label class="fl" for="f-date2">Event end date</label><span class="iwrap"><button type="button" class="ib" aria-label="What this does">i</button><span class="ipop">Leave blank for a single-day event. A later day makes one entry per day, so a three-day Fleet Week becomes three; each day can then be moved or skipped on its own, and residents RSVP per day.</span></span></div><input class="inp" type="date" id="f-date2"></div>
       <div><label class="fl" for="f-start">Start time</label><input class="inp" id="f-start" placeholder="5:30 PM" inputmode="text"></div>
       <div><label class="fl" for="f-end">End time</label><input class="inp" id="f-end" placeholder="7:30 PM"></div>
@@ -2756,6 +2757,12 @@
     const wholeSeries = series && $("#ed-occ").style.display !== "none" && $("#f-occ").value === "__all";
     $("#ed-delete").style.display = row && (row.Status || "Draft") === "Draft" && !wholeSeries ? "" : "none";
     $("#ed-delete").textContent = series ? "Delete this date" : "Delete draft";
+    // The whole-series view edits details, never dates: the date shown is only
+    // the next one, and changing it used to move that one date onto another
+    // date of the same series, which put the event on the calendar twice.
+    $("#f-date").disabled = wholeSeries;
+    $("#f-date-label").textContent = wholeSeries ? "Next date of the series" : "Event start date";
+    $("#ed-dateinfo").style.display = wholeSeries ? "" : "none";
     $("#ed-draftnote").style.display = draft ? "" : "none";
     if (draft) $("#ed-draftnote").innerHTML =
       "<strong>A saved draft is loaded below, and it is not on the resident site.</strong> " +
@@ -2921,6 +2928,11 @@
     const f = readForm();
     f.Status = newStatus;
     const err = validate(f); if (err) { toast(err, "warn"); return; }
+    // One event, one entry a day: a date cannot move onto a day its own series already holds.
+    if (editing.row && f.Date !== editing.row.Date && editing.group
+        && editing.group.rows.some(r => r.id !== editing.row.id && r.Date === f.Date && (r.Status || "Draft") !== "Archived")) {
+      toast(`This series already has ${fmt(f.Date)}. Open that date to change it, or remove this one instead.`, "warn"); return;
+    }
     // The outside-guest box is an action, not a field: read it now, act once
     // the event row exists, and only for a single date.
     const guestBox = $("#f-guests");
