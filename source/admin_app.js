@@ -473,12 +473,14 @@
     const rsvpOn = !!(row && row.RSVP && row.RSVP !== "None");
     const edStemNow = row ? stem(row) : null;
     const hasRsvpers = !!edStemNow && rsvps.some(x => x.event_key === edStemNow);
-    $("#ed-cancel").disabled = !(live && rsvpOn);
-    $("#ed-cancel-note").textContent = live && rsvpOn
-      ? (hasRsvpers
+    // Any Live date can be cancelled, a drop-in one included: with no
+    // sign-up list there is simply nobody to offer a note to.
+    $("#ed-cancel").disabled = !live;
+    $("#ed-cancel-note").textContent = !live ? ""
+      : !rsvpOn ? "Cancelling pulls this date from the calendar. It is a drop-in event, so there is no sign-up list to notify."
+      : hasRsvpers
           ? "Cancelling pulls this date from the calendar and holds its RSVPs. You then choose whether a note to everyone signed up opens; nothing is ever sent on its own."
-          : "Cancelling pulls this date from the calendar. Nobody has signed up yet, so there is nobody to notify.")
-      : "";
+          : "Cancelling pulls this date from the calendar. Nobody has signed up yet, so there is nobody to notify.";
   }
 
   // The outside-guest door. The box offers to reserve the room under Spaces
@@ -1188,8 +1190,10 @@
   async function cancelEvent() {
     const row = editing && editing.row; if (!row) return;
     const st = stem(row);
+    const signUps = rsvps.some(x => x.event_key === st);
     const ok = await dialog(`Cancel ${row.Title}?`,
-      `${esc(fmt(row.Date))}. The date leaves the calendar, its RSVPs stay held, and nothing is sent unless you open the note offered next.`,
+      signUps ? `${esc(fmt(row.Date))}. The date leaves the calendar, its RSVPs stay held, and nothing is sent unless you open the note offered next.`
+        : `${esc(fmt(row.Date))}. The date leaves the calendar. Nobody is signed up, so there is nobody to notify.`,
       [{ label: "Cancel this date", kind: "primary", value: true }, { label: "Keep it on", kind: "quiet", value: null }]);
     if (!ok) return;
     api("/api/events/" + encodeURIComponent(row.id), { method: "PATCH", body: JSON.stringify({ Status: "Unpublished" }) })
@@ -1209,7 +1213,8 @@
           toast(sent ? "Cancelled. Send the note and nobody shows up to an empty room."
             : "Cancelled and pulled from the calendar. Nobody has been told; to offer the note again, publish the date back and cancel once more.");
         } else {
-          toast("Cancelled and pulled from the calendar. Those signed up have no email on file; a call closes the loop.");
+          toast(signUps ? "Cancelled and pulled from the calendar. Those signed up have no email on file; a call closes the loop."
+            : "Cancelled and pulled from the calendar.");
         }
         go("events");
       })
