@@ -1076,10 +1076,11 @@ HTML = f'''<!DOCTYPE html>
   <div class="phead"><h1>Archive</h1></div>
   <div class="psub" id="archcount">Loading&hellip;</div>
   <div class="callout" style="margin:0 0 18px">
-    <strong>Nothing here is lost, and nothing here was filed by hand.</strong> Events drift in on their own when
+    <strong>Nothing here is lost.</strong> Events drift in on their own when
     their last date passes or they are cancelled, bringing their asset kits along: files still download, Canva
-    links still open, ready to serve as templates for the next one. Restoring an event is one edit; set its
-    status back to Live and it walks back out.
+    links still open, ready to serve as templates for the next one. A date archived out of a series that
+    carries on is filed here too, apart from its series. Restoring is one edit; open it, publish it, and it
+    walks back out.
   </div>
   <div id="archlist"></div>
 </div></section>

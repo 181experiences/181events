@@ -1067,10 +1067,11 @@
   <div class="phead"><h1>Archive</h1></div>
   <div class="psub" id="archcount">Loading&hellip;</div>
   <div class="callout" style="margin:0 0 18px">
-    <strong>Nothing here is lost, and nothing here was filed by hand.</strong> Events drift in on their own when
+    <strong>Nothing here is lost.</strong> Events drift in on their own when
     their last date passes or they are cancelled, bringing their asset kits along: files still download, Canva
-    links still open, ready to serve as templates for the next one. Restoring an event is one edit; set its
-    status back to Live and it walks back out.
+    links still open, ready to serve as templates for the next one. A date archived out of a series that
+    carries on is filed here too, apart from its series. Restoring is one edit; open it, publish it, and it
+    walks back out.
   </div>
   <div id="archlist"></div>
 </div></section>
@@ -2522,6 +2523,16 @@
       if (!by.has(key)) by.set(key, { key, series: !!e.Series, rows: [] });
       by.get(key).rows.push(e);
     }
+    // A date archived out of a series that carries on leaves the series: it
+    // is filed as its own listing in the Archive, so the series line, its
+    // count, and its pill read only what is still part of it. Publishing a
+    // filed date again walks it back into the series.
+    for (const g of [...by.values()]) {
+      const filed = g.rows.filter(r => r.Status === "Archived");
+      if (!filed.length || filed.length === g.rows.length) continue;
+      g.rows = g.rows.filter(r => r.Status !== "Archived");
+      by.set("x:" + g.key.slice(2), { key: "x:" + g.key.slice(2), filed: true, rows: filed });
+    }
     const t = today();
     const out = [];
     for (const g of by.values()) {
@@ -2529,9 +2540,17 @@
       g.series = g.rows.length > 1;
       g.head = g.rows.find(r => r.Date >= t) || g.rows[g.rows.length - 1];
       g.upcoming = g.rows.filter(r => r.Date >= t);
-      const st = new Set(g.rows.map(r => r.Status || "Draft"));
+      // The pill speaks for what is still to come; passed dates only speak
+      // once nothing is left ahead.
+      const st = new Set((g.upcoming.length ? g.upcoming : g.rows).map(r => r.Status || "Draft"));
       g.status = st.size === 1 ? [...st][0] : (st.has("Live") ? "Live" : [...st][0]);
       g.mixed = st.size > 1;
+      // The count is the dates residents can see; a series not yet published
+      // counts every date it will have.
+      g.liveN = g.upcoming.filter(r => r.Status === "Live").length;
+      g.offN = g.upcoming.filter(r => r.Status === "Unpublished").length;
+      g.draftN = g.upcoming.filter(r => (r.Status || "Draft") === "Draft").length;
+      g.count = g.liveN || g.upcoming.length;
       out.push(g);
     }
     out.sort((a, b) => (a.head.Date + a.head.Start24).localeCompare(b.head.Date + b.head.Start24));
@@ -2546,7 +2565,7 @@
     const yes = v => v === true || v === "True" ? "Yes" : "No";
     const dash = v => v == null || v === "" ? "&mdash;" : esc(String(v));
     const dates = g.series
-      ? `${g.upcoming.length || g.rows.length} dates &middot; ${fmt((g.upcoming[0] || g.rows[0]).Date)} to ${fmt((g.upcoming[g.upcoming.length - 1] || g.rows[g.rows.length - 1]).Date)}`
+      ? `${g.count || g.upcoming.length || g.rows.length} dates &middot; ${fmt((g.upcoming[0] || g.rows[0]).Date)} to ${fmt((g.upcoming[g.upcoming.length - 1] || g.rows[g.rows.length - 1]).Date)}`
       : fmt(h.Date);
     const counts = rsvpForGroup(g);
     const cell = (l, v) => `<div><span class="ql">${l}</span><span class="qd">${v}</span></div>`;
@@ -2595,11 +2614,11 @@
         : `${counts.heads}${h.Capacity && !g.series ? ` of ${h.Capacity}` : ""}${counts.wait ? ` · ${counts.wait} waiting` : ""}`;
       const kits = kitCount(masterKey(h));
       return `<div class="erow ${cls(g.status)}${g.mixed ? " live" : ""}" data-key="${esc(g.key)}">
-        <div class="ecell etitle"><span class="et"><button class="etbtn" data-qview="${esc(g.key)}" title="A view-only look at the record; Edit is for changing it">${esc(h.Title)}</button>${extra}</span><span class="esub">${esc(h.Category)} &middot; ${when}${g.series ? ` &middot; ${g.upcoming.length} upcoming` : ""}</span></div>
+        <div class="ecell etitle"><span class="et"><button class="etbtn" data-qview="${esc(g.key)}" title="A view-only look at the record; Edit is for changing it">${esc(h.Title)}</button>${extra}</span><span class="esub">${esc(h.Category)} &middot; ${when}${g.series ? ` &middot; ${g.count} upcoming${g.liveN && g.offN ? ` &middot; ${g.offN} off the calendar` : ""}${g.liveN && g.draftN ? ` &middot; ${g.draftN} in draft` : ""}` : ""}</span></div>
         <div class="ecell"><span class="pill ${cls(g.status)}">${esc(g.mixed ? "Mixed" : g.status)}</span></div>
         <div class="ecell"><span class="lbl">RSVPs</span>${rsvp}</div>
         <div class="ecell"><span class="lbl">Asset kit</span>${kits} of 6</div>
-        <div class="ecell eact">${g.series ? `<button class="mini ghost" data-dates="${esc(g.key)}">${(g.upcoming.length || g.rows.length)} dates</button>` : ""}<button class="mini ghost" data-copylink="${esc(stem(h))}" title="Copies this date's page address, for emails and reminders">Link</button><button class="mini ghost" data-copyshort="${esc(h.Slug || slugify(h.Title || ""))}" title="The standing address: always lands on the next upcoming date of this event, so QR codes, stills, and print never go stale">Short link</button><button class="mini ghost" data-qr="e|${esc(h.Slug || slugify(h.Title || ""))}|${esc(h.Title || "")}" title="A QR code of the standing address, on a clear background, for flyers and the screens">QR</button><button class="mini" data-edit="${esc(g.key)}">Edit</button>${g.status === "Unpublished" ? `<button class="mini ghost" data-archive="${esc(g.key)}" title="Filed away, kept for reporting">Archive</button>` : ""}${g.rows.every(r => (r.Status || "Draft") === "Draft") ? `<button class="mini ghost" data-evdelete="${esc(g.key)}" title="Drafts only: residents never saw it, so nothing is lost">Delete draft</button>` : ""}</div>
+        <div class="ecell eact">${g.series ? `<button class="mini ghost" data-dates="${esc(g.key)}">${(g.count || g.rows.length)} date${(g.count || g.rows.length) === 1 ? "" : "s"}</button>` : ""}<button class="mini ghost" data-copylink="${esc(stem(h))}" title="Copies this date's page address, for emails and reminders">Link</button><button class="mini ghost" data-copyshort="${esc(h.Slug || slugify(h.Title || ""))}" title="The standing address: always lands on the next upcoming date of this event, so QR codes, stills, and print never go stale">Short link</button><button class="mini ghost" data-qr="e|${esc(h.Slug || slugify(h.Title || ""))}|${esc(h.Title || "")}" title="A QR code of the standing address, on a clear background, for flyers and the screens">QR</button><button class="mini" data-edit="${esc(g.key)}">Edit</button>${g.status === "Unpublished" ? `<button class="mini ghost" data-archive="${esc(g.key)}" title="Filed away, kept for reporting">Archive</button>` : ""}${g.rows.every(r => (r.Status || "Draft") === "Draft") ? `<button class="mini ghost" data-evdelete="${esc(g.key)}" title="Drafts only: residents never saw it, so nothing is lost">Delete draft</button>` : ""}</div>
       </div>
       <div class="edates" data-dates-for="${esc(g.key)}" style="display:none">${(g.upcoming.length ? g.upcoming : g.rows).map(r => `
         <div class="edrow"><span class="edwhen">${esc(fmt(r.Date))} &middot; ${esc(r.Start)}</span>
@@ -2608,7 +2627,8 @@
           <button class="mini ghost" data-copylink="${esc(stem(r))}" title="Copies this date's page address">Link</button>
           <button class="mini ghost" data-qr="d|${esc(stem(r))}|${esc(r.Title || "")} · ${esc(fmt(r.Date))}" title="A QR code of this date's own page">QR</button>
           <button class="mini" data-editrow="${esc(g.key)}|${esc(r.id)}">Edit this date</button>
-          ${(r.Status || "Draft") === "Draft" ? `<button class="mini ghost" data-rowdelete="${esc(g.key)}|${esc(r.id)}" title="Drafts only: removes just this date; the rest of the series stays">Delete this date</button>` : ""}</div>`).join("")}${g.upcoming.length && g.rows.length > g.upcoming.length ? `
+          ${(r.Status || "Draft") === "Draft" ? `<button class="mini ghost" data-rowdelete="${esc(g.key)}|${esc(r.id)}" title="Drafts only: removes just this date; the rest of the series stays">Delete this date</button>` : ""}
+          ${r.Status === "Unpublished" ? `<button class="mini ghost" data-rowarchive="${esc(g.key)}|${esc(r.id)}" title="Files this date in the Archive and takes it out of the series; publishing it again walks it back">Archive this date</button>` : ""}</div>`).join("")}${g.upcoming.length && g.rows.length > g.upcoming.length ? `
         <div class="edrow" style="color:var(--stone)">${g.rows.length - g.upcoming.length} passed date${g.rows.length - g.upcoming.length === 1 ? "" : "s"} ride with the listing, in reporting and later in the Archive.</div>` : ""}
       </div>
       <div class="qv" data-qview-for="${esc(g.key)}" style="display:none">${qvHtml(g)}</div>`;
@@ -2807,7 +2827,12 @@
   }
 
   function openEditor(key, rowId) {
-    const g = key ? groups().find(x => x.key === key) : null;
+    const all = key ? groups() : [];
+    let g = key ? all.find(x => x.key === key) : null;
+    // A date changes listing when it is archived or published back, so a key
+    // from before the change still finds its row.
+    if (rowId && !(g && g.rows.some(r => r.id === rowId))) g = all.find(x => x.rows.some(r => r.id === rowId)) || g;
+    if (g && g.filed && !rowId) rowId = g.head.id;
     const row = g ? (rowId ? g.rows.find(r => r.id === rowId) : g.head) : null;
     editing = { group: g, row };
     // A Live row with a working copy opens showing the working copy; the row
@@ -2818,7 +2843,7 @@
     $("#ed-title").textContent = row ? "Edit event" : "New event";
     $("#ed-sub").textContent = !row ? "Fill in the essentials, save a draft, and come back to it."
       : wholeSeries ? `${e.Title} · the whole series, ${g.upcoming.length} upcoming dates`
-      : `${e.Title} · ${fmtLong(e.Date)}${g && g.series ? " · one date of the series" : ""}`;
+      : `${e.Title} · ${fmtLong(e.Date)}${g && g.filed ? " · archived out of its series" : g && g.series ? " · one date of the series" : ""}`;
     // occurrence picker for a series: the whole series leads, then each date.
     const occ = $("#ed-occ");
     if (g && g.series) {
@@ -2829,9 +2854,9 @@
       const occRows = g.upcoming.length ? [...g.upcoming] : [...g.rows];
       if (row && !occRows.includes(row)) occRows.unshift(row);
       $("#f-occ").innerHTML =
-        `<option value="__all"${wholeSeries ? " selected" : ""}>The whole series · every upcoming date</option>`
+        (g.filed ? "" : `<option value="__all"${wholeSeries ? " selected" : ""}>The whole series · every upcoming date</option>`)
         + occRows.map(r => `<option value="${esc(r.id)}"${!wholeSeries && r.id === e.id ? " selected" : ""}>${esc(fmt(r.Date))} · ${esc(r.Status || "Draft")}${r.Moved ? " · moved" : ""}${r.Date < today() ? " · passed" : ""}</option>`).join("");
-      $("#ed-scope").style.display = "";
+      $("#ed-scope").style.display = g.filed ? "none" : "";
       $("#f-scope").checked = wholeSeries;
       $("#f-scope-n").textContent = String(g.upcoming.length);
     } else { occ.style.display = "none"; $("#ed-scope").style.display = "none"; $("#f-scope").checked = false; }
@@ -2929,9 +2954,12 @@
     f.Status = newStatus;
     const err = validate(f); if (err) { toast(err, "warn"); return; }
     // One event, one entry a day: a date cannot move onto a day its own series already holds.
-    if (editing.row && f.Date !== editing.row.Date && editing.group
-        && editing.group.rows.some(r => r.id !== editing.row.id && r.Date === f.Date && (r.Status || "Draft") !== "Archived")) {
-      toast(`This series already has ${fmt(f.Date)}. Open that date to change it, or remove this one instead.`, "warn"); return;
+    const sk = r => r.Slug || slugify(r.Title || "");
+    const back = !!(editing.row && editing.row.Status === "Archived" && f.Status !== "Archived");
+    if (editing.row && (f.Date !== editing.row.Date || back) && (editing.row.Series || editing.group)
+        && events.some(r => r.id !== editing.row.id && r.Date === f.Date && sk(r) === sk(editing.row) && (r.Status || "Draft") !== "Archived")) {
+      toast(back ? `${fmt(f.Date)} is already on the calendar for this event, so this copy stays in the Archive.`
+        : `This series already has ${fmt(f.Date)}. Open that date to change it, or remove this one instead.`, "warn"); return;
     }
     // The outside-guest box is an action, not a field: read it now, act once
     // the event row exists, and only for a single date.
@@ -3205,6 +3233,20 @@
       } else toast("Window saved. It takes effect at the next publish.");
     } catch (e) { toast(e.message, "warn"); }
     finally { btn.disabled = false; }
+  }
+
+  // One Unpublished date of a series, filed from the dates list. It is
+  // already off the calendar, so nothing rebuilds and nobody needs telling.
+  async function archiveRow(key, id) {
+    const g = groups().find(x => x.key === key); if (!g) return;
+    const r = g.rows.find(x => String(x.id) === String(id)); if (!r || r.Status !== "Unpublished") return;
+    try {
+      Object.assign(r, await api("/api/events/" + encodeURIComponent(r.id), { method: "PATCH", body: JSON.stringify({ Status: "Archived" }) }));
+      renderAll();
+      const d = document.querySelector(`[data-dates-for="${CSS.escape(key)}"]`);
+      if (d) d.style.display = "";
+      toast(`${fmt(r.Date)} is filed in the Archive and out of the series.`);
+    } catch (e) { toast(e.message, "warn"); }
   }
 
   async function archiveGroup(key) {
@@ -5520,9 +5562,13 @@
       : "Empty so far. Events arrive here on their own once their last date passes.";
     box.innerHTML = gs.map(g => {
       const first = g.rows[0].Date, last = g.rows[g.rows.length - 1].Date;
-      const span = g.series ? `${fmt(first)} to ${fmt(last)}` : fmt(g.head.Date);
+      const span = g.filed
+        ? (g.rows.length <= 4 ? g.rows.map(r => fmt(r.Date)).join(" · ") : `${g.rows.length} dates, ${fmt(first)} to ${fmt(last)}`) + " · out of the series"
+        : g.series ? `${fmt(first)} to ${fmt(last)}` : fmt(g.head.Date);
       const why = g.status === "Archived" ? "Archived" : g.status === "Unpublished" ? "Cancelled" : "Passed";
       const sub = `${esc(span)} &middot; <span class="pill ${cls(g.status === "Live" ? "archived" : g.status)}">${why}</span> <button class="mini ghost" data-edit="${esc(g.key)}" style="margin-left:8px">Open</button>`;
+      // A filed date keeps no kit of its own; the series it left still holds it.
+      if (g.filed) return `<div class="acard"><div class="ahead"><span><span class="at">${esc(g.head.Title)}</span><span class="asub">${sub}</span></span></div></div>`;
       return assetCard(g, sub);
     }).join("");
   }
@@ -7404,7 +7450,7 @@
       }
       return;
     }
-    const b = ev.target.closest("[data-edit],[data-archive],[data-new],[data-edpublish],[data-edsavedraft],[data-eddiscard],[data-edarchive],[data-eddelete],[data-histload],[data-savewindow],[data-addloc],[data-addhost],[data-delloc],[data-delhost],[data-period],[data-publish],[data-fmt],[data-dates],[data-editrow],[data-rowdelete],[data-export],[data-evdelete],[data-acal],[data-acev],[data-acalqv],[data-dashfold],[data-qview],[data-pgnew],[data-pgedit],[data-pgcopylink],[data-pbadd],[data-pbmove],[data-pbdel],[data-pgpublish],[data-pgsavedraft],[data-pgdiscard],[data-pgarchive],[data-pgdelete],[data-pgcopy]");
+    const b = ev.target.closest("[data-edit],[data-archive],[data-new],[data-edpublish],[data-edsavedraft],[data-eddiscard],[data-edarchive],[data-eddelete],[data-histload],[data-savewindow],[data-addloc],[data-addhost],[data-delloc],[data-delhost],[data-period],[data-publish],[data-fmt],[data-dates],[data-editrow],[data-rowdelete],[data-rowarchive],[data-export],[data-evdelete],[data-acal],[data-acev],[data-acalqv],[data-dashfold],[data-qview],[data-pgnew],[data-pgedit],[data-pgcopylink],[data-pbadd],[data-pbmove],[data-pbdel],[data-pgpublish],[data-pgsavedraft],[data-pgdiscard],[data-pgarchive],[data-pgdelete],[data-pgcopy]");
     if (!b) return;
     if (b.dataset.pgnew !== undefined) { openPageEditor(null); return; }
     if (b.dataset.pgedit) { openPageEditor(Number(b.dataset.pgedit)); return; }
@@ -7445,6 +7491,7 @@
     }
     if (b.dataset.evdelete) { deleteDraftGroup(b.dataset.evdelete); return; }
     if (b.dataset.rowdelete) { const [k, id] = b.dataset.rowdelete.split("|"); deleteDraftRow(k, id); return; }
+    if (b.dataset.rowarchive) { const [k, id] = b.dataset.rowarchive.split("|"); archiveRow(k, id); return; }
     if (b.dataset.eddelete !== undefined) {
       if (editing && editing.group && editing.row) deleteDraftRow(editing.group.key, editing.row.id);
       return;

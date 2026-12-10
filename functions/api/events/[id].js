@@ -36,14 +36,19 @@ export async function onRequestPatch({ request, params, env }) {
   if (!before) return json({ error: "No such event" }, 404);
   // One event, one entry a day. A date moved onto a day that already holds
   // this same event (the same slug) would put it on the calendar twice and
-  // fold two entries onto one RSVP address, so the move is refused.
+  // fold two entries onto one RSVP address, so the move is refused. The same
+  // holds for an archived date walking back out onto a day that is taken.
   const toDate = cols.includes("date") ? vals[cols.indexOf("date")] : before.date;
   const toSlug = cols.includes("slug") ? vals[cols.indexOf("slug")] : before.slug;
-  if (toDate && toSlug && (toDate !== before.date || toSlug !== before.slug)) {
+  const toStatus = cols.includes("status") ? vals[cols.indexOf("status")] : before.status;
+  const back = before.status === "Archived" && (toStatus || "Draft") !== "Archived";
+  if (toDate && toSlug && (toDate !== before.date || toSlug !== before.slug || back)) {
     const twin = await env.DB.prepare(
       "SELECT id FROM events WHERE date=? AND slug=? AND id<>? AND COALESCE(status,'Draft')<>'Archived' LIMIT 1")
       .bind(toDate, toSlug, id).first();
-    if (twin) return json({ error: "That day already holds this event. Open that date to change it, or remove this one instead." }, 409);
+    if (twin) return json({ error: back
+      ? "That day is already on the calendar for this event, so this copy stays in the Archive."
+      : "That day already holds this event. Open that date to change it, or remove this one instead." }, 409);
   }
   const sql = `UPDATE events SET ${cols.map(c => c + "=?").join(",")}, draft_json=NULL WHERE id=? RETURNING *`;
   const row = await env.DB.prepare(sql).bind(...vals, id).first();
