@@ -268,6 +268,9 @@ listed for search engines.
   beside the page. To replace one, drop the new PDF in under the same file
   name and push. Never put a document prepared for one resident there: the
   agreement on the page is the standard one with the date left open.
+- **The pictures** live in `source/hosting_page/img/`, each with a smaller copy for phones, and are
+  named in `PICS` at the top of `build_hosting.py`. To change one, replace both files under the
+  same names and push.
 - **When a figure, a name or a deadline changes**, change it in the document
   and in the facts at the top of `build_hosting.py`, in the same commit, so
   the page and the paper never disagree. The Residence Event Agreement

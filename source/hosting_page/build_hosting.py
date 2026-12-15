@@ -48,7 +48,15 @@ DOCS = {
                  "One page. The kitchen, cleaning, arrivals and music, in practice."),
 }
 FILES = [d[0] for d in DOCS.values()]
-IMAGES = []
+# The pictures, kept in img/ and copied beside the page. Each has a smaller
+# copy for phones, named in the srcset below.
+PICS = {
+    "bar": (1000, 751, 640, "The South Lounge Bar: a curved marble bar, red velvet stools and the city beyond the terrace doors."),
+    "dining": (751, 1000, 520, "The Dining Room: a long wooden table set with twelve chairs, under a lit ceiling."),
+    "lounge": (1000, 750, 640, "A lounge in The Residents' Club: sofas and armchairs beside a pale stone wall."),
+    "tower": (1600, 1066, 900, "181 Fremont at dusk, with the Bay Bridge lit behind it."),
+}
+IMAGES = [f for k, v in PICS.items() for f in (f"{k}.jpg", f"{k}-{v[2]}.jpg")]
 
 COVERAGES = [
     ("General liability", "$1,000,000 per occurrence plus $1,000,000 excess, or $2,000,000 combined single limit"),
@@ -154,24 +162,86 @@ COI_MAIL = mailto(CONTACT["email"], "Certificate of insurance for an event at 18
 
 # ------------------------------------------------------------------ the skin
 CSS = page_renderer.CSS + r"""
+  h3{font-family:'Marcellus',Georgia,serif;font-weight:400;color:var(--ink);font-size:clamp(20px,5vw,23px);margin:30px 0 8px}
+  h2.sec.first{border-top:none;padding-top:0;margin-top:0}
+
+  /* pictures: wider than the text column, edge to edge on a phone */
+  .bleed{margin-left:calc(50% - min(500px, 50vw - 20px));margin-right:calc(50% - min(500px, 50vw - 20px))}
+  figure.pic{margin-top:0;margin-bottom:30px}
+  figure.pic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);background:var(--line)}
+  figure.pic.tall img{aspect-ratio:3/2}
+  figure.pic.band{margin-top:46px;margin-bottom:0}
+  figure.pic.band img{aspect-ratio:21/9}
+  figcaption{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);font-weight:600;margin-top:10px}
+  @media(max-width:600px){
+    .bleed{margin-left:-20px;margin-right:-20px}
+    figure.pic img{border-radius:0;aspect-ratio:4/3}
+    figure.pic.band img{aspect-ratio:16/9}
+    figcaption{padding:0 20px}
+  }
+
+  /* the figures at a glance */
+  .glance{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .glance div{padding:18px 14px 16px;border-left:1px solid var(--line)}
+  .glance div:first-child{border-left:none;padding-left:0}
+  .glance b{display:block;font-family:'Marcellus',Georgia,serif;font-weight:400;color:var(--ink);font-size:clamp(24px,5.4vw,30px);line-height:1.15}
+  .glance span{display:block;font-size:14.5px;line-height:1.4;color:var(--ink-soft);margin-top:4px}
+  @media(max-width:600px){
+    .glance{grid-template-columns:1fr 1fr}
+    .glance div{padding-left:14px}
+    .glance div:nth-child(odd){border-left:none;padding-left:0}
+    .glance div:nth-child(n+3){border-top:1px solid var(--line)}
+  }
+
   .jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px}
   .jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);
     border-radius:999px;background:var(--paper-2);color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}
   .jump a:hover{border-color:var(--ink)}
-  h3{font-family:'Marcellus',Georgia,serif;font-weight:400;color:var(--ink);font-size:clamp(20px,5vw,23px);margin:30px 0 8px}
+
+  /* steps beside a picture */
+  .split{display:grid;grid-template-columns:1fr 320px;gap:36px;align-items:stretch;margin-top:46px;padding-top:36px;border-top:1px solid var(--line)}
+  .split h2.sec{border-top:none;padding-top:0;margin-top:0}
+  .split figure{margin:0;display:flex;flex-direction:column}
+  .split figure img{display:block;width:100%;flex:1;min-height:0;height:100%;object-fit:cover;border-radius:var(--radius);background:var(--line)}
+  @media(max-width:820px){
+    .split{grid-template-columns:1fr;gap:26px}
+    .split figure img{flex:none;height:auto;aspect-ratio:4/3;object-position:50% 62%}
+  }
+  @media(max-width:600px){
+    .split{margin-left:0;margin-right:0}
+    .split figure{margin:0 -20px}
+    .split figure img{border-radius:0}
+  }
   .steps{list-style:none;margin:0 0 8px;padding:0;counter-reset:s}
-  .steps li{position:relative;counter-increment:s;padding:16px 0 16px 58px;border-top:1px solid var(--line)}
+  .steps li{position:relative;counter-increment:s;padding:14px 0 14px 58px;border-top:1px solid var(--line);color:var(--ink-soft)}
   .steps li:first-child{border-top:none}
-  .steps li::before{content:counter(s);position:absolute;left:0;top:16px;width:40px;height:40px;border-radius:50%;
+  .steps li::before{content:counter(s);position:absolute;left:0;top:14px;width:40px;height:40px;border-radius:50%;
     border:1px solid var(--red);color:var(--red);font-family:'Marcellus',Georgia,serif;font-size:20px;
     display:flex;align-items:center;justify-content:center}
   .steps b{display:block;color:var(--ink);font-weight:600}
+
+  /* three facts with a mark each */
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:26px 0 24px}
+  .trio svg{width:30px;height:30px;color:var(--red);display:block;margin-bottom:10px}
+  .trio .lab,.send .lab,.check .lab,.day .lab{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);font-weight:600}
+  .trio p{margin:4px 0 0;font-size:17px;line-height:1.5;color:var(--ink-body)}
+  @media(max-width:600px){
+    .trio{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+    .trio div{position:relative;padding:14px 0 14px 46px;border-bottom:1px solid var(--line)}
+    .trio svg{position:absolute;left:0;top:16px;margin:0}
+  }
+  .flag{border-left:4px solid var(--red);padding:4px 0 4px 16px;margin:0 0 24px;color:var(--ink)}
+
   .kv{margin:0 0 22px;border-top:1px solid var(--line)}
   .kv div{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
-  .kv dt,.kv .k{color:var(--stone);font-size:16px;font-weight:600}
+  .kv .k{color:var(--stone);font-size:16px;font-weight:600}
   .kv .v{color:var(--ink-body)}
   .kv .v b{color:var(--ink);font-weight:600}
-  @media(max-width:520px){.kv div{grid-template-columns:1fr}}
+  .kv.money div{grid-template-columns:1fr auto}
+  .kv.money .k{color:var(--ink-body);font-weight:400;font-size:inherit}
+  .kv.money .v{text-align:right;white-space:nowrap}
+  @media(max-width:520px){.kv:not(.money) div{grid-template-columns:1fr}}
+
   .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
   .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:var(--radius);
     background:var(--ink);color:var(--paper-2);border:1px solid var(--ink);text-decoration:none;font-size:15px;
@@ -179,48 +249,52 @@ CSS = page_renderer.CSS + r"""
   .btn:hover{background:#000}
   .btn.ghost{background:var(--paper-2);color:var(--ink);border-color:var(--line)}
   .btn.ghost:hover{border-color:var(--ink);background:var(--paper-2)}
-  .wrap p a.btn,.wrap li a.btn{color:var(--paper-2);text-decoration:none}
   .btn svg{width:18px;height:18px;flex:none}
   button.btn[data-copy]{display:none}
   .js button.btn[data-copy]{display:inline-flex}
-  .card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+
+  .card{background:var(--paper-2);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:var(--radius);
     padding:clamp(18px,4.5vw,26px) clamp(18px,4.5vw,28px);margin:0 0 22px}
-  .card.red{border-left:4px solid var(--red)}
   .card h3{margin-top:0}
-  .card p:last-child,.card .btnrow:last-child{margin-bottom:0}
+  .card p{margin:0 0 10px}
+  .card .btnrow:last-child{margin-bottom:0}
   .send{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 22px}
-  .send .lab{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);font-weight:600;margin:0 0 6px}
-  .send .url{display:block;font-weight:600;color:var(--ink);font-size:clamp(17px,4.6vw,20px);word-break:break-all;margin:0 0 4px}
-  .send p{margin:0;font-size:16.5px;color:var(--ink-soft)}
-  .checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
-  @media(max-width:560px){.checks{grid-template-columns:1fr}}
+  .send .url{display:block;font-weight:600;color:var(--ink);font-size:clamp(17px,4.6vw,20px);word-break:break-all;margin:4px 0 0}
+
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
   .check{background:var(--paper-2);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:var(--radius);padding:16px 18px}
-  .check .lab{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);font-weight:600}
-  .check .amt{font-family:'Marcellus',Georgia,serif;color:var(--ink);font-size:clamp(28px,7vw,34px);line-height:1.2;margin:4px 0}
-  .check p{margin:0;font-size:16.5px;color:var(--ink-soft)}
-  .when{margin:0 0 22px;padding:0;list-style:none;border-left:2px solid var(--line)}
-  .when li{position:relative;padding:0 0 20px 22px}
-  .when li:last-child{padding-bottom:0}
-  .when li::before{content:"";position:absolute;left:-6px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--red)}
-  .when b{display:block;color:var(--ink);font-weight:600}
-  .doc{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--line)}
+  .check .amt,.day .amt{font-family:'Marcellus',Georgia,serif;color:var(--ink);font-size:clamp(26px,7vw,34px);line-height:1.2;margin:4px 0}
+  .check p,.day p{margin:0;font-size:16.5px;line-height:1.5;color:var(--ink-soft)}
+  @media(max-width:420px){.checks{grid-template-columns:1fr}}
+
+  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .day{padding:18px 18px 18px 18px;border-left:1px solid var(--line)}
+  .day:first-child{border-left:none;padding-left:0}
+  .day .amt{font-size:clamp(24px,5.4vw,28px)}
+  @media(max-width:600px){
+    .days{grid-template-columns:1fr}
+    .day{border-left:none;padding-left:0;border-top:1px solid var(--line)}
+    .day:first-child{border-top:none}
+  }
+
+  .doc{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}
   .doc:first-of-type{border-top:none}
-  .doc .dn{flex:1 1 260px}
+  .doc .dn{flex:1 1 240px}
   .doc .dn b{display:block;color:var(--ink);font-weight:600}
-  .doc .dn span{font-size:16.5px;color:var(--ink-soft)}
-  .doc .who{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--red);margin-bottom:2px}
+  .doc .who{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--stone)}
   .names{list-style:none;margin:0 0 8px;padding:0;counter-reset:n}
   .names li{counter-increment:n;position:relative;padding:9px 0 9px 34px;border-top:1px solid var(--line);color:var(--ink)}
   .names li:first-child{border-top:none}
   .names li::before{content:counter(n);position:absolute;left:0;top:9px;color:var(--red);font-weight:600}
-  pre.broker{white-space:pre-wrap;word-break:break-word;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  pre.broker{white-space:pre-wrap;word-break:break-word;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
     padding:14px 16px;margin:0 0 6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;color:var(--ink)}
   .note{font-size:16.5px;color:var(--ink-soft)}
   .govern{font-size:16px;color:var(--stone);border-top:1px solid var(--line);margin-top:40px;padding-top:18px}
-  .contact b{color:var(--ink);font-weight:600}
+  .contact{font-size:clamp(19px,4.8vw,22px)}
+  .contact b{display:block;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);font-weight:600;margin-bottom:4px}
   .mocknote{background:#1b3a6b;color:#fff;text-align:center;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px;margin:0 -20px}
   @media print{
-    .jump,.btnrow,.back,button.btn{display:none !important}
+    .jump,.btnrow,.back,button.btn,figure{display:none !important}
     body{background:#fff;font-size:12pt}
     details{border:none}
     details>*{display:block !important}
@@ -236,15 +310,29 @@ COPY_JS = ('<script>document.documentElement.className+=" js";document.addEventL
            'function fall(){var r=document.createRange();r.selectNodeContents(u);var s=getSelection();s.removeAllRanges();s.addRange(r);say("Selected")}'
            'if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){say("Copied")},fall)}else{fall()}});</script>')
 
-ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>'
-ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>'
-ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>'
+_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+ICON_DL = _SVG.format(w=1.7, d='<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/>')
+ICON_COPY = _SVG.format(w=1.7, d='<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>')
+ICON_MAIL = _SVG.format(w=1.7, d='<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/>')
+# Line marks for the three insurance facts: a cloche, a calendar, a clock.
+ART_WHO = _SVG.format(w=1.3, d='<path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8.5V11"/><circle cx="12" cy="7" r="1.5"/>')
+ART_WHEN = _SVG.format(w=1.3, d='<rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8.5 14.5l2.5 2.5 4.5-5"/>')
+ART_LONG = _SVG.format(w=1.3, d='<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>')
+
+
+def pic(key, caption="", cls="", sizes="(max-width:1040px) 100vw, 1000px", lazy=True):
+    w, h, small, alt = PICS[key]
+    cap = f"<figcaption>{caption}</figcaption>" if caption else ""
+    lz = ' loading="lazy"' if lazy else ""
+    return (f'<figure class="pic bleed {cls}"><img src="/hosting/img/{key}.jpg" '
+            f'srcset="/hosting/img/{key}-{small}.jpg {small}w, /hosting/img/{key}.jpg {w}w" sizes="{sizes}" '
+            f'width="{w}" height="{h}" alt="{e(alt)}"{lz}>{cap}</figure>')
 
 
 def dl(key, label=None, ghost=False):
-    f, title, _ = DOCS[key]
+    f = DOCS[key][0]
     return (f'<a class="btn{" ghost" if ghost else ""}" href="/hosting/{f}" download="{f}">'
-            f'{ICON_DL}{label or "Download PDF"}</a>')
+            f'{ICON_DL}{label or "Download"}</a>')
 
 
 def copy_btn(target, label, ghost=True):
@@ -256,22 +344,30 @@ def mail_btn(href, label, ghost=True):
     return f'<a class="btn{" ghost" if ghost else ""}" href="{e(href)}">{ICON_MAIL}{label}</a>'
 
 
-def kv(rows):
-    return '<div class="kv">' + "".join(
+def kv(rows, cls=""):
+    return f'<div class="kv {cls}">' + "".join(
         f'<div><span class="k">{k}</span><span class="v">{v}</span></div>' for k, v in rows) + "</div>"
 
 
+def fold(title, inner):
+    return (f'<details><summary><span class="dy">{title}</span><span class="chev">&rsaquo;</span></summary>'
+            f'<div class="dbody">{inner}</div></details>')
+
+
+def facts(items):
+    return '<ul class="facts">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+
+
 def doc_row(key, who):
-    f, title, sub = DOCS[key]
-    return (f'<div class="doc"><div class="dn"><span class="who">{who}</span><b>{title}</b><span>{sub}</span></div>'
+    f, title, _ = DOCS[key]
+    return (f'<div class="doc"><div class="dn"><span class="who">{who}</span><b>{title}</b></div>'
             f'{dl(key, ghost=True)}</div>')
 
 
-def contact_block(lead):
+def contact_block():
     return (f'<h2 class="sec" id="contact">Questions</h2>'
-            f'<p class="sd">{lead}</p>'
-            f'<p class="contact"><b>{CONTACT["role"]}</b><br>'
-            f'<a href="mailto:{CONTACT["email"]}">{CONTACT["email"]}</a> &middot; '
+            f'<p class="contact"><b>{CONTACT["role"]}</b>'
+            f'<a href="mailto:{CONTACT["email"]}">{CONTACT["email"]}</a><br>'
             f'<a href="tel:{CONTACT["tel"]}">{CONTACT["phone"]}</a></p>')
 
 
@@ -283,7 +379,7 @@ def requirements_html():
         + '<h3>Certificate holder</h3>'
         + f'<p><b style="color:var(--ink);font-weight:600">{HOLDER[0]}</b><br>{HOLDER[1]}</p>'
         + '<h3>Additional named insureds</h3>'
-        + '<p class="note">All six must appear. A certificate naming fewer is returned.</p>'
+        + '<p class="note">All six must appear.</p>'
         + '<ol class="names">' + "".join(f"<li>{e(n)}</li>" for n in INSUREDS) + "</ol>"
         + '<h3>Endorsement forms</h3>'
         + '<p class="note">The form numbers themselves must appear on the certificate.</p>'
@@ -320,213 +416,137 @@ def shell(title, body, mock):
 def resident_body():
     return f"""
 <a class="back" href="/">&larr; Back to the calendar</a>
+{pic("bar", "The South Lounge Bar", lazy=False)}
 
 <div class="eyebrow">The Residents&rsquo; Club</div>
 <h1>Hosting at The Residents&rsquo; Club</h1>
 <div class="tick"></div>
-<p class="lede">The nicest room in the building is available to you. Reserve the Dining Room and South Lounge Bar,
-bring in whoever you like to cook and pour, and we handle the room around you.</p>
+<p class="lede">Reserve the Dining Room and South Lounge Bar, bring in whoever you like to cook and pour, and we
+handle the room around you.</p>
 
-<nav class="jump" aria-label="On this page">
-  <a href="#how">How it works</a>
-  <a href="#insurance">Vendor insurance</a>
-  <a href="#fees">Fees</a>
-  <a href="#dates">Dates to keep</a>
-  <a href="#planning">Planning notes</a>
-  <a href="#documents">Documents</a>
-</nav>
+<div class="glance">
+  <div><b>50 guests</b><span>comfortably. The room holds 100.</span></div>
+  <div><b>5 days</b><span>a week: Monday, Wednesday, Friday, Saturday, Sunday.</span></div>
+  <div><b>8 to 10</b><span>8:00 AM to 10:00 PM.</span></div>
+  <div><b>7 days</b><span>ahead, everything is in.</span></div>
+</div>
 
-<h2 class="sec" id="how" style="border-top:none;padding-top:0;margin-top:0">How it works</h2>
-<p class="sd">Four steps, and only the second ever causes trouble.</p>
-<ol class="steps">
-  <li><b>Ask about your date.</b>The rooms reserve on Mondays, Wednesdays, Fridays, Saturdays and Sundays, between
-    8:00 AM and 10:00 PM. Tuesdays and Thursdays are generally held for our weekly Happy Hour, and exceptions are
-    considered case by case. Every reservation is subject to approval.</li>
-  <li><b>Send us your vendors, early.</b>As soon as you have a chef, a caterer or a bartender, send us their name
-    and contact. We work with them directly on their insurance, which is faster than relaying it through you.</li>
-  <li><b>Sign, and bring two checks.</b>Your date is held while you decide. It is reserved once we have your signed
-    agreement and both checks.</li>
-  <li><b>Lists, then the day.</b>Your guest list reaches us 24 hours ahead. On the day you sign a short inspection
-    before your vendors arrive and another after they leave, and your deposit is released on that basis.</li>
-</ol>
-<div class="btnrow">{mail_btn(DATE_MAIL, "Ask about a date", ghost=False)}</div>
+<div class="split bleed" id="how">
+  <div>
+    <h2 class="sec">How it works</h2>
+    <ol class="steps">
+      <li><b>Ask about your date.</b>Tuesdays and Thursdays are usually held for Happy Hour.</li>
+      <li><b>Send us your vendors.</b>We settle their insurance with them directly.</li>
+      <li><b>Sign, and bring two checks.</b>That reserves the date.</li>
+      <li><b>Send your guest list.</b>Names only, 24 hours ahead.</li>
+    </ol>
+    <div class="btnrow">{mail_btn(DATE_MAIL, "Ask about a date", ghost=False)}</div>
+  </div>
+  <figure><img src="/hosting/img/dining.jpg" srcset="/hosting/img/dining-520.jpg 520w, /hosting/img/dining.jpg 751w"
+    sizes="(max-width:820px) 100vw, 320px" width="751" height="1000" alt="{e(PICS["dining"][3])}" loading="lazy">
+    <figcaption>The Dining Room</figcaption></figure>
+</div>
 
 <h2 class="sec" id="insurance">Vendor insurance</h2>
-<p class="sd">The one piece worth starting early.</p>
-<div class="card red">
+<div class="card">
   <h3>You carry nothing yourself.</h3>
-  <p>Anyone working in the Club on your behalf carries their own insurance and sends us a certificate before the
-  date. No certificate on file, no access. It is the most common reason an event runs into trouble late, and none
-  of it needs to be your problem.</p>
-  <p><b style="color:var(--ink);font-weight:600">The fastest route:</b> send us your vendor&rsquo;s name and contact,
-  and we deal with them directly.</p>
+  <p>Anyone working your event carries their own insurance and sends us a certificate first.
+  No certificate on file, no access.</p>
   <div class="btnrow">{mail_btn(VENDOR_INTRO_MAIL, "Send us your vendor", ghost=False)}</div>
 </div>
-{kv([
-    ("Who needs one", "Caterers, chefs, bartenders, florists, musicians, photographers, rental and delivery companies, d&eacute;cor, audio and janitorial. Anyone working alongside a vendor is covered by that vendor&rsquo;s policy."),
-    ("Who does not", "A restaurant delivering to the lobby, where nobody from their team carries it up or lays it out."),
-    ("When it is due", "<b>Seven days before your event.</b> Fourteen days for events of fifty or more guests."),
-    ("How long it takes", "The same day from an established caterer. One to two weeks from an independent chef, and longer if they are buying coverage for the first time."),
-])}
+<div class="trio">
+  <div>{ART_WHO}<span class="lab">Who</span><p>Chefs, caterers, bartenders, florists, musicians, photographers, rental companies.</p></div>
+  <div>{ART_WHEN}<span class="lab">When</span><p>Seven days before. Fourteen for fifty or more guests.</p></div>
+  <div>{ART_LONG}<span class="lab">How long</span><p>Same day from an established caterer. A week or two from an independent chef.</p></div>
+</div>
+<p class="flag">The detail that gets missed: the certificate must carry specific endorsement form numbers.</p>
 
-<h3>For your vendor</h3>
-<p class="note">Forward the address, or download the one-page requirements and attach it. Both say the same thing.</p>
 <div class="send">
-  <div class="lab">One address to send your vendor</div>
+  <span class="lab">Send this to your vendor</span>
   <span class="url" id="vendor-url">{VENDOR_URL.replace("https://", "")}</span>
-  <p>The full requirements, the wording for their broker, and how load-in works.</p>
-  <div class="btnrow">{copy_btn("vendor-url", "Copy the address")}{mail_btn(FORWARD_MAIL, "Email it to your vendor")}{dl("insurance", "Requirements PDF", ghost=True)}</div>
+  <div class="btnrow">{copy_btn("vendor-url", "Copy the address")}{mail_btn(FORWARD_MAIL, "Email it")}{dl("insurance", "Requirements PDF", ghost=True)}</div>
 </div>
+{fold("What the certificate must show", requirements_html()
+      + '<h3>Why certificates come back</h3>' + facts(RETURNED)
+      + f'<div class="btnrow">{dl("insurance", "Download the requirements")}</div>')}
 
-<h3>Why certificates come back</h3>
-<p class="note">Certificates are often returned for small errors, and correcting one takes days. These are the three
-that catch nearly everyone.</p>
-<ul class="facts">{"".join(f"<li>{r}</li>" for r in RETURNED)}</ul>
+{pic("lounge", cls="band")}
 
-<details>
-  <summary><span class="dy">What the certificate must show</span><span class="chev">&rsaquo;</span></summary>
-  <div class="dbody">
-    {requirements_html()}
-    <div class="btnrow">{dl("insurance", "Download the requirements")}<a class="btn ghost" href="/hosting/vendors">Open the vendor page</a></div>
-  </div>
-</details>
-
-<h2 class="sec" id="fees">Fees</h2>
-<p class="sd">Two checks secure the reservation.</p>
+<h2 class="sec first" id="fees" style="margin-top:36px">Fees</h2>
 <div class="checks">
-  <div class="check"><div class="lab">Check one</div><div class="amt">$1,500</div>
-    <p>Damage deposit, returned when no damage is incurred. $3,000 for fifty or more guests.</p></div>
-  <div class="check"><div class="lab">Check two</div><div class="amt">$350</div>
-    <p>Cleaning fee, covering the standard reset of the room. Any additions below are added to this check.</p></div>
+  <div class="check"><span class="lab">Check one</span><div class="amt">$1,500</div><p>Damage deposit, returned after the event.</p></div>
+  <div class="check"><span class="lab">Check two</span><div class="amt">$350</div><p>Cleaning fee, for the standard reset.</p></div>
 </div>
-<p class="note">Both checks come from a resident&rsquo;s own account, made out to 181 Fremont Residences, and are left
-with the Concierge in the lobby. Checks from outside parties are not accepted.</p>
-
-<h3>If you would like</h3>
+<p class="note">From your own account, payable to 181 Fremont Residences, left with the Concierge.</p>
+<h3>Optional</h3>
 {kv([
-    ("An evening past 10:00 PM", "<b>$250</b> overnight fee"),
-    ("A janitorial attendant during the event", "<b>$51 an hour</b>, four-hour minimum, about $204"),
-    ("Overnight cleanup afterwards", "<b>$204</b> flat, for up to four hours"),
-    ("The terrace windows washed beforehand", "<b>$1,750</b>"),
-])}
-
-<details>
-  <summary><span class="dy">Fifty guests or more</span><span class="chev">&rsaquo;</span></summary>
-  <div class="dbody">
-    <p>The room holds up to 100, and we recommend 50, which keeps the space comfortable to move through. Above 50,
-    a few things change.</p>
-    {kv([
-        ("Request the date", "<b>30 days ahead</b>"),
-        ("Everything in", "Documents, insurance, fees and deposits <b>14 days before</b>"),
-        ("Damage deposit", "<b>$3,000</b>"),
-        ("Security", "Three guards: lobby, elevator and the Club. From $55 an hour each, four-hour minimum, about <b>$660</b>"),
-        ("Janitorial", "Two people, during and after. From $51 an hour each, four-hour minimum, about <b>$408</b>"),
-        ("Marble and floor care", "<b>$500</b>, after the event"),
-    ])}
-    <p class="note">Security and janitorial rates are set by the building&rsquo;s providers and can change. Overtime
-    and holiday pay may apply.</p>
-  </div>
-</details>
+    ("An evening past 10:00 PM", "<b>$250</b>"),
+    ("An attendant during the event", "<b>$51 an hour</b>, 4-hour minimum"),
+    ("Overnight cleanup", "<b>$204</b>"),
+    ("Terrace windows washed", "<b>$1,750</b>"),
+], "money")}
+{fold("Fifty guests or more", kv([
+    ("Request the date", "<b>30 days</b> ahead"),
+    ("Everything in", "<b>14 days</b> ahead"),
+    ("Damage deposit", "<b>$3,000</b>"),
+    ("Security, three guards", "about <b>$660</b>"),
+    ("Janitorial, two people", "about <b>$408</b>"),
+    ("Marble and floor care", "<b>$500</b>"),
+], "money") + '<p class="note">Security and janitorial are billed hourly with a four-hour minimum. Rates can change.</p>')}
 
 <h2 class="sec" id="dates">Dates to keep</h2>
-<p class="sd">Counted back from your event.</p>
-<ul class="when">
-  <li><b>30 days before, for fifty or more guests</b>Your reservation request is in.</li>
-  <li><b>14 days before, for fifty or more guests</b>Everything below is in a week earlier than usual.</li>
-  <li><b>7 days before</b>Your signed agreement, both checks, each vendor&rsquo;s name and certificate of insurance,
-    and the make, model and license plate of any vehicle that needs the loading dock.</li>
-  <li><b>24 hours before</b>Your guest list, names only, and your vendors&rsquo; staff list, with names as they
-    appear on identification.</li>
-  <li><b>The day</b>Vendors may arrive two hours before your start time and are out two hours after it ends. You
-    sign the inspection before they arrive and again after they leave.</li>
-</ul>
-<p class="note">Sending things early costs nothing, and a missed date can put the reservation at risk.</p>
+<div class="days">
+  <div class="day"><span class="lab">Before</span><div class="amt">7 days</div><p>Agreement, both checks, vendor certificates, vehicle details.</p></div>
+  <div class="day"><span class="lab">Before</span><div class="amt">24 hours</div><p>Your guest list and your vendors&rsquo; staff list.</p></div>
+  <div class="day"><span class="lab">The day</span><div class="amt">2 hours</div><p>Vendors arrive up to two hours before, and leave within two hours after.</p></div>
+</div>
+<p class="note">You sign a short inspection before your vendors arrive and again after they leave.
+Your deposit is released on that basis.</p>
 
 <h2 class="sec" id="planning">Planning notes</h2>
-<p class="sd">What to expect, in practice.</p>
-<details>
-  <summary><span class="dy">The kitchen</span><span class="chev">&rsaquo;</span></summary>
-  <div class="dbody">
-    <p>A residential amenity kitchen, not a commercial one. Good for finishing, plating and holding, not for cooking
-    a full menu from raw for a large group.</p>
-    <ul class="facts">
-      <li>Cooking, refrigeration and warming capacity is modest. Ask us what is here before your caterer builds the menu.</li>
-      <li>China and flatware are available and finite. A four-course service for a large party may need more than the Club holds.</li>
-      <li>Glassware is plentiful but unmatched, collected over time. Most hosts rent for a seated dinner.</li>
-      <li>Serving pieces, platters and chafing equipment are limited. Caterers usually bring their own.</li>
-    </ul>
-  </div>
-</details>
-<details>
-  <summary><span class="dy">Cleaning and reset</span><span class="chev">&rsaquo;</span></summary>
-  <div class="dbody">
-    <p>The cleaning fee covers the building&rsquo;s standard reset: restrooms checked partway through, then floors,
-    surfaces, furniture returned to configuration and refuse to the compactor.</p>
-    <ul class="facts">
-      <li>It does not cover an attendant through the event, or the extra work of an unusually messy evening. Both are priced in the Agreement.</li>
-      <li>A carving station, a buffet, or anything involving flour, oil or open sauces is worth an attendant.</li>
-      <li>Your caterer brings their own cleaning supplies and enough staff to set up and break down, and takes all refuse away.</li>
-      <li>Linens are laundered through a service. Items stained beyond normal use are handled as breakage.</li>
-      <li>Glass and china break. Significant loss is replaced at cost.</li>
-    </ul>
-  </div>
-</details>
-<details>
-  <summary><span class="dy">Guests and arrivals</span><span class="chev">&rsaquo;</span></summary>
-  <div class="dbody">
-    <ul class="facts">
-      <li>Your guest list comes to us ahead of the date, names only. Nobody goes up who is not on a list.</li>
-      <li>Vendors go on a separate list, names as they appear on identification, with vehicle details if parking or unloading.</li>
-      <li>A late addition is fine if you tell us. An unannounced arrival at the desk is what creates a scene.</li>
-      <li>Staffing varies by night. If the desk is thin, one person of yours on arrivals is the difference between a welcome and a queue.</li>
-    </ul>
-  </div>
-</details>
-<details>
-  <summary><span class="dy">Sound and music</span><span class="chev">&rsaquo;</span></summary>
-  <div class="dbody">
-    <ul class="facts">
-      <li>Music plays through the house system, which our team runs. It is closed and proprietary; personal devices do not pair with it.</li>
-      <li>Send a playlist ahead of the date and we will have it ready. Spotify is easiest.</li>
-      <li>Personal speakers are not used in the Club. They are the one thing a neighbor always notices.</li>
-      <li>Live music, a trio, a DJ or anything amplified is arranged in advance so we can settle placement and volume.</li>
-    </ul>
-  </div>
-</details>
-<details>
-  <summary><span class="dy">Parking and the loading dock</span><span class="chev">&rsaquo;</span></summary>
-  <div class="dbody">
-    <ul class="facts">
-      <li>Dock access is arranged in advance, with each vehicle&rsquo;s make, model and license plate. Unannounced vehicles are turned away.</li>
-      <li>Spaces are finite and nothing can be promised on the day. Raise parking when you book, not on the morning of the event. December is the worst month to leave it late.</li>
-      <li>Offsite parking within walking distance is the reliable answer.</li>
-      <li>Vendors use the freight elevator throughout, for people and for equipment.</li>
-    </ul>
-  </div>
-</details>
-<details>
-  <summary><span class="dy">Wine, spirits and the doors</span><span class="chev">&rsaquo;</span></summary>
-  <div class="dbody">
-    <ul class="facts">
-      <li>The Association supplies and sells no alcohol. Anything poured is furnished by you as host, and nothing may be sold or charged to a guest.</li>
-      <li>Entry doors stay closed during the event, and sound stays within the rooms you reserved.</li>
-    </ul>
-  </div>
-</details>
+{fold("The kitchen", '<p>A residential kitchen: right for finishing and plating, not for cooking a full menu from raw.</p>' + facts([
+    "Ask us what equipment is here before the menu is set.",
+    "China and flatware are finite.",
+    "Glassware is plentiful but unmatched. Most hosts rent for a seated dinner.",
+    "Caterers usually bring their own serving pieces.",
+]))}
+{fold("Cleaning", facts([
+    "The fee covers the standard reset.",
+    "Your caterer cleans up and takes all refuse away.",
+    "A buffet or a carving station is worth an attendant.",
+    "Breakage and stained linens are replaced at cost.",
+]))}
+{fold("Guests and arrivals", facts([
+    "Everyone going up is on a list.",
+    "A late addition is fine if you tell us.",
+    "One person of yours on arrivals keeps a welcome from becoming a queue.",
+]))}
+{fold("Music", facts([
+    "Music plays through the house system, which our team runs.",
+    "Send a playlist ahead. Spotify is easiest.",
+    "No personal speakers.",
+    "Live music or a DJ is arranged in advance.",
+]))}
+{fold("Parking and the loading dock", facts([
+    "The dock is booked ahead, vehicle by vehicle.",
+    "Spaces are limited. Offsite parking is the reliable answer.",
+    "Vendors use the freight elevator.",
+]))}
+{fold("Wine and spirits", facts([
+    "You provide the alcohol. Nothing is sold or charged to a guest.",
+    "Doors stay closed, and sound stays in the room.",
+]))}
 
 <h2 class="sec" id="documents">Documents</h2>
-<p class="sd">The same four documents you would be handed. Two are yours, two are for your vendors.</p>
-{doc_row("agreement", "For you")}
-{doc_row("planning", "For you")}
-{doc_row("insurance", "Forward to every vendor")}
-{doc_row("loadin", "Forward to every vendor")}
-<p class="note" style="margin-top:14px">The agreement here is the standard one, with the date left open. We prepare
-yours with your date and send it to you to sign.</p>
+{doc_row("agreement", "For you &middot; 2 pages")}
+{doc_row("planning", "For you &middot; 1 page")}
+{doc_row("insurance", "For your vendors &middot; 1 page")}
+{doc_row("loadin", "For your vendors &middot; 2 pages")}
+<p class="note" style="margin-top:10px">The agreement is the standard one. Yours is prepared with your date.</p>
 
-{contact_block("Send us your vendor&rsquo;s name and contact as soon as you have them, or come find us.")}
+{contact_block()}
 
-<p class="govern">This page is a guide and adds nothing to the Residence Event Agreement, which governs. Where the
-two appear to differ, the Agreement controls.</p>
+<p class="govern">A guide only. The Residence Event Agreement governs.</p>
 
 <footer>The Residents&rsquo; Club &middot; 181 Fremont Residences</footer>
 """
@@ -535,114 +555,81 @@ two appear to differ, the Agreement controls.</p>
 # ------------------------------------------------------------------ /hosting/vendors
 def vendor_body():
     return f"""
-<div class="eyebrow" style="margin-top:34px">For vendors &middot; 181 Fremont Residences</div>
-<h1>Working a private event at The Residents&rsquo; Club</h1>
+<div style="height:26px"></div>
+{pic("tower", "181 Fremont Street, San Francisco", lazy=False)}
+
+<div class="eyebrow">For vendors</div>
+<h1>Working an event at The Residents&rsquo; Club</h1>
 <div class="tick"></div>
-<p class="lede">A resident of 181 Fremont has engaged you for an event in the building. Two things get you through
-the door: a certificate of insurance on file, and your names on the list.</p>
+<p class="lede">Two things get you through the door: a certificate of insurance on file, and your names on the list.</p>
 
 <nav class="jump" aria-label="On this page">
   <a href="#insurance">Insurance</a>
   <a href="#broker">For your broker</a>
   <a href="#before">Before the event</a>
-  <a href="#access">Load-in and access</a>
+  <a href="#access">Load-in</a>
   <a href="#documents">Documents</a>
-  <a href="#contact">Contact</a>
 </nav>
 
-<h2 class="sec" id="insurance" style="border-top:none;padding-top:0;margin-top:0">Certificate of insurance</h2>
-<p class="sd">Required of every vendor before access is granted.</p>
-<div class="card red">
+<h2 class="sec first" id="insurance">Certificate of insurance</h2>
+<div class="card">
   <h3>No certificate on file, no access.</h3>
-  <p>Every vendor working at The Residents&rsquo; Club provides a certificate of insurance before coming onto the
-  property. The resident hosting the event is not required to carry this; the obligation sits with each vendor.</p>
-  <p><b style="color:var(--ink);font-weight:600">Due at least seven days before the event</b>, or fourteen days
-  for events of fifty or more guests. Send it as soon as your carrier issues it, not in the final week.
-  Certificates are frequently returned for small errors, and correcting one takes days.</p>
+  <p>Due <b style="color:var(--ink);font-weight:600">seven days before the event</b>, fourteen for fifty or more
+  guests. Send it as soon as it is issued.</p>
   <div class="btnrow">{mail_btn(COI_MAIL, "Email your certificate", ghost=False)}{dl("insurance", "Requirements PDF", ghost=True)}</div>
 </div>
-{kv([("Who this applies to", "Any company or individual engaged to work at the event: caterers and chefs, bar service, rentals and delivery, florists, d&eacute;cor, audio, photography and janitorial. Anyone working alongside the vendor must be covered by that vendor&rsquo;s policy.")])}
+<p class="note">Required of every company or individual working the event. Anyone working alongside you must be
+covered by your policy.</p>
 
 {requirements_html()}
 
-<h3>The three most common reasons a certificate is returned</h3>
-<ul class="facts">{"".join(f"<li>{r}</li>" for r in RETURNED)}</ul>
-<p class="note">Questions are welcome before your carrier issues the certificate. Confirming the wording in advance is
-far quicker than having a document reissued.</p>
+<h3>Why certificates come back</h3>
+{facts(RETURNED)}
+<p class="note">Ask before your carrier issues it. Confirming the wording is quicker than a reissue.</p>
 
 <h2 class="sec" id="broker">For your broker</h2>
-<p class="sd">The exact wording, ready to copy into an email to your insurance broker or carrier.</p>
+<p class="sd">The exact wording, ready to paste into an email.</p>
 <pre class="broker" id="broker-text">{e(BROKER_TEXT)}</pre>
-<div class="btnrow">{copy_btn("broker-text", "Copy the wording", ghost=False)}{dl("insurance", "Requirements PDF", ghost=True)}</div>
+<div class="btnrow">{copy_btn("broker-text", "Copy the wording", ghost=False)}</div>
 
 <h2 class="sec" id="before">Before the event</h2>
-<p class="sd">Due to the {CONTACT["role"]} in advance, together with the resident&rsquo;s signed agreement.</p>
-<ul class="facts">
-  <li>The name of the vendor company.</li>
-  <li>A certificate of insurance meeting the requirements above.</li>
-  <li>The make, model and license plate of any vehicle requiring the loading dock.</li>
-  <li>The name of everyone who will be working the event, as it appears on their identification. The front desk
-    works from the list it is given, and nobody reaches the Club without being on it.</li>
-</ul>
-
-<h2 class="sec" id="access">Load-in and access</h2>
-<p class="sd">How vendors reach the Club, and the condition the space is returned in.</p>
-{kv([
-    ("Access window", "Arrive up to <b>two hours before</b> the event and depart no later than <b>two hours after</b> it. The Club operates between 8:00 AM and 10:00 PM. An event extending beyond 10:00 PM carries an overnight fee, charged to the resident."),
-    ("Arriving", "Check in with the lobby concierge. Every vendor signs in, and you are escorted up on your first arrival."),
-    ("Elevator", "<b>The freight elevator only</b>, throughout the event, for people and for equipment. It is shared with the rest of the building, so allow time at load-in and load-out."),
-    ("Loading dock", "Reserved in advance, for parking, against the vehicle&rsquo;s make, model and license plate. Unannounced vehicles are turned away."),
-    ("Parking", "Spaces are finite and nothing can be promised on the day. Raise parking at booking, not on the morning of the event. December is the worst month to leave it late. Offsite parking within walking distance is the reliable answer."),
+{facts([
+    "Your company name.",
+    "Your certificate of insurance.",
+    "The make, model and license plate of any vehicle using the loading dock.",
+    "The name of everyone working, as it appears on their identification.",
 ])}
 
-<details>
-  <summary><span class="dy">The kitchen</span><span class="chev">&rsaquo;</span></summary>
-  <div class="dbody">
-    <p>Where the kitchen is included with the reservation, the {CONTACT["role"]} hands it over before the event and
-    takes it back afterwards. Ask that office what equipment is available, not the resident. A walkthrough
-    beforehand can be arranged on request and is encouraged for any vendor working the space for the first time.</p>
-  </div>
-</details>
-<details>
-  <summary><span class="dy">Cleaning, refuse and the janitorial team</span><span class="chev">&rsaquo;</span></summary>
-  <div class="dbody">
-    <p>Caterers bring cleaning supplies and sufficient staff for proper set up and break down. The space is cleaned
-    and all refuse taken away by vendors after the event. Nothing is left in house bins.</p>
-    <p>The Association&rsquo;s janitorial team resets the room to standard after the vendor has finished. They are
-    not servers, dishwashers or event staff. They do not clear, wash or pack down. They reset a space that has
-    already been cleaned.</p>
-  </div>
-</details>
-<details>
-  <summary><span class="dy">Inspections</span><span class="chev">&rsaquo;</span></summary>
-  <div class="dbody">
-    <p>The floor is inspected before and after every event, and the resident signs both. The first inspection is
-    carried out before vendors arrive and the second after vendors have departed. The resident&rsquo;s damage
-    deposit is released on that basis.</p>
-  </div>
-</details>
-<details>
-  <summary><span class="dy">On the floor</span><span class="chev">&rsaquo;</span></summary>
-  <div class="dbody">
-    <ul class="facts">
-      <li>No alcohol is supplied or sold by the Association. Any alcohol is furnished by the resident as host, and nothing may be sold or charged to a guest.</li>
-      <li>Entry doors are kept closed during the event, and noise stays within the reserved space.</li>
-      <li>Music plays through the house system, which our team operates. Personal speakers are not used.</li>
-      <li>Live music, a DJ or a microphone requires written approval in advance.</li>
-    </ul>
-  </div>
-</details>
+<h2 class="sec" id="access">Load-in and access</h2>
+{kv([
+    ("Hours", "Arrive up to <b>two hours before</b> the event. Out within <b>two hours after</b>. The Club runs 8:00 AM to 10:00 PM."),
+    ("Arriving", "Check in with the lobby concierge and sign in. You are escorted up the first time."),
+    ("Elevator", "<b>Freight elevator only</b>, for people and equipment. It is shared, so allow time."),
+    ("Loading dock", "Booked ahead, vehicle by vehicle. Unannounced vehicles are turned away."),
+    ("Parking", "Limited, and never promised on the day. Offsite parking is the reliable answer."),
+])}
+{fold("The kitchen", f'<p>The {CONTACT["role"]} hands the kitchen over before the event and takes it back after. '
+      'Ask that office what equipment is here. A walkthrough beforehand is encouraged.</p>')}
+{fold("Cleaning and refuse", facts([
+    "Bring your own cleaning supplies, and enough staff to set up and break down.",
+    "Clean the space and take all refuse with you. Nothing goes in house bins.",
+    "The building&rsquo;s janitorial team resets the room afterwards. They do not clear, wash or pack down.",
+]))}
+{fold("On the floor", facts([
+    "The floor is inspected before you arrive and after you leave.",
+    "The resident provides all alcohol. Nothing is sold or charged to a guest.",
+    "Entry doors stay closed, and sound stays in the room.",
+    "Music plays through the house system. No personal speakers.",
+    "Live music, a DJ or a microphone needs written approval in advance.",
+]))}
 
 <h2 class="sec" id="documents">Documents</h2>
-<p class="sd">The same requirements on paper, to keep or to pass along.</p>
-{doc_row("insurance", "One page")}
-{doc_row("loadin", "Two pages")}
+{doc_row("insurance", "1 page")}
+{doc_row("loadin", "2 pages")}
 
-{contact_block("Call before you guess. A question answered in advance is always cheaper than one solved on the night.")}
-<p class="note">181 Fremont Street, San Francisco, California 94105</p>
+{contact_block()}
 
-<p class="govern">This page is a guide. The Residence Event Agreement between the resident and the Association
-governs, and where the two appear to differ, the Agreement controls.</p>
+<p class="govern">A guide only. The Residence Event Agreement between the resident and the Association governs.</p>
 
 <footer>The Residents&rsquo; Club &middot; 181 Fremont Residences</footer>
 """
@@ -663,4 +650,4 @@ if __name__ == "__main__":
     for name, fn in (("index.html", render), ("vendors.html", render_vendors)):
         with open(os.path.join(HERE, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(fn(False))
-    print("built index.html and vendors.html;", len(FILES), "documents")
+    print("built index.html and vendors.html;", len(FILES), "documents,", len(IMAGES), "pictures")
