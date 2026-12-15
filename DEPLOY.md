@@ -250,11 +250,41 @@ It does not need to: with a live session they reach an empty shell, and once the
 out the door refuses them. To retire the token, delete it under Account API Tokens; the list
 keeps ruling the site.
 
+## Hosting at the Club (/hosting)
+
+The page a resident reads before reserving the Dining Room and South Lounge
+Bar, and the one they forward to a caterer or chef. It is a coded page, built
+from `source/hosting_page/build_hosting.py`, in two views:
+
+- **181residents.com/hosting**, for the resident: how it works, vendor
+  insurance, fees, dates, planning notes, and the four documents.
+- **181residents.com/hosting/vendors**, for the vendor: the certificate
+  requirements in full, the wording to hand a broker, and load-in.
+
+Anyone can open both without signing in, since vendors must. Neither is
+listed for search engines.
+
+- **The four documents** live in `source/hosting_page/files/` and are served
+  beside the page. To replace one, drop the new PDF in under the same file
+  name and push. Never put a document prepared for one resident there: the
+  agreement on the page is the standard one with the date left open.
+- **When a figure, a name or a deadline changes**, change it in the document
+  and in the facts at the top of `build_hosting.py`, in the same commit, so
+  the page and the paper never disagree. The Residence Event Agreement
+  governs, and the page says so.
+- **The contact** is the position, not a person. Its mailbox and line are
+  `CONTACT` at the top of `build_hosting.py`; change them there when the
+  position changes hands, and replace the two vendor documents, which carry
+  the same contact.
+- **To take the page down**, Unpublish it at the foot of the admin's Pages
+  screen, like any coded page. The Hosting line on the calendar's home page
+  leaves with it and returns when the page is published again.
+
 ## Board meetings and spaces
 
 - **Board meetings** are entered like any event under the category **Board Meeting**. They never
   appear on the resident calendar; they live at `/board`, with per-meeting calendar files and a
-  subscription feed at `/board/feed` that carries cancellations to subscribers automatically.
+  subscription feed at `/board/feed` that carries cancellations to subscribers automatically. The home page no longer carries a Board Meetings line (resting since Dec 2026, when Hosting took its place); the page and feed stay live, and the line returns by restoring its anchor in `build_proto.py`.
 - **Space reservations** are entered on the admin's **Spaces** screen. Residents see only the
   room, date, and hours, marked Reserved, at `/spaces`; the note field stays in the admin.
 

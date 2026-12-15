@@ -590,6 +590,18 @@ NEXT = next((e for e in EVENTS if not e.get("far")
 if NEXT is None:
     NEXT = next((e for e in reversed(EVENTS) if not e.get("far")), None)
 NEXT_FOR = f'r-ev{NEXT["id"]}' if NEXT else "r-cal"
+# The home page's Hosting line follows the /hosting page: it shows while that
+# coded page is Published (its status in the settings table, page_hosting,
+# Published when nothing is set) and leaves with it.
+try:
+    _host_on = str(_sl.get("page_hosting", "Published")) == "Published"
+except Exception:
+    _host_on = True
+HOSTLINE = ("""<a class="hline" href="/hosting">
+          <span class="hl-body"><span class="hl-t">Hosting at the Club</span>
+          <span class="hl-s">Reserve the room for your own occasion, and what your vendors need</span></span>
+          <span class="ev-go">&rarr;</span>
+        </a>""" if _host_on else "")
 NEXT_SUB = f'{dow_s(NEXT["m"], NEXT["d"])}, {short_month(NEXT["m"])} {NEXT["d"]}' if NEXT else "See the calendar"
 
 # ------------------------------------------------------------------ month nav
@@ -1022,17 +1034,17 @@ HTML = f'''<!DOCTYPE html>
         </a>
       </div>
       <div class="homelines">
-        <a class="hline" href="/board">
-          <span class="hl-body"><span class="hl-t">Board Meetings</span>
-          <span class="hl-s">Board business, on its own page, with Add to My Calendar</span></span>
-          <span class="ev-go">&rarr;</span>
-        </a>
+        {HOSTLINE}
         <label class="hline hl-msg" for="r-msg">
           <span class="hl-body"><span class="hl-t">Message</span>
           <span class="hl-s">Ideas &amp; requests, straight to Resident Experiences</span></span>
           <span class="ev-go">&rarr;</span>
         </label>
       </div>
+      <!-- The Board Meetings line is resting too (Dec 2026): it was not being
+           used, and Hosting took its place. The /board page and its calendar
+           feed stay live; restore the line by putting this anchor back above:
+        <a class="hline" href="/board"> Board Meetings ... </a> -->
       <!-- The Level 39 Spaces line is resting at the Board's request (Aug 2026).
            The /spaces page and the admin's Spaces screen stay live; restore the
            line by putting the anchor back here.

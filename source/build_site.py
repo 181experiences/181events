@@ -233,7 +233,7 @@ if os.path.exists(_pages_live):
 _made = []
 for _p in _pages:
     _slug = _re.sub(r"[^a-z0-9-]", "", str(_p.get("slug") or ""))
-    if len(_slug) < 3 or _slug in ("q", "ics", "fonts", "admin", "api", "gala", "friendsgiving"):
+    if len(_slug) < 3 or _slug in ("q", "ics", "fonts", "admin", "api", "gala", "friendsgiving", "hosting"):
         continue
     os.makedirs(f"{SITE}/{_slug}", exist_ok=True)
     open(f"{SITE}/{_slug}/index.html", "w", encoding="utf-8").write(page_renderer.render(_p))
@@ -261,7 +261,8 @@ import sys as _sys, importlib as _importlib
 # slug -> (module folder under source/, module name). Each module exposes
 # render(live) and IMAGES; its pictures sit in <folder>/img/.
 CODED_MODULES = {"gala": ("gala_mockup", "build_gala_mockup"),
-                 "friendsgiving": ("friendsgiving_mockup", "build_fg_mockup")}
+                 "friendsgiving": ("friendsgiving_mockup", "build_fg_mockup"),
+                 "hosting": ("hosting_page", "build_hosting")}
 for _slug, (_folder, _modname) in CODED_MODULES.items():
     _sys.path.insert(0, os.path.join(HERE, _folder))
     _mod = _importlib.import_module(_modname)
@@ -280,7 +281,20 @@ for _slug, (_folder, _modname) in CODED_MODULES.items():
             _src = os.path.join(HERE, _folder, "img", _img)
             if os.path.exists(_src):
                 shutil.copyfile(_src, f"{SITE}/{_slug}/img/{_img}"); _n += 1
-        print(f"coded page: /{_slug} with {_n} pictures")
+        if not _mod.IMAGES and os.path.isdir(f"{SITE}/{_slug}/img") and not os.listdir(f"{SITE}/{_slug}/img"):
+            os.rmdir(f"{SITE}/{_slug}/img")
+        # A module may carry further pages under its address (PAGES: relative
+        # path -> render) and documents to hand out (FILES, kept in
+        # <folder>/files/ and served beside the page).
+        for _rel, _fn in getattr(_mod, "PAGES", {}).items():
+            os.makedirs(os.path.dirname(f"{SITE}/{_slug}/{_rel}"), exist_ok=True)
+            open(f"{SITE}/{_slug}/{_rel}", "w", encoding="utf-8").write(_fn(live=True))
+        _nf = 0
+        for _f in getattr(_mod, "FILES", []):
+            _src = os.path.join(HERE, _folder, "files", _f)
+            if os.path.exists(_src):
+                shutil.copyfile(_src, f"{SITE}/{_slug}/{_f}"); _nf += 1
+        print(f"coded page: /{_slug} with {_n} pictures" + (f", {_nf} documents" if _nf else ""))
     else:
         if os.path.isdir(f"{SITE}/{_slug}"):
             _rm_page_dir(f"{SITE}/{_slug}")
