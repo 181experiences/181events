@@ -1334,7 +1334,7 @@ HTML = f'''<!DOCTYPE html>
 
 <!-- ================= HAPPY HOUR ================= -->
 <section class="screen" id="scr-bar"><div class="wrap">
-  <div class="phead" style="display:flex;align-items:center;gap:10px;justify-content:flex-start"><h1>Happy Hour</h1>{info("Tap who, then tap the drink; the time is kept for you. Each night starts itself and there is nothing to close. Names stay on this screen: the patterns and the sheet for Scott only ever count drinks and people. The front desk does not see this page.")}</div>
+  <div class="phead" style="display:flex;align-items:center;gap:10px;justify-content:flex-start"><h1>Happy Hour</h1>{info("Tap who, then tap the drink; the time is kept for you. Everything is saved as you tap. The night closes itself at midnight, and a past night can still be corrected under The night. Names stay on this screen: the patterns and the export only ever count drinks and people. The front desk does not see this page.")}</div>
   <div id="hh-tabs" class="hhtabs"></div>
   <div id="hh">Loading&hellip;</div>
   <dialog id="hh-dlg"></dialog><div id="hh-undo" role="status"><span></span><button type="button">Undo</button></div>
@@ -1352,10 +1352,11 @@ HTML = f'''<!DOCTYPE html>
   <h2>Happy Hour</h2>
   <p>The second screen under Operations, for staff and owners, best on a tablet at the bar. Press <strong>Someone arrived</strong> and tap the
   name, then tap each drink as it is poured. <strong>Same again</strong> repeats the last one, <strong>Add their guest</strong> puts a visitor
-  under their host, and <strong>Undo</strong> takes back the last tap. Each night starts itself; there is nothing to close. A night can be
+  under their host, and <strong>Undo</strong> takes back the last tap. Everything is saved as you tap, and the
+  night closes itself at midnight; there is no button to press. A night can be
   written up or corrected later from <strong>The night</strong>, with <strong>Add or correct</strong>. When the menu changes, switch drinks on
   and off under <strong>Drinks</strong>; past orders keep the name they were poured under.</p>
-  <p><strong>Sheet for Scott</strong> holds three lines to paste once into a Google Sheet, which then fills itself in about once an hour.
+  <p><strong>Export</strong> holds three lines to paste once into a Google Sheet, which then fills itself in about once an hour.
   It never carries a name: people are numbered fresh each night.</p>
 
   <h2>The Inventory screen</h2>

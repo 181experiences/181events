@@ -382,11 +382,11 @@ Pacific date.
 - `functions/_bar.js` holds the tables, the starting menu, and the three sheets.
 - `functions/api/bar/[[path]].js` answers the screen; `source/admin_bar.js` and
   `admin_bar.css` are the screen, inlined by `build_admin.py`.
-- `functions/bar/[key]/[tab].js` is the private address Scott's Google Sheet
+- `functions/bar/[key]/[tab].js` is the private address the report's Google Sheet
   reads with `IMPORTDATA` (Log, Nights, Drinks). It is outside Access on purpose,
   so it must never carry a name: people are numbered afresh each night. The key
   sits in `settings` as `bar_sheet_key`; staff make, replace, or switch it off on
-  the Sheet for Scott tab. `/bar` is a reserved page address for this reason.
+  the Export tab. `/bar` is a reserved page address for this reason.
 - Local copy: `dev_server.py` hands these requests to `source/dev_bar.mjs`, which
   runs the real Functions files under Node (22.13 or later) against
   `source/dev_bar.sqlite`. Delete that file to start over.

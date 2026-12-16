@@ -1,5 +1,5 @@
 // GET /bar/{key}/{log|nights|drinks} -> one tab of the Happy Hour sheet as CSV.
-// Scott's Google Sheet reads these three addresses with IMPORTDATA and comes
+// The report's Google Sheet reads these three addresses with IMPORTDATA and comes
 // back on its own, so nothing is sent anywhere and no Google account is tied
 // to the site. The key is long and random, and staff can replace it or switch
 // it off from Operations > Happy Hour. There are no names in any of it: people

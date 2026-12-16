@@ -1,6 +1,6 @@
 // The Happy Hour log (Operations > Happy Hour): what is poured, when, and how
 // many people came. The tables, the house menu it starts with, and the three
-// sheets Scott's Google Sheet reads. Shared by functions/api/bar (the admin)
+// sheets the report's Google Sheet reads. Shared by functions/api/bar (the admin)
 // and functions/bar (the sheet's own address).
 //
 // It is a pour log for a free, hosted evening. Nothing here is a tab, a check,

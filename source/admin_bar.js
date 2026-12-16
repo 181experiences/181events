@@ -3,7 +3,7 @@
   // admin_app.js by build_admin.py, so it shares $, api, toast, dialog, and the
   // rest. The server side is functions/api/bar; the tables are in
   // functions/_bar.js. Staff and owners only.
-  const HH_TABS = [["bar", "Bar"], ["night", "The night"], ["patterns", "Patterns"], ["sheet", "Sheet for Scott"], ["drinks", "Drinks"]];
+  const HH_TABS = [["bar", "Bar"], ["night", "The night"], ["patterns", "Patterns"], ["sheet", "Export"], ["drinks", "Drinks"]];
   const HH_SECTION = { cocktails: "Club cocktails", seasonal: "Seasonal", beer: "Beer and cider", wine: "Wine", request: "On request", none: "No alcohol" };
   const HH_FULL = ["cocktails", "seasonal", "beer", "wine", "request", "none"], HH_WINE = ["wine", "beer", "none"];
   let hh = null;                 // the night on screen: {night, today, drinks, people, visits}
@@ -73,7 +73,7 @@
     }).join("");
     return `${past ? `<div class="hhpast">You are writing up <b>${esc(fmt(hh.night))}</b>. <button class="mini" data-bar="tonight|">Back to tonight</button></div>` : ""}
       <div class="hhbar"><div class="hhwho"><button class="btn hharr" data-bar="arrive|">${past ? "Add someone" : "Someone arrived"}</button>
-      <div class="hhn">${esc(fmt(hh.night))} &middot; ${hh.visits.length} ${hh.visits.length === 1 ? "person" : "people"}, ${poured} ${poured === 1 ? "drink" : "drinks"}</div>
+      <div class="hhn">${esc(fmt(hh.night))} &middot; ${hh.visits.length} ${hh.visits.length === 1 ? "person" : "people"}, ${poured} ${poured === 1 ? "drink" : "drinks"}${past ? "" : "<br>Saved as you go. The night closes itself at midnight."}</div>
       <div class="hhlist">${people || '<div class="hhnone">No one yet.</div>'}</div></div>
       <div><div class="card hhsel">${card}</div>${menu}</div></div>`;
   }
@@ -201,16 +201,16 @@
       <div class="card" style="margin-top:16px"><h3>When people arrive</h3><p>Average night, by quarter hour.</p>${cols(came, "arrivals")}<h3 style="margin:18px 0 6px">When drinks are ordered</h3>${cols(poured, "drinks")}</div></div></div>`;
   }
 
-  // ---- Sheet for Scott: his Google Sheet reads three addresses on its own
+  // ---- Export: a Google Sheet reads three addresses on its own
   function hhSheetView() {
     const names = { log: "Log", nights: "Nights", drinks: "Drinks" }, k = hhSheet.key;
     const line = t => `=IMPORTDATA("https://181residents.com/bar/${k}/${t}")`;
-    return `<div class="card hhlink">${!k ? `<h3>Connect a Google Sheet</h3><p>Make a private address for the log, then paste three lines into a Google Sheet. After that the sheet fills itself in; there is nothing to send or export.</p><button class="btn" data-bar="sheet|start">Make the address</button>`
+    return `<div class="card hhlink">${!k ? `<h3>Connect a Google Sheet</h3><p>Make a private address for the log, then paste three lines into a Google Sheet. After that the sheet fills itself in; there is nothing to send.</p><button class="btn" data-bar="sheet|start">Make the address</button>`
       : `<h3>Connected by a private address</h3><p>In a Google Sheet, name three tabs Log, Nights and Drinks, and paste each line into cell A1 of its tab. The first time, press <b>Allow access</b> when Google asks. Google checks for new nights about once an hour.</p>
         ${Object.keys(names).map(t => `<div class="hhf"><b>${names[t]}</b><code>${esc(line(t))}</code><button class="mini" data-bar="line|${t}">Copy</button></div>`).join("")}
         <p>Anyone holding these lines can read the sheet, though never a name. If they travel too far, make a new address and paste the new lines.</p>
         <div class="hhacts"><button class="mini ghost" data-bar="sheet|renew">Make a new address</button><button class="mini ghost" data-bar="sheet|stop">Switch it off</button></div>`}</div>
-      <div class="hhtools" style="margin-top:18px">${Object.keys(names).map(t => `<button class="hhtab" data-bar="stab|${t}" aria-pressed="${t === hhSheetTab}">${names[t]}</button>`).join("")}<span class="hhn">What Scott sees. People are numbered fresh each night.</span></div>
+      <div class="hhtools" style="margin-top:18px">${Object.keys(names).map(t => `<button class="hhtab" data-bar="stab|${t}" aria-pressed="${t === hhSheetTab}">${names[t]}</button>`).join("")}<span class="hhn">What the export holds. People are numbered fresh each night.</span></div>
       ${hhSheet.sheets[hhSheetTab].length > 1 ? hhTable([hhSheet.sheets[hhSheetTab][0], ...hhSheet.sheets[hhSheetTab].slice(1).reverse().slice(0, 200)]) : '<div class="hhnone">Nothing is logged yet.</div>'}`;
   }
 

@@ -6,7 +6,7 @@ import { ensureBarTables, barSheets, clockPacific, sheetKey, SECTIONS } from "..
 //
 //   GET    /api/bar[?night=YYYY-MM-DD]  the night's people and drinks, the menu, the roster
 //   GET    /api/bar/history             every night's times and drinks, with no names in it
-//   GET    /api/bar/sheet               the three sheets as Scott sees them, and the sheet's key
+//   GET    /api/bar/sheet               the three sheets as exported, and the sheet's key
 //   POST   /api/bar/sheet               {action: start|renew|stop}
 //   POST   /api/bar/visits              {night, resident_id | name | host_id, at?}
 //   PATCH  /api/bar/visits/:id          {at?, removed?}
