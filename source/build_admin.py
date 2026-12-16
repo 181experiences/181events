@@ -5,17 +5,22 @@ which is inlined at build time. Staff only, so JavaScript is fine here."""
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP_JS = open(os.path.join(HERE, "admin_app.js"), encoding="utf-8").read()
+# The Happy Hour screen keeps its own script and styles; the script lands inside
+# the app's closure so it shares the app's helpers.
+assert APP_JS.count("/*__ADMIN_BAR__*/") == 1
+APP_JS = APP_JS.replace("/*__ADMIN_BAR__*/", open(os.path.join(HERE, "admin_bar.js"), encoding="utf-8").read())
+BAR_CSS = open(os.path.join(HERE, "admin_bar.css"), encoding="utf-8").read()
 
 CATEGORIES = ["Morning Offering", "Happy Hour", "Community Dinner", "Culinary Experience",
               "Enrichment Experience", "Signature Event", "Board Meeting"]
 STATUSES = ["Draft", "Live", "Unpublished", "Archived"]
 RSVP_TYPES = ["None", "Guest count only", "Seat", "Paid seat", "Partner email"]
 
-SCREENS = ["dash", "events", "editor", "cal", "pages", "pageedit", "assets", "arch", "res", "spaces", "guide", "inv", "invcount", "invitems",
+SCREENS = ["dash", "events", "editor", "cal", "pages", "pageedit", "assets", "arch", "res", "spaces", "guide", "inv", "invcount", "invitems", "bar",
            "msgs", "inst", "inst-events", "inst-brand", "inst-email", "inst-screens", "inst-private", "inst-inventory"]
 NAV_OF = {"dash": "dash", "events": "events", "editor": "events", "cal": "cal",
           "pages": "pages", "pageedit": "pages", "assets": "assets",
-          "res": "res", "spaces": "spaces", "guide": "guide", "inv": "inv", "invcount": "inv", "invitems": "inv",
+          "res": "res", "spaces": "spaces", "guide": "guide", "inv": "inv", "invcount": "inv", "invitems": "inv", "bar": "bar",
           "msgs": "msgs", "inst": "inst", "inst-inventory": "inst",
           "inst-events": "inst", "inst-brand": "inst", "inst-email": "inst",
           "inst-screens": "inst", "inst-private": "inst"}
@@ -25,7 +30,7 @@ NAV_OF = {"dash": "dash", "events": "events", "editor": "events", "cal": "cal",
 NAV = [("dash", "Dashboard"), ("events", "Events"), ("cal", "Calendar"),
        ("Residents", [("res", "Roster"), ("msgs", "Messages")]),
        ("Services", [("spaces", "181 Spaces"), ("guide", "Black Book")]),
-       ("Operations", [("inv", "Inventory")]),
+       ("Operations", [("inv", "Inventory"), ("bar", "Happy Hour")]),
        ("Developer", [("pages", "Pages"), ("assets", "Assets")]),
        ("inst", "Settings")]
 GROUP_OF = {k: g.lower() for g, kids in NAV if isinstance(kids, list) for k, _ in kids}
@@ -497,6 +502,7 @@ HTML = f'''<!DOCTYPE html>
   .pgaddbar .lab{{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);font-weight:700;margin-right:4px}}
   .pgrow .addr{{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--red)}}
 
+{BAR_CSS}
   /* ---------- operations & inventory ---------- */
   body.role-desk .staffonly{{display:none !important}}
   .invstart{{margin-bottom:22px;border-color:var(--ink);padding:20px 22px}}
@@ -1313,14 +1319,31 @@ HTML = f'''<!DOCTYPE html>
   </div>
 </div></section>
 
+<!-- ================= HAPPY HOUR ================= -->
+<section class="screen" id="scr-bar"><div class="wrap">
+  <div class="phead" style="display:flex;align-items:center;gap:10px;justify-content:flex-start"><h1>Happy Hour</h1>{info("Tap who, then tap the drink; the time is kept for you. Each night starts itself and there is nothing to close. Names stay on this screen: the patterns and the sheet for Scott only ever count drinks and people. The front desk does not see this page.")}</div>
+  <div id="hh-tabs" class="hhtabs"></div>
+  <div id="hh">Loading&hellip;</div>
+  <dialog id="hh-dlg"></dialog><div id="hh-undo" role="status"><span></span><button type="button">Undo</button></div>
+</div></section>
+
 <!-- ================= INSTRUCTIONS: INVENTORY ================= -->
 <section class="screen" id="scr-inst-inventory"><div class="wrap prose">
   <label class="back" for="s-inst">&larr; Back to Settings</label>
   <h1 style="font-size:34px">Operations &amp; inventory</h1>
-  <p><strong>Operations</strong> is the working side of the Club, open to every tier including the desk. Its first screen is
+  <p><strong>Operations</strong> is the working side of the Club. Its first screen, open to every tier including the desk, is
   <strong>Inventory</strong>: the building&rsquo;s supplies are counted on a phone, in walk order, and the submitted count is emailed
   to the department heads, who review it and place their own orders. Ordering is management&rsquo;s job; the count only reports.
   The procedure is SOP-RC-002; the screens are SOP-RC-003; the Nespresso pods keep SOP-RC-001.</p>
+
+  <h2>Happy Hour</h2>
+  <p>The second screen under Operations, for staff and owners, best on a tablet at the bar. Press <strong>Someone arrived</strong> and tap the
+  name, then tap each drink as it is poured. <strong>Same again</strong> repeats the last one, <strong>Add their guest</strong> puts a visitor
+  under their host, and <strong>Undo</strong> takes back the last tap. Each night starts itself; there is nothing to close. A night can be
+  written up or corrected later from <strong>The night</strong>, with <strong>Add or correct</strong>. When the menu changes, switch drinks on
+  and off under <strong>Drinks</strong>; past orders keep the name they were poured under.</p>
+  <p><strong>Sheet for Scott</strong> holds three lines to paste once into a Google Sheet, which then fills itself in about once an hour.
+  It never carries a name: people are numbered fresh each night.</p>
 
   <h2>The Inventory screen</h2>
   <p>The card at the top is always the next step. With nothing open it reads <strong>Start a count</strong>: press
@@ -1367,7 +1390,7 @@ HTML = f'''<!DOCTYPE html>
     <label class="doc" for="s-inst-events"><span class="dt">Creating &amp; archiving events</span>
       <span class="dd">The full loop: draft, asset kit, publish, promote, archive.</span><span class="dm">Updated Sept 2026</span></label>
     <label class="doc" for="s-inst-inventory"><span class="dt">Operations &amp; inventory</span>
-      <span class="dd">The count that walks the building on a phone, and the report the department heads receive.</span><span class="dm">Updated Oct 2026</span></label>
+      <span class="dd">The count that walks the building on a phone, the report the department heads receive, and the Happy Hour log.</span><span class="dm">Updated Dec 2026</span></label>
     <label class="doc" for="s-inst-private"><span class="dt">Private events &amp; guest lists</span>
       <span class="dd">Registration pages for invited outside guests, and the list the desk runs from.</span><span class="dm">Updated Sept 2026</span></label>
     <label class="doc" for="s-inst-brand"><span class="dt">Brand &amp; Canva templates</span>

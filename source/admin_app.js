@@ -5359,5 +5359,6 @@
     fetch("/cdn-cgi/access/logout", { credentials: "same-origin" }).catch(() => {}).finally(done);
   });
 
+/*__ADMIN_BAR__*/
   boot();
 })();

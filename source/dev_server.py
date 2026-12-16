@@ -915,7 +915,7 @@ def rebuild():
 RESERVED_SLUGS = {"admin", "api", "rsvp", "register", "signin", "signout", "my", "message",
                   "board", "spaces", "notes", "calendar", "ics", "fonts", "hero", "e", "q",
                   "index.html", "manifest.webmanifest", "admin.webmanifest",
-                  "_templates", "cdn-cgi", "pages", "gala", "friendsgiving", "hosting"}
+                  "_templates", "cdn-cgi", "pages", "gala", "friendsgiving", "hosting", "bar"}
 
 def clean_slug(v):
     return re.sub(r"^-+|-+$", "", re.sub(r"[^a-z0-9]+", "-", str(v or "").lower().strip()))[:60]
@@ -1035,12 +1035,26 @@ class H(SimpleHTTPRequestHandler):
         self.send_header("cache-control", "no-store")
         super().end_headers()
 
+    # The Happy Hour log has no Python twin: dev_bar.mjs runs the real Functions
+    # files under Node against source/dev_bar.sqlite.
+    def _bar(self, p, method):
+        if not re.match(r"^(/api)?/bar(/|$)", p.path): return False
+        body = self.rfile.read(int(self.headers.get("content-length") or 0)).decode("utf-8") if method != "GET" else ""
+        r = subprocess.run(["node", os.path.join(HERE, "dev_bar.mjs")], capture_output=True, timeout=20, input=json.dumps(
+            dict(method=method, path=self.path, role=self._role(), body=body, residents=load_store("residents", []))).encode("utf-8"))
+        if r.returncode:
+            print(r.stderr.decode("utf-8", "replace"), flush=True)
+            self._json({"error": "The local happy hour log stopped; see the server window."}, 500); return True
+        out = json.loads(r.stdout)
+        self._text(out["body"], out["type"], out["status"]); return True
+
     # ------------------------------------------------------------ GET
     def do_GET(self):
         p = urlparse(self.path)
         q = parse_qs(p.query)
         me = current_resident(self)
 
+        if self._bar(p, "GET"): return
         if p.path.startswith("/dev/role/"):
             role = p.path.rsplit("/", 1)[1]
             return self._redirect("/admin.html", cookie=f"dev_role={role}; Path=/")
@@ -1401,6 +1415,7 @@ class H(SimpleHTTPRequestHandler):
     # ------------------------------------------------------------ POST
     def do_POST(self):
         p = urlparse(self.path)
+        if self._bar(p, "POST"): return
         me = current_resident(self)
         ip = self.client_address[0]
 
@@ -2171,6 +2186,7 @@ class H(SimpleHTTPRequestHandler):
     # ------------------------------------------------------------ PATCH
     def do_PATCH(self):
         p = urlparse(self.path)
+        if self._bar(p, "PATCH"): return
         if p.path.startswith("/api/") and self._role() == "none": return self._json({"error": "This part of the admin is not available to this account."}, 403)
         if p.path.startswith("/api/events/"):
             if self._role() == "desk": return self._json({"error": "forbidden"}, 403)
