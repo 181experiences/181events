@@ -1710,24 +1710,31 @@
   function blIsTable(text) {
     return text.split("\n").some(l => /^\s*(Unit|Suite)\s+\d+/i.test(l) && l.split("\t").length >= 3);
   }
-  function blTokens(name) {
-    return name.toLowerCase().replace(/[()]/g, " ").split(/[\s-]+/).filter(t => t.length >= 4);
-  }
+  // Given names and nicknames decide first, since a household shares its
+  // surname: anna.reyes@ is Anna's, not the first Reyes's. Then the
+  // surname, then a given name's first three letters. At every step an email
+  // that fits two people goes to neither.
+  const blWords = name => name.toLowerCase().replace(/[()]/g, " ").split(/[\s-]+/).filter(Boolean);
+  const blGiven = (name, email) => {
+    const local = email.split("@")[0].toLowerCase();
+    return blWords(name).slice(0, -1).some(t => t.length >= 4
+      ? local.includes(t) || (t.length >= 5 && local.includes(t.slice(0, 5))) : t.length === 3 && local.startsWith(t));
+  };
+  const blFamily = (name, email) => {
+    const t = blWords(name).pop() || "", local = email.split("@")[0].toLowerCase();
+    return t.length >= 4 && (local.includes(t) || (t.length >= 5 && local.includes(t.slice(0, 5))));
+  };
+  const blStarts = (name, email) => blWords(name).slice(0, -1).some(t => t.length >= 4 && email.toLowerCase().startsWith(t.slice(0, 3)));
   function blAssign(names, emails) {
-    const out = names.map(() => "");
-    if (!emails.length) return out;
     if (emails.length === names.length) return emails.slice();
-    const used = new Set();
-    names.forEach((n, i) => {
-      const toks = blTokens(n);
-      for (let j = 0; j < emails.length; j++) {
-        if (used.has(j)) continue;
-        const local = emails[j].split("@")[0].toLowerCase();
-        if (toks.some(t => local.includes(t) || (t.length >= 5 && local.includes(t.slice(0, 5))) || local.startsWith(t.slice(0, 3)))) {
-          out[i] = emails[j]; used.add(j); break;
-        }
+    const out = names.map(() => ""), used = new Set();
+    for (const fits of [blGiven, blFamily, blStarts]) {
+      for (const e of emails) {
+        if (used.has(e)) continue;
+        const who = names.map((n, i) => i).filter(i => !out[i] && fits(names[i], e));
+        if (who.length === 1) { out[who[0]] = e; used.add(e); }
       }
-    });
+    }
     return out;
   }
   function blOneOff(a, b) {
@@ -1743,6 +1750,25 @@
     }
     return edits + (a.length - i) + (b.length - j) <= 1;
   }
+  // The people in one unit's Contact Name cell: [{n, tenant}].
+  function blNames(contact, unit) {
+    let names = [], tenantFrom = -1;
+    contact.split("/").map(s => s.trim()).forEach((n, i) => {
+      if (n.startsWith("(s)")) { n = n.slice(3).trim(); if (tenantFrom < 0) tenantFrom = i; }
+      n = n.replace(/^Declarant\s+/, "").replace(/[,\s]+/g, " ").replace(/\b(\w+) \1$/, "$1").trim();
+      names.push({ n, tenant: tenantFrom >= 0 && i >= tenantFrom });
+    });
+    names = names.filter(x => x.n && !/^\(?vacant\)?$|^management$/i.test(x.n)
+      && !names.some(o => o.n !== x.n && o.n.toLowerCase().startsWith(x.n.toLowerCase() + " ")));
+    // the roster's own spelling wins over a one-letter slip in BuildingLink
+    const here = residents.filter(r => r.kind !== "role" && (r.unit || "").toUpperCase() === unit);
+    for (const x of names) {
+      if (here.some(r => r.name === x.n)) continue;
+      const twin = here.find(r => blOneOff(r.name, x.n));
+      if (twin) x.n = twin.name;
+    }
+    return names;
+  }
   function blToLines(text) {
     const lines = [];
     for (const line of text.replace(/\r/g, "").split("\n")) {
@@ -1753,18 +1779,7 @@
       const unit = (m[1] + (m[2] || "")).toUpperCase();
       const contact = cells[2].trim();
       if (!contact || /^\(vacant\)$/i.test(contact) || /^management$/i.test(contact)) continue;
-      let names = [], tenantFrom = -1;
-      contact.split("/").map(s => s.trim()).forEach((n, i) => {
-        if (n.startsWith("(s)")) { n = n.slice(3).trim(); if (tenantFrom < 0) tenantFrom = i; }
-        n = n.replace(/^Declarant\s+/, "").replace(/\s+/g, " ").replace(/\b(\w+) \1$/, "$1").trim();
-        names.push({ n, tenant: tenantFrom >= 0 && i >= tenantFrom });
-      });
-      names = names.filter(x => x.n && !names.some(o => o.n !== x.n && o.n.toLowerCase().startsWith(x.n.toLowerCase() + " ")));
-      // the roster's own spelling wins over a one-letter slip in BuildingLink
-      for (const x of names) {
-        const twin = residents.find(r => r.kind !== "role" && (r.unit || "").toUpperCase() === unit && r.name !== x.n && blOneOff(r.name, x.n));
-        if (twin) x.n = twin.name;
-      }
+      const names = blNames(contact, unit);
       const em = (cells[3] || "").trim();
       const blocks = em ? em.split(/(?<=[^;\s])\s+(?=\S)/).map(b => b.split(";").map(e => e.trim()).filter(Boolean)) : [];
       const owners = names.filter(x => !x.tenant), tenants = names.filter(x => x.tenant);
@@ -1846,6 +1861,7 @@
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
+/*__ADMIN_ROSTER__*/
   // Folding and finding. openUnits remembers which cards are open across
   // re-renders; the find box overrides it while a search is typed.
   let openUnits = new Set(["__roles"]);
@@ -1902,7 +1918,7 @@
   function logChangeLines(h) {
     if (!h.changes) return "";
     return Object.entries(h.changes).map(([f, [o, n]]) =>
-      h.action === "Added" || h.action === "Added from a paste"
+      h.action.startsWith("Added")
         ? (n ? `${LOG_FIELD[f] || f}: <b>${esc(n)}</b>` : "")
         : `${LOG_FIELD[f] || f}: ${o ? esc(o) : "<i>blank</i>"} &rarr; <b>${n ? esc(n) : "<i>blank</i>"}</b>`
     ).filter(Boolean).join(" &middot; ");
@@ -4814,7 +4830,7 @@
   }
 
   document.addEventListener("click", ev => {
-    const r = ev.target.closest("[data-mailcode],[data-printone],[data-rotate],[data-ends],[data-toggle],[data-rdelete],[data-resedit],[data-saveres],[data-cancelres],[data-edittoggle],[data-editdelete],[data-addres],[data-resopen],[data-bulkopen],[data-bulkclose],[data-addbulk],[data-bulkreportclose],[data-printcards],[data-reslog],[data-printlog],[data-mreplied],[data-marchive],[data-wconfirm],[data-redit],[data-rcancel],[data-rarrive],[data-pastchev],[data-pastmail],[data-notedel],[data-noterestore],[data-nbpast],[data-rsvpprint],[data-addrsvp],[data-savearsvp],[data-closearsvp],[data-copylink],[data-copyshort],[data-aupload],[data-acanva],[data-adelete],[data-rsvpkey],[data-addbooking],[data-unbook],[data-bkchev],[data-bkpast],[data-bkreg],[data-bkcopy],[data-bkprint],[data-gadd],[data-garrive],[data-gdel],[data-gmail],[data-gedit],[data-bkedit],[data-savebk],[data-cancelbk],[data-bkopen]");
+    const r = ev.target.closest("[data-mailcode],[data-printone],[data-rotate],[data-ends],[data-toggle],[data-rdelete],[data-resedit],[data-saveres],[data-cancelres],[data-edittoggle],[data-editdelete],[data-addres],[data-resopen],[data-bulkopen],[data-bulkclose],[data-addbulk],[data-bulkreportclose],[data-resupload],[data-ruapply],[data-printcards],[data-reslog],[data-printlog],[data-mreplied],[data-marchive],[data-wconfirm],[data-redit],[data-rcancel],[data-rarrive],[data-pastchev],[data-pastmail],[data-notedel],[data-noterestore],[data-nbpast],[data-rsvpprint],[data-addrsvp],[data-savearsvp],[data-closearsvp],[data-copylink],[data-copyshort],[data-aupload],[data-acanva],[data-adelete],[data-rsvpkey],[data-addbooking],[data-unbook],[data-bkchev],[data-bkpast],[data-bkreg],[data-bkcopy],[data-bkprint],[data-gadd],[data-garrive],[data-gdel],[data-gmail],[data-gedit],[data-bkedit],[data-savebk],[data-cancelbk],[data-bkopen]");
     if (r) {
       if (r.dataset.bkedit) {
         const b = bookings.find(x => String(x.id) === r.dataset.bkedit);
@@ -5010,6 +5026,8 @@
       }
       else if (r.dataset.bulkclose !== undefined) exitResEdit();
       else if (r.dataset.addbulk !== undefined) addBulk();
+      else if (r.dataset.resupload !== undefined) $("#r-file").click();
+      else if (r.dataset.ruapply !== undefined) ruApply();
       else if (r.dataset.bulkreportclose !== undefined) { $("#bulk-report").style.display = "none"; }
       else if (r.dataset.printone) {
         const p = residents.find(x => String(x.id) === r.dataset.printone);

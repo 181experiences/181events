@@ -349,6 +349,28 @@ a minute. Without the binding the site behaves exactly as before, quietly.
 Check-ins and door notes are deliberately quiet; only real changes to a
 booking (standing, party size, names) send mail.
 
+## The roster from BuildingLink (Residents > Roster)
+
+**Upload from BuildingLink** takes the residence list BuildingLink saves as an
+Excel file (`.xlsx`). Whoever works the roster may use it.
+
+- The file is read in the browser and is never sent or kept. Only Unit number,
+  Contact name, and Email are read; phone numbers and dates are passed over.
+- It is compared with the roster as it stands, and the differences are listed to
+  be ticked. New people and blanks the file can fill start ticked. Details that
+  disagree, people disabled here, and people missing from the file start unticked.
+- A person is matched by unit and name, then by unit and email, then by name
+  alone when they moved units, so a correction or a move keeps their code, RSVPs,
+  and happy hour history.
+- Where BuildingLink lists fewer emails than names, an email goes to a person
+  only when it fits that person and nobody else in the unit. The rest stay blank.
+- Applying saves every ticked change and its change log line together, or none of
+  them. Settings > Change log shows who, when, and what moved, with one line for
+  the upload itself.
+
+`source/admin_roster.js` reads and compares; `functions/api/residents/upload.js`
+saves. If BuildingLink renames its columns, `ruPeople` is where they are found.
+
 ## Happy Hour (Operations tab)
 
 A pour log for the free resident happy hours, for staff and owners; the server

@@ -1634,6 +1634,48 @@ class H(SimpleHTTPRequestHandler):
                 return self._json({"ok": True, "status": 200, "note": "Rebuilt locally. Reload the calendar."})
             except subprocess.CalledProcessError as ex:
                 return self._json({"ok": False, "error": str(ex)}, 500)
+        if p.path == "/api/residents/upload":
+            # Mirrors functions/api/residents/upload.js: the ticked differences
+            # from a BuildingLink Excel file, each with its change log line.
+            residents, body, role = ensure_front_desk(), self._body_json(), self._role()
+            norm = lambda v: " ".join(str(v or "").split())
+            by_id = {r["id"]: r for r in residents if r.get("kind") != "role"}
+            taken = {(r.get("unit") or "", norm(r["name"]).lower()) for r in by_id.values()}
+            n = dict(add=0, set=0, restore=0, disable=0)
+            for c in body.get("changes") or []:
+                do = c.get("do")
+                if do == "add":
+                    unit, name = norm(c.get("unit")).upper(), norm(c.get("name"))
+                    if not unit or not name or (unit, name.lower()) in taken: continue
+                    taken.add((unit, name.lower()))
+                    row = dict(id=max([r["id"] for r in residents] or [0]) + 1, kind="resident", unit=unit, name=name,
+                               email=norm(c.get("email")), code=make_code(), tenure=tenure_of(c.get("tenure")) or None,
+                               epoch=1, status="Active", ends=None, created=now_iso())
+                    residents.append(row)
+                    log_change(role, "resident", row["id"], label_of(row), "Added from an upload", resident_diff(None, row))
+                    n["add"] += 1; continue
+                row = by_id.get(c.get("id"))
+                if not row: continue
+                was = dict(row)
+                if do == "disable": row["status"] = "Disabled"
+                elif do == "restore": row["status"] = "Active"
+                elif do == "set":
+                    if "email" in c: row["email"] = norm(c["email"])
+                    if tenure_of(c.get("tenure")): row["tenure"] = tenure_of(c["tenure"])
+                    if norm(c.get("name")): row["name"] = norm(c["name"])
+                    if norm(c.get("unit")): row["unit"] = norm(c["unit"]).upper()
+                else: continue
+                diff = resident_diff(was, row)
+                if not diff: continue
+                if "status" in diff: row["epoch"] = row.get("epoch", 1) + 1
+                log_change(role, "resident", row["id"], label_of(row),
+                           dict(disable="Disabled", restore="Restored", set="Updated")[do] + " from an upload", diff)
+                n[do] += 1
+            if not any(n.values()): return self._json({"error": "Those changes are already on the roster."}, 409)
+            save_store("residents", residents)
+            said = ", ".join(f"{n[k]} {w}" for k, w in (("add", "added"), ("set", "updated"), ("restore", "restored"), ("disable", "disabled")) if n[k])
+            log_change(role, "resident", None, f"{body.get('file') or 'Excel file'}: {body.get('read') or 0} people read, {said}", "Excel upload")
+            return self._json({**n, "summary": said + "."})
         if p.path == "/api/residents":
             residents = ensure_front_desk()
             body = self._body_json()

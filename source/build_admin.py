@@ -9,6 +9,7 @@ APP_JS = open(os.path.join(HERE, "admin_app.js"), encoding="utf-8").read()
 # the app's closure so it shares the app's helpers.
 assert APP_JS.count("/*__ADMIN_BAR__*/") == 1
 APP_JS = APP_JS.replace("/*__ADMIN_BAR__*/", open(os.path.join(HERE, "admin_bar.js"), encoding="utf-8").read())
+APP_JS = APP_JS.replace("/*__ADMIN_ROSTER__*/", open(os.path.join(HERE, "admin_roster.js"), encoding="utf-8").read())
 BAR_CSS = open(os.path.join(HERE, "admin_bar.css"), encoding="utf-8").read()
 
 CATEGORIES = ["Morning Offering", "Happy Hour", "Community Dinner", "Culinary Experience",
@@ -213,6 +214,15 @@ HTML = f'''<!DOCTYPE html>
 
   .srow{{display:flex;align-items:center;gap:14px;padding:9px 0}}
   .slab{{flex:0 0 168px;font-size:15px;color:var(--ink-body)}}
+  #bulk-report{{scroll-margin-top:180px}}
+  .ruhead{{margin:0 0 4px;font-size:20px;overflow-wrap:anywhere}}
+  .rupart{{border:0;margin:22px 0 0;padding:0;min-width:0}}
+  .rupart legend{{font-weight:600;color:var(--ink);padding:0;margin-bottom:2px}}
+  .rurow{{display:flex;gap:12px;align-items:flex-start;padding:9px 0;min-height:40px;cursor:pointer}}
+  .rurow input{{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--red)}}
+  .rurow b{{font-weight:600;color:var(--ink);font-size:15px}}
+  .rurow small{{display:block;font-size:13.5px;color:var(--ink-soft);overflow-wrap:anywhere}}
+  .ruacts{{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px}}
   .strack{{flex:1;height:12px;background:#eee8de;border-radius:3px;overflow:hidden}}
   .sfill{{display:block;height:100%;background:var(--ink);border-radius:0 3px 3px 0}}
   .sval{{flex:0 0 auto;min-width:44px;text-align:right;font-size:15px;font-weight:500;color:var(--ink)}}
@@ -1095,8 +1105,11 @@ HTML = f'''<!DOCTYPE html>
 <section class="screen" id="scr-res"><div class="wrap">
   <div class="phead"><div style="display:flex;align-items:center;gap:10px"><h1>Residents</h1>{info("One code per person, grouped by unit; couples each get their own. A renter or a visiting family member gets their own row with an end date, and the code simply stops working after it; mark them a tenant and a yellow pill says so. The everyday rescue is Email code, a written draft to the address on file; Print makes one fresh card; Rotate kills a code everywhere at once and is for a card that may be in the wrong hands. Edit on any row fixes spelling, emails, end dates, and standing.")}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini ghost" data-reslog title="Every change to the roster, who made it and when, under Settings">Change log</button><button class="mini" data-printcards title="A printable sheet of code cards, one per person">Print code cards</button></div></div>
   <div class="psub" id="rescount">Loading&hellip;</div>
-  <div style="margin:0 0 16px;display:flex;gap:10px;flex-wrap:wrap">
+  <div style="margin:0 0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
     <button class="btn" id="res-open" data-resopen>Add a Person</button>
+    <button class="btn ghost" data-resupload>Upload from BuildingLink</button>
+    <input type="file" id="r-file" accept=".xlsx" hidden aria-label="BuildingLink Excel file">
+    {info("Choose the residence list BuildingLink saves as an Excel file. It is compared with the roster, and everything that differs is listed for you to tick before anything is saved: new people, blank emails it can fill, details that disagree, and anyone on the roster who is not in the file. Nobody already listed loses their code. Each change you apply goes in the change log with your name. The file itself is not kept, and its phone numbers and dates are not read.")}
     <button class="mini ghost" id="res-bulkopen" data-bulkopen style="align-self:center">Add several at once</button>
   </div>
   <div class="card" id="res-card" style="display:none;margin-bottom:18px">

@@ -193,6 +193,15 @@
 
   .srow{display:flex;align-items:center;gap:14px;padding:9px 0}
   .slab{flex:0 0 168px;font-size:15px;color:var(--ink-body)}
+  #bulk-report{scroll-margin-top:180px}
+  .ruhead{margin:0 0 4px;font-size:20px;overflow-wrap:anywhere}
+  .rupart{border:0;margin:22px 0 0;padding:0;min-width:0}
+  .rupart legend{font-weight:600;color:var(--ink);padding:0;margin-bottom:2px}
+  .rurow{display:flex;gap:12px;align-items:flex-start;padding:9px 0;min-height:40px;cursor:pointer}
+  .rurow input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--red)}
+  .rurow b{font-weight:600;color:var(--ink);font-size:15px}
+  .rurow small{display:block;font-size:13.5px;color:var(--ink-soft);overflow-wrap:anywhere}
+  .ruacts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px}
   .strack{flex:1;height:12px;background:#eee8de;border-radius:3px;overflow:hidden}
   .sfill{display:block;height:100%;background:var(--ink);border-radius:0 3px 3px 0}
   .sval{flex:0 0 auto;min-width:44px;text-align:right;font-size:15px;font-weight:500;color:var(--ink)}
@@ -1132,8 +1141,11 @@
 <section class="screen" id="scr-res"><div class="wrap">
   <div class="phead"><div style="display:flex;align-items:center;gap:10px"><h1>Residents</h1><span class="iwrap"><button type="button" class="ib" aria-label="What this does">i</button><span class="ipop">One code per person, grouped by unit; couples each get their own. A renter or a visiting family member gets their own row with an end date, and the code simply stops working after it; mark them a tenant and a yellow pill says so. The everyday rescue is Email code, a written draft to the address on file; Print makes one fresh card; Rotate kills a code everywhere at once and is for a card that may be in the wrong hands. Edit on any row fixes spelling, emails, end dates, and standing.</span></span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini ghost" data-reslog title="Every change to the roster, who made it and when, under Settings">Change log</button><button class="mini" data-printcards title="A printable sheet of code cards, one per person">Print code cards</button></div></div>
   <div class="psub" id="rescount">Loading&hellip;</div>
-  <div style="margin:0 0 16px;display:flex;gap:10px;flex-wrap:wrap">
+  <div style="margin:0 0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
     <button class="btn" id="res-open" data-resopen>Add a Person</button>
+    <button class="btn ghost" data-resupload>Upload from BuildingLink</button>
+    <input type="file" id="r-file" accept=".xlsx" hidden aria-label="BuildingLink Excel file">
+    <span class="iwrap"><button type="button" class="ib" aria-label="What this does">i</button><span class="ipop">Choose the residence list BuildingLink saves as an Excel file. It is compared with the roster, and everything that differs is listed for you to tick before anything is saved: new people, blank emails it can fill, details that disagree, and anyone on the roster who is not in the file. Nobody already listed loses their code. Each change you apply goes in the change log with your name. The file itself is not kept, and its phone numbers and dates are not read.</span></span>
     <button class="mini ghost" id="res-bulkopen" data-bulkopen style="align-self:center">Add several at once</button>
   </div>
   <div class="card" id="res-card" style="display:none;margin-bottom:18px">
@@ -4110,24 +4122,31 @@
   function blIsTable(text) {
     return text.split("\n").some(l => /^\s*(Unit|Suite)\s+\d+/i.test(l) && l.split("\t").length >= 3);
   }
-  function blTokens(name) {
-    return name.toLowerCase().replace(/[()]/g, " ").split(/[\s-]+/).filter(t => t.length >= 4);
-  }
+  // Given names and nicknames decide first, since a household shares its
+  // surname: anna.reyes@ is Anna's, not the first Reyes's. Then the
+  // surname, then a given name's first three letters. At every step an email
+  // that fits two people goes to neither.
+  const blWords = name => name.toLowerCase().replace(/[()]/g, " ").split(/[\s-]+/).filter(Boolean);
+  const blGiven = (name, email) => {
+    const local = email.split("@")[0].toLowerCase();
+    return blWords(name).slice(0, -1).some(t => t.length >= 4
+      ? local.includes(t) || (t.length >= 5 && local.includes(t.slice(0, 5))) : t.length === 3 && local.startsWith(t));
+  };
+  const blFamily = (name, email) => {
+    const t = blWords(name).pop() || "", local = email.split("@")[0].toLowerCase();
+    return t.length >= 4 && (local.includes(t) || (t.length >= 5 && local.includes(t.slice(0, 5))));
+  };
+  const blStarts = (name, email) => blWords(name).slice(0, -1).some(t => t.length >= 4 && email.toLowerCase().startsWith(t.slice(0, 3)));
   function blAssign(names, emails) {
-    const out = names.map(() => "");
-    if (!emails.length) return out;
     if (emails.length === names.length) return emails.slice();
-    const used = new Set();
-    names.forEach((n, i) => {
-      const toks = blTokens(n);
-      for (let j = 0; j < emails.length; j++) {
-        if (used.has(j)) continue;
-        const local = emails[j].split("@")[0].toLowerCase();
-        if (toks.some(t => local.includes(t) || (t.length >= 5 && local.includes(t.slice(0, 5))) || local.startsWith(t.slice(0, 3)))) {
-          out[i] = emails[j]; used.add(j); break;
-        }
+    const out = names.map(() => ""), used = new Set();
+    for (const fits of [blGiven, blFamily, blStarts]) {
+      for (const e of emails) {
+        if (used.has(e)) continue;
+        const who = names.map((n, i) => i).filter(i => !out[i] && fits(names[i], e));
+        if (who.length === 1) { out[who[0]] = e; used.add(e); }
       }
-    });
+    }
     return out;
   }
   function blOneOff(a, b) {
@@ -4143,6 +4162,25 @@
     }
     return edits + (a.length - i) + (b.length - j) <= 1;
   }
+  // The people in one unit's Contact Name cell: [{n, tenant}].
+  function blNames(contact, unit) {
+    let names = [], tenantFrom = -1;
+    contact.split("/").map(s => s.trim()).forEach((n, i) => {
+      if (n.startsWith("(s)")) { n = n.slice(3).trim(); if (tenantFrom < 0) tenantFrom = i; }
+      n = n.replace(/^Declarant\s+/, "").replace(/[,\s]+/g, " ").replace(/\b(\w+) \1$/, "$1").trim();
+      names.push({ n, tenant: tenantFrom >= 0 && i >= tenantFrom });
+    });
+    names = names.filter(x => x.n && !/^\(?vacant\)?$|^management$/i.test(x.n)
+      && !names.some(o => o.n !== x.n && o.n.toLowerCase().startsWith(x.n.toLowerCase() + " ")));
+    // the roster's own spelling wins over a one-letter slip in BuildingLink
+    const here = residents.filter(r => r.kind !== "role" && (r.unit || "").toUpperCase() === unit);
+    for (const x of names) {
+      if (here.some(r => r.name === x.n)) continue;
+      const twin = here.find(r => blOneOff(r.name, x.n));
+      if (twin) x.n = twin.name;
+    }
+    return names;
+  }
   function blToLines(text) {
     const lines = [];
     for (const line of text.replace(/\r/g, "").split("\n")) {
@@ -4153,18 +4191,7 @@
       const unit = (m[1] + (m[2] || "")).toUpperCase();
       const contact = cells[2].trim();
       if (!contact || /^\(vacant\)$/i.test(contact) || /^management$/i.test(contact)) continue;
-      let names = [], tenantFrom = -1;
-      contact.split("/").map(s => s.trim()).forEach((n, i) => {
-        if (n.startsWith("(s)")) { n = n.slice(3).trim(); if (tenantFrom < 0) tenantFrom = i; }
-        n = n.replace(/^Declarant\s+/, "").replace(/\s+/g, " ").replace(/\b(\w+) \1$/, "$1").trim();
-        names.push({ n, tenant: tenantFrom >= 0 && i >= tenantFrom });
-      });
-      names = names.filter(x => x.n && !names.some(o => o.n !== x.n && o.n.toLowerCase().startsWith(x.n.toLowerCase() + " ")));
-      // the roster's own spelling wins over a one-letter slip in BuildingLink
-      for (const x of names) {
-        const twin = residents.find(r => r.kind !== "role" && (r.unit || "").toUpperCase() === unit && r.name !== x.n && blOneOff(r.name, x.n));
-        if (twin) x.n = twin.name;
-      }
+      const names = blNames(contact, unit);
       const em = (cells[3] || "").trim();
       const blocks = em ? em.split(/(?<=[^;\s])\s+(?=\S)/).map(b => b.split(";").map(e => e.trim()).filter(Boolean)) : [];
       const owners = names.filter(x => !x.tenant), tenants = names.filter(x => x.tenant);
@@ -4246,6 +4273,194 @@
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
+  // ----------------------------------------- the BuildingLink Excel, uploaded
+  // BuildingLink exports the whole residence list as an Excel file. It is read
+  // here in the browser: the file itself is never sent or kept. The names and
+  // emails are set against the roster, the differences are laid out to be
+  // ticked, and only the ticked ones go to POST /api/residents/upload, which
+  // saves them together with their change log lines. Inlined into admin_app.js
+  // by build_admin.py; blNames, blAssign and the rest live there, so the file
+  // and the paste read a name the same way.
+
+  // An .xlsx is a zip of XML. These two read just enough of one: no library.
+  async function zipEntries(file) {
+    const buf = await file.arrayBuffer(), dv = new DataView(buf), td = new TextDecoder();
+    let end = buf.byteLength - 22;
+    while (end >= 0 && dv.getUint32(end, true) !== 0x06054b50) end--;
+    if (end < 0) throw new Error("not a zip");
+    const out = new Map();
+    let p = dv.getUint32(end + 16, true);
+    for (let n = dv.getUint16(end + 10, true); n > 0; n--) {
+      const method = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true);
+      const nameLen = dv.getUint16(p + 28, true), at = dv.getUint32(p + 42, true);
+      const name = td.decode(new Uint8Array(buf, p + 46, nameLen));
+      out.set(name, async () => {
+        const start = at + 30 + dv.getUint16(at + 26, true) + dv.getUint16(at + 28, true);
+        const bytes = new Uint8Array(buf, start, size);
+        if (method === 0) return td.decode(bytes);
+        return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+      });
+      p += 46 + nameLen + dv.getUint16(p + 30, true) + dv.getUint16(p + 32, true);
+    }
+    return out;
+  }
+  async function xlsxRows(file) {
+    const zip = await zipEntries(file);
+    const xml = async name => zip.has(name) ? new DOMParser().parseFromString(await zip.get(name)(), "application/xml") : null;
+    const tags = (el, t) => [...el.getElementsByTagNameNS("*", t)];
+    // the first sheet, wherever the workbook says it lives
+    const book = await xml("xl/workbook.xml"), rels = await xml("xl/_rels/workbook.xml.rels");
+    const rid = [...tags(book, "sheet")[0].attributes].find(a => a.localName === "id" && a.prefix).value;
+    const target = tags(rels, "Relationship").find(r => r.getAttribute("Id") === rid).getAttribute("Target");
+    const sheet = await xml(target.startsWith("/") ? target.slice(1) : "xl/" + target);
+    const words = el => tags(el, "t").filter(t => t.parentNode.localName !== "rPh").map(t => t.textContent).join("");
+    const sst = await xml("xl/sharedStrings.xml"), shared = sst ? tags(sst, "si").map(words) : [];
+    return tags(sheet, "row").map(row => {
+      const cells = [];
+      for (const c of tags(row, "c")) {
+        const ref = (c.getAttribute("r") || "").match(/^[A-Z]+/);
+        const col = ref ? [...ref[0]].reduce((n, l) => n * 26 + l.charCodeAt(0) - 64, 0) - 1 : cells.length;
+        const type = c.getAttribute("t"), v = tags(c, "v")[0];
+        cells[col] = (type === "inlineStr" ? words(c) : type === "s" ? shared[Number(v && v.textContent)] : v && v.textContent) || "";
+      }
+      return Array.from(cells, x => (x || "").trim());
+    });
+  }
+
+  // The rows of the export, one entry per person. Units with nobody named in
+  // them are passed over. Emails sit in one list in the order of the names; a
+  // list shorter than the names is paired by name, and the rest stay blank.
+  function ruPeople(rows) {
+    const col = (head, re) => head.findIndex(h => re.test(h));
+    const at = rows.findIndex(r => col(r, /^unit\s*(number|no\.?|#)?$/i) >= 0 && col(r, /^contact name$/i) >= 0);
+    if (at < 0) throw new Error("This file has no Unit number and Contact name columns, so it is not the BuildingLink residence list.");
+    const cu = col(rows[at], /^unit\s*(number|no\.?|#)?$/i), cn = col(rows[at], /^contact name$/i), ce = col(rows[at], /^e-?mail/i);
+    const people = new Map();
+    for (const r of rows.slice(at + 1)) {
+      const m = (r[cu] || "").match(/^(?:Unit|Suite)?\s*(\d+)\s*([A-Za-z])?/i);
+      if (!m || !r[cn]) continue;
+      const unit = (m[1] + (m[2] || "")).toUpperCase(), names = blNames(r[cn], unit);
+      const emails = blAssign(names.map(x => x.n), ce < 0 ? [] : (r[ce] || "").split(/[,;\s]+/).filter(e => e.includes("@")));
+      names.forEach((x, i) => {
+        const k = resKey(unit, x.n);
+        if (!people.has(k)) people.set(k, { unit, name: x.n, email: emails[i] || "", tenure: x.tenant ? "tenant" : "" });
+      });
+    }
+    if (!people.size) throw new Error("No people were found in that file.");
+    return [...people.values()];
+  }
+
+  // The file against the roster. A person is the same person by unit and name,
+  // or failing that by unit and email, so a corrected spelling never makes a
+  // second row and nobody loses their code or their history. Someone who moved
+  // to another unit keeps their row too.
+  function ruCompare(people) {
+    const low = s => String(s || "").trim().toLowerCase();
+    const roster = residents.filter(r => r.kind !== "role").sort((a, b) => (a.status === "Active" ? 0 : 1) - (b.status === "Active" ? 0 : 1));
+    const left = new Set(roster), pair = new Map();
+    for (const p of people) {
+      const r = roster.find(x => left.has(x) && resKey(x.unit, x.name) === resKey(p.unit, p.name));
+      if (r) { pair.set(p, r); left.delete(r); }
+    }
+    for (const p of people) {
+      if (pair.has(p) || !p.email) continue;
+      const r = roster.find(x => left.has(x) && low(x.unit) === low(p.unit) && low(x.email) === low(p.email));
+      if (r) { pair.set(p, r); left.delete(r); }
+    }
+    // left over on both sides under the same name: they moved within the building
+    for (const p of people) {
+      if (pair.has(p)) continue;
+      const r = [...left].find(x => x.status === "Active" && resKey("", x.name) === resKey("", p.name));
+      if (r) { pair.set(p, r); left.delete(r); }
+    }
+    const out = { add: [], fill: [], differ: [], back: [], gone: [] };
+    for (const p of people) {
+      const r = pair.get(p);
+      if (!r) {
+        out.add.push({ who: p, note: [p.email || "no email", p.tenure], send: { do: "add", ...p } });
+        continue;
+      }
+      if (r.status !== "Active") out.back.push({ who: r, note: ["disabled on the roster"], send: { do: "restore", id: r.id } });
+      const say = (f, o, n) => (o ? out.differ : out.fill).push({ who: r, from: o, to: n, send: { do: "set", id: r.id, [f]: n } });
+      if (p.email && low(p.email) !== low(r.email)) say("email", r.email, p.email);
+      // the roster has them under an address the file gives to someone else at home
+      const owner = !p.email && r.email && people.find(x => x !== p && x.unit === p.unit && low(x.email) === low(r.email));
+      if (owner && blGiven(owner.name, r.email) && !blGiven(r.name, r.email)) {
+        out.differ.push({ who: r, from: r.email, to: `no email; the file gives this one to ${owner.name}`, send: { do: "set", id: r.id, email: "" } });
+      }
+      if (p.tenure && p.tenure !== r.tenure) say("tenure", r.tenure, p.tenure);
+      if (resKey("", p.name) !== resKey("", r.name)) say("name", r.name, p.name);
+      if (low(p.unit) !== low(r.unit)) say("unit", `Unit ${r.unit}`, p.unit);
+    }
+    for (const r of left) {
+      if (r.status !== "Active") continue;
+      out.gone.push({ who: r, note: [r.email || "no email", r.ends ? `access ends ${r.ends}` : ""], send: { do: "disable", id: r.id } });
+    }
+    const byUnit = (a, b) => a.who.unit.localeCompare(b.who.unit, undefined, { numeric: true });
+    for (const k in out) out[k].sort(byUnit);
+    return out;
+  }
+
+  let ru = null;    // the upload on screen: {file, read, items}
+  const RU_PARTS = [
+    ["add", "New people", true, "Each gets a code."],
+    ["fill", "Blanks the file can fill", true, ""],
+    ["differ", "The file says something different", false, "Tick to take BuildingLink&rsquo;s version."],
+    ["back", "In the file, disabled here", false, "Tick to restore. Their old code returns."],
+    ["gone", "On the roster, not in the file", false, "Tick to disable. They are signed out and their history is kept."],
+  ];
+  async function ruChosen(file) {
+    if (!file) return;
+    const box = $("#bulk-report");
+    try {
+      if (!/\.xlsx$/i.test(file.name)) throw new Error("Choose the Excel file BuildingLink saved, the one ending in .xlsx.");
+      let rows;
+      try { rows = await xlsxRows(file); }
+      catch (e) { throw new Error("That Excel file could not be read. Download it from BuildingLink again and try once more."); }
+      const people = ruPeople(rows);
+      residents = (await api("/api/residents")).residents;    // against the roster as it stands now
+      renderResidents();
+      ru = { file: file.name, read: people.length, parts: ruCompare(people) };
+    } catch (e) { ru = null; box.style.display = "none"; toast(e.message, "warn"); return; }
+    ru.items = RU_PARTS.flatMap(([k]) => ru.parts[k]);
+    const line = (it, on) => `<label class="rurow"><input type="checkbox" data-ru="${ru.items.indexOf(it)}"${on ? " checked" : ""}>
+      <span><b>${esc(it.who.unit)} &middot; ${esc(it.who.name)}</b><small>${"to" in it
+        ? (it.from ? `${esc(it.from)} &rarr; ` : "") + esc(it.to) : it.note.filter(Boolean).map(esc).join(" &middot; ")}</small></span></label>`;
+    box.innerHTML = `<h3 class="ruhead">${esc(file.name)}</h3>
+      <div class="hint">${ru.read} people read. ${ru.items.length ? "Nothing is saved until you apply it." : "The roster already matches."}</div>`
+      + RU_PARTS.map(([k, head, on, hint]) => !ru.parts[k].length ? "" : `<fieldset class="rupart"><legend>${head} &middot; ${ru.parts[k].length}</legend>
+        ${hint ? `<div class="hint">${hint}</div>` : ""}${ru.parts[k].map(it => line(it, on)).join("")}</fieldset>`).join("")
+      + `<div class="ruacts">${ru.items.length ? '<button class="btn" data-ruapply></button>' : ""}<button class="mini ghost" data-bulkreportclose>Close</button></div>`;
+    box.style.display = "";
+    ruCount();
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  const ruTicked = () => [...document.querySelectorAll("#bulk-report [data-ru]:checked")].map(x => ru.items[x.dataset.ru]);
+  function ruCount() {
+    const b = $("#bulk-report [data-ruapply]"); if (!b) return;
+    const n = ruTicked().length;
+    b.disabled = !n;
+    b.textContent = n ? `Apply ${n} ${n === 1 ? "change" : "changes"}` : "Nothing ticked";
+  }
+  async function ruApply() {
+    const b = $("#bulk-report [data-ruapply]"), picked = ruTicked();
+    if (!ru || !picked.length || b.disabled) return;
+    b.disabled = true; b.textContent = "Saving";
+    try {
+      const d = await api("/api/residents/upload", { method: "POST",
+        body: JSON.stringify({ file: ru.file, read: ru.read, changes: picked.map(x => x.send) }) });
+      ru = null;
+      $("#bulk-report").innerHTML = `<h3 class="ruhead">Roster updated</h3><div class="hint">${esc(d.summary)}</div>
+        <div class="ruacts"><button class="mini" data-reslog>See it in the change log</button><button class="mini ghost" data-bulkreportclose>Close</button></div>`;
+      toast("The roster is updated.");
+      await loadResidents();
+    } catch (e) { toast(`Nothing was saved. ${e.message}`, "warn"); ruCount(); }
+  }
+  document.addEventListener("change", ev => {
+    if (ev.target.id === "r-file") { const f = ev.target.files[0]; ev.target.value = ""; ruChosen(f); }
+    else if (ev.target.dataset && ev.target.dataset.ru !== undefined) ruCount();
+  });
+
   // Folding and finding. openUnits remembers which cards are open across
   // re-renders; the find box overrides it while a search is typed.
   let openUnits = new Set(["__roles"]);
@@ -4302,7 +4517,7 @@
   function logChangeLines(h) {
     if (!h.changes) return "";
     return Object.entries(h.changes).map(([f, [o, n]]) =>
-      h.action === "Added" || h.action === "Added from a paste"
+      h.action.startsWith("Added")
         ? (n ? `${LOG_FIELD[f] || f}: <b>${esc(n)}</b>` : "")
         : `${LOG_FIELD[f] || f}: ${o ? esc(o) : "<i>blank</i>"} &rarr; <b>${n ? esc(n) : "<i>blank</i>"}</b>`
     ).filter(Boolean).join(" &middot; ");
@@ -7214,7 +7429,7 @@
   }
 
   document.addEventListener("click", ev => {
-    const r = ev.target.closest("[data-mailcode],[data-printone],[data-rotate],[data-ends],[data-toggle],[data-rdelete],[data-resedit],[data-saveres],[data-cancelres],[data-edittoggle],[data-editdelete],[data-addres],[data-resopen],[data-bulkopen],[data-bulkclose],[data-addbulk],[data-bulkreportclose],[data-printcards],[data-reslog],[data-printlog],[data-mreplied],[data-marchive],[data-wconfirm],[data-redit],[data-rcancel],[data-rarrive],[data-pastchev],[data-pastmail],[data-notedel],[data-noterestore],[data-nbpast],[data-rsvpprint],[data-addrsvp],[data-savearsvp],[data-closearsvp],[data-copylink],[data-copyshort],[data-aupload],[data-acanva],[data-adelete],[data-rsvpkey],[data-addbooking],[data-unbook],[data-bkchev],[data-bkpast],[data-bkreg],[data-bkcopy],[data-bkprint],[data-gadd],[data-garrive],[data-gdel],[data-gmail],[data-gedit],[data-bkedit],[data-savebk],[data-cancelbk],[data-bkopen]");
+    const r = ev.target.closest("[data-mailcode],[data-printone],[data-rotate],[data-ends],[data-toggle],[data-rdelete],[data-resedit],[data-saveres],[data-cancelres],[data-edittoggle],[data-editdelete],[data-addres],[data-resopen],[data-bulkopen],[data-bulkclose],[data-addbulk],[data-bulkreportclose],[data-resupload],[data-ruapply],[data-printcards],[data-reslog],[data-printlog],[data-mreplied],[data-marchive],[data-wconfirm],[data-redit],[data-rcancel],[data-rarrive],[data-pastchev],[data-pastmail],[data-notedel],[data-noterestore],[data-nbpast],[data-rsvpprint],[data-addrsvp],[data-savearsvp],[data-closearsvp],[data-copylink],[data-copyshort],[data-aupload],[data-acanva],[data-adelete],[data-rsvpkey],[data-addbooking],[data-unbook],[data-bkchev],[data-bkpast],[data-bkreg],[data-bkcopy],[data-bkprint],[data-gadd],[data-garrive],[data-gdel],[data-gmail],[data-gedit],[data-bkedit],[data-savebk],[data-cancelbk],[data-bkopen]");
     if (r) {
       if (r.dataset.bkedit) {
         const b = bookings.find(x => String(x.id) === r.dataset.bkedit);
@@ -7410,6 +7625,8 @@
       }
       else if (r.dataset.bulkclose !== undefined) exitResEdit();
       else if (r.dataset.addbulk !== undefined) addBulk();
+      else if (r.dataset.resupload !== undefined) $("#r-file").click();
+      else if (r.dataset.ruapply !== undefined) ruApply();
       else if (r.dataset.bulkreportclose !== undefined) { $("#bulk-report").style.display = "none"; }
       else if (r.dataset.printone) {
         const p = residents.find(x => String(x.id) === r.dataset.printone);
