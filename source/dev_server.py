@@ -14,7 +14,6 @@ Run: python source/dev_server.py  (port 8181, or PORT=...)"""
 import json, os, re, sys, subprocess, datetime, random, hmac, hashlib, time, secrets
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs, unquote_plus
-import dev_inventory
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.normpath(os.path.join(HERE, "..", "site"))
@@ -727,25 +726,9 @@ def clean_list(v, key):
             break
     return out
 
-def clean_emails(v):
-    out = []
-    for item in (v if isinstance(v, list) else []):
-        e = str(item or "").strip().lower()[:120]
-        if "@" in e and "." in e.split("@")[-1] and e not in out:
-            out.append(e)
-    return out[:25]
-
-def inventory_recipients():
-    try:
-        raw = json.load(open(os.path.join(HERE, "settings_live.json"), encoding="utf-8"))
-        return clean_emails(raw.get("inv_recipients"))
-    except Exception:
-        return []
-
 def load_all_settings():
     out = dict(load_window(), **{k: list(v) for k, v in LIST_DEFAULTS.items()})
     out["notes_open"] = notes_board_open()
-    out["inv_recipients"] = inventory_recipients()
     try:
         _raw = json.load(open(os.path.join(HERE, "settings_live.json"), encoding="utf-8"))
         out["coded"] = {k[5:]: v for k, v in _raw.items() if k.startswith("page_") and v in ("Published", "Unpublished", "Archived")}
@@ -1182,9 +1165,6 @@ class H(SimpleHTTPRequestHandler):
         if p.path == "/api/guests":
             bid = int((q.get("booking") or ["0"])[0] or 0)
             return self._json({"guests": [g for g in load_store("guests", []) if g["booking_id"] == bid]})
-        if p.path.startswith("/api/inventory"):
-            return dev_inventory.handle(self, "GET", p, dict(load_store=load_store, save_store=save_store,
-                                        notify=dev_notify, now_iso=now_iso, recipients=inventory_recipients))
         if p.path == "/api/pages":
             rows = load_store("pages", [])
             rows = sorted(rows, key=lambda r: (r.get("updated") or "", r.get("id") or 0), reverse=True)
@@ -1477,13 +1457,6 @@ class H(SimpleHTTPRequestHandler):
                 save_store("team", [t for t in team if t["email"] != email])
                 changes = {"email": [email, ""], "role": [row["role"], ""]}
                 note = f"{row.get('name') or email} is removed, and is shut out on their next click."
-                sp = os.path.join(HERE, "settings_live.json")
-                try: stored = json.load(open(sp, encoding="utf-8"))
-                except Exception: stored = {}
-                if email in clean_emails(stored.get("inv_recipients")):
-                    stored["inv_recipients"] = [e for e in clean_emails(stored.get("inv_recipients")) if e != email]
-                    json.dump(stored, open(sp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-                    changes["inventory_reports"] = ["on the list", "taken off"]; note += " Taken off the inventory report list."
                 if email in DEV_SPARE and email not in retired:
                     save_store("team_retired", retired + [email]); changes["spare_key"] = ["in use", "retired"]; note += " Their spare key is retired."
                 log(row.get("name") or email, "Removed", changes)
@@ -1813,9 +1786,6 @@ class H(SimpleHTTPRequestHandler):
                        event_key=(b.get("event_key") or "").strip() or None)
             bookings.append(row); save_store("bookings", bookings)
             return self._json({"booking": dict(row, guest_parties=0, guest_heads=0, guest_arrived=0)}, 201)
-        if p.path.startswith("/api/inventory"):
-            return dev_inventory.handle(self, "POST", p, dict(load_store=load_store, save_store=save_store,
-                                        notify=dev_notify, now_iso=now_iso, recipients=inventory_recipients))
         if p.path == "/api/pages":
             if self._role() == "desk": return self._json({"error": "forbidden"}, 403)
             b = self._body_json()
@@ -2197,8 +2167,6 @@ class H(SimpleHTTPRequestHandler):
                     stored[k] = clean_list(body[k], k)
             if "notes_open" in body:
                 stored["notes_open"] = "1" if body["notes_open"] else "0"
-            if "inv_recipients" in body:
-                stored["inv_recipients"] = clean_emails(body["inv_recipients"])
             if isinstance(body.get("coded"), dict):
                 for slug, st in body["coded"].items():
                     if re.match(r"^[a-z0-9-]{3,40}$", str(slug)) and st in ("Published", "Unpublished", "Archived"):
@@ -2360,9 +2328,6 @@ class H(SimpleHTTPRequestHandler):
                                        "arrived": r.get("arrived"), "arrived_at": r.get("arrived_at") or "",
                                        "door_note": r.get("door_note") or ""})
             return self._json({"error": "No such RSVP"}, 404)
-        if p.path.startswith("/api/inventory"):
-            return dev_inventory.handle(self, "PATCH", p, dict(load_store=load_store, save_store=save_store,
-                                        notify=dev_notify, now_iso=now_iso, recipients=inventory_recipients))
         if p.path.startswith("/api/pages/"):
             if self._role() == "desk": return self._json({"error": "forbidden"}, 403)
             pid = p.path.rsplit("/", 1)[1]; body = self._body_json()

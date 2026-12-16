@@ -215,13 +215,6 @@ export async function onRequestPost({ request, env }) {
     const stmts = [env.DB.prepare("DELETE FROM team WHERE email = ?").bind(email)];
     const changes = { email: [email, ""], role: [row.role, ""] };
     let note = `${row.name || email} is removed, and is shut out on their next click.`;
-    // The address leaves the inventory report list with the person.
-    const rcpts = cleanEmails(await readSetting(env, "inv_recipients", []));
-    if (rcpts.includes(email)) {
-      stmts.push(writeSetting(env, "inv_recipients", rcpts.filter(e => e !== email)));
-      changes.inventory_reports = ["on the list", "taken off"];
-      note += " Taken off the inventory report list.";
-    }
     // A spare key that belonged to them goes too, or the removal would be hollow.
     if (spareKeys(env).includes(email) && !retired.includes(email)) {
       stmts.push(writeSetting(env, "team_retired", retired.concat(email)));

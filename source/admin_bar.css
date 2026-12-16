@@ -44,4 +44,3 @@
   #hh-undo button{font:inherit;background:none;border:0;color:#fff;font-weight:600;text-decoration:underline;min-height:44px;padding:0 12px;cursor:pointer}
   @media(max-width:1000px){.hhbar{grid-template-columns:260px minmax(0,1fr)}.hhcharts{grid-template-columns:minmax(0,1fr)}}
   @media(max-width:700px){.hhbar{grid-template-columns:minmax(0,1fr)}.hhlist{flex-direction:row;overflow-x:auto;padding:3px 3px 6px}.hhp{min-width:190px;width:auto}.hhgrid{grid-template-columns:1fr 1fr}.hhhb{grid-template-columns:128px 1fr 26px}.hhf{flex-wrap:wrap}.hhf code{order:3;flex-basis:100%}.hhf .mini{margin-left:auto}}
-  body.role-desk .subnav label[for="s-bar"]{display:none}
