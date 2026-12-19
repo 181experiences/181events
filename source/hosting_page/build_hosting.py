@@ -6,6 +6,10 @@ Two views from one module, in the house page skin (page_renderer's CSS):
   /hosting           for the resident who is thinking of hosting: how it
                      works, the insurance their vendors owe, fees, dates,
                      planning notes, and the four documents to download.
+
+The voice is a host's, never a rulebook's: say what we take care of and what
+we ask for, not what is refused. Each topic shows one short line, and the
+detail sits in a fold for whoever wants it.
   /hosting/vendors   for the vendor a resident forwards it to: the full
                      certificate requirements, the wording to hand a broker,
                      and how load-in and access work.
@@ -79,10 +83,10 @@ FORMS = [
     ("Automobile liability", "CL CA 99 09 08 95"),
 ]
 PRIMARY = "Policies must be primary and non-contributory, not excess or contributing."
-RETURNED = [
-    "The endorsement form numbers are missing. This is the most frequent cause by far.",
-    "Fewer than all six additional named insureds appear.",
-    "The policy is written as excess or contributing rather than primary.",
+CHECKS = [
+    "The endorsement form numbers appear. These are the detail most often left off.",
+    "All six additional named insureds are listed.",
+    "The policy is written as primary, not excess or contributing.",
 ]
 
 # The wording a vendor hands to a broker, as plain text, so it can be copied
@@ -116,18 +120,18 @@ def mailto(to, subject, body):
 FORWARD_MAIL = mailto("", "181 Fremont: insurance and access for my event", "\n".join([
     "Hello,",
     "",
-    "Thank you for working my event at 181 Fremont. The building needs a certificate of insurance from you before the date, and the wording it asks for is specific. Everything you need is on this page:",
+    "Thank you for being part of my event at 181 Fremont. The building asks each vendor for a certificate of insurance ahead of the date, with some specific wording. Everything you need is on this page:",
     "",
     VENDOR_URL,
     "",
-    f"The {CONTACT['role']} is glad to answer questions and to check the wording before your carrier issues it: {CONTACT['email']}, {CONTACT['phone']}.",
+    f"The {CONTACT['role']} is glad to answer questions and to look over the wording before your carrier issues it: {CONTACT['email']}, {CONTACT['phone']}.",
     "",
     "Thank you,",
 ]))
 VENDOR_INTRO_MAIL = mailto(CONTACT["email"], "Hosting at The Residents' Club: my vendor", "\n".join([
     "Hello,",
     "",
-    "I am planning an event at The Residents' Club. Here is my vendor, so you can work with them directly on their certificate:",
+    "I am planning an event at The Residents' Club. Here is my vendor, so you can arrange their certificate with them directly:",
     "",
     "Event date:",
     "Vendor company:",
@@ -221,7 +225,7 @@ CSS = page_renderer.CSS + r"""
   .steps b{display:block;color:var(--ink);font-weight:600}
 
   /* three facts with a mark each */
-  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:26px 0 24px}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:8px 0 22px}
   .trio svg{width:30px;height:30px;color:var(--red);display:block;margin-bottom:10px}
   .trio .lab,.send .lab,.check .lab,.day .lab{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);font-weight:600}
   .trio p{margin:4px 0 0;font-size:17px;line-height:1.5;color:var(--ink-body)}
@@ -230,7 +234,7 @@ CSS = page_renderer.CSS + r"""
     .trio div{position:relative;padding:14px 0 14px 46px;border-bottom:1px solid var(--line)}
     .trio svg{position:absolute;left:0;top:16px;margin:0}
   }
-  .flag{border-left:4px solid var(--red);padding:4px 0 4px 16px;margin:0 0 24px;color:var(--ink)}
+  .flag{border-left:2px solid var(--line);padding:2px 0 2px 16px;margin:0 0 6px;color:var(--ink-soft)}
 
   .kv{margin:0 0 22px;border-top:1px solid var(--line)}
   .kv div{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -259,6 +263,8 @@ CSS = page_renderer.CSS + r"""
   .card p{margin:0 0 10px}
   .card .btnrow:last-child{margin-bottom:0}
   .send{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 22px}
+  .dbody>.kv:last-child,.dbody>.checks+.note,.dbody>.note:last-child,.dbody>pre:last-child{margin-bottom:0}
+  .dbody .kv{border-top:none}
   .send .url{display:block;font-weight:600;color:var(--ink);font-size:clamp(17px,4.6vw,20px);word-break:break-all;margin:4px 0 0}
 
   .checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
@@ -267,7 +273,7 @@ CSS = page_renderer.CSS + r"""
   .check p,.day p{margin:0;font-size:16.5px;line-height:1.5;color:var(--ink-soft)}
   @media(max-width:420px){.checks{grid-template-columns:1fr}}
 
-  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 16px;border-bottom:1px solid var(--line)}
   .day{padding:18px 18px 18px 18px;border-left:1px solid var(--line)}
   .day:first-child{border-left:none;padding-left:0}
   .day .amt{font-size:clamp(24px,5.4vw,28px)}
@@ -307,7 +313,7 @@ COPY_JS = ('<script>document.documentElement.className+=" js";document.addEventL
            'var b=ev.target.closest("[data-copy]");if(!b)return;var u=document.getElementById(b.getAttribute("data-copy"));if(!u)return;'
            'var t=u.textContent.trim(),was=b.getAttribute("data-label");'
            'function say(w){b.lastChild.nodeValue=w;setTimeout(function(){b.lastChild.nodeValue=was},2200)}'
-           'function fall(){var r=document.createRange();r.selectNodeContents(u);var s=getSelection();s.removeAllRanges();s.addRange(r);say("Selected")}'
+           'function fall(){var d=u.closest("details");if(d)d.open=true;var r=document.createRange();r.selectNodeContents(u);var s=getSelection();s.removeAllRanges();s.addRange(r);say("Selected")}'
            'if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){say("Copied")},fall)}else{fall()}});</script>')
 
 _SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
@@ -366,6 +372,7 @@ def doc_row(key, who):
 
 def contact_block():
     return (f'<h2 class="sec" id="contact">Questions</h2>'
+            f'<p class="sd">We are glad to help at any point.</p>'
             f'<p class="contact"><b>{CONTACT["role"]}</b>'
             f'<a href="mailto:{CONTACT["email"]}">{CONTACT["email"]}</a><br>'
             f'<a href="tel:{CONTACT["tel"]}">{CONTACT["phone"]}</a></p>')
@@ -379,10 +386,10 @@ def requirements_html():
         + '<h3>Certificate holder</h3>'
         + f'<p><b style="color:var(--ink);font-weight:600">{HOLDER[0]}</b><br>{HOLDER[1]}</p>'
         + '<h3>Additional named insureds</h3>'
-        + '<p class="note">All six must appear.</p>'
+        + '<p class="note">Please list all six.</p>'
         + '<ol class="names">' + "".join(f"<li>{e(n)}</li>" for n in INSUREDS) + "</ol>"
         + '<h3>Endorsement forms</h3>'
-        + '<p class="note">The form numbers themselves must appear on the certificate.</p>'
+        + '<p class="note">Please show the form numbers on the certificate itself.</p>'
         + kv([(k, f"<b>{v}</b>") for k, v in FORMS])
         + f'<p>{PRIMARY}</p>'
     )
@@ -422,23 +429,23 @@ def resident_body():
 <h1>Hosting at The Residents&rsquo; Club</h1>
 <div class="tick"></div>
 <p class="lede">Reserve the Dining Room and South Lounge Bar, bring in whoever you like to cook and pour, and we
-handle the room around you.</p>
+take care of the room around you.</p>
 
 <div class="glance">
   <div><b>50 guests</b><span>comfortably. The room holds 100.</span></div>
   <div><b>5 days</b><span>a week: Monday, Wednesday, Friday, Saturday, Sunday.</span></div>
   <div><b>8 to 10</b><span>8:00 AM to 10:00 PM.</span></div>
-  <div><b>7 days</b><span>ahead, everything is in.</span></div>
+  <div><b>7 days</b><span>ahead, and everything is set.</span></div>
 </div>
 
 <div class="split bleed" id="how">
   <div>
     <h2 class="sec">How it works</h2>
     <ol class="steps">
-      <li><b>Ask about your date.</b>Tuesdays and Thursdays are usually held for Happy Hour.</li>
-      <li><b>Send us your vendors.</b>We settle their insurance with them directly.</li>
-      <li><b>Sign, and bring two checks.</b>That reserves the date.</li>
-      <li><b>Send your guest list.</b>Names only, 24 hours ahead.</li>
+      <li><b>Tell us the date you have in mind.</b>Tuesdays and Thursdays are usually kept for Happy Hour.</li>
+      <li><b>Introduce us to your vendors.</b>We arrange their insurance with them directly.</li>
+      <li><b>Sign the agreement.</b>With two checks, the date is yours.</li>
+      <li><b>Share your guest list.</b>Names only, a day ahead, so the lobby can welcome each guest.</li>
     </ol>
     <div class="btnrow">{mail_btn(DATE_MAIL, "Ask about a date", ghost=False)}</div>
   </div>
@@ -449,42 +456,48 @@ handle the room around you.</p>
 
 <h2 class="sec" id="insurance">Vendor insurance</h2>
 <div class="card">
-  <h3>You carry nothing yourself.</h3>
-  <p>Anyone working your event carries their own insurance and sends us a certificate first.
-  No certificate on file, no access.</p>
-  <div class="btnrow">{mail_btn(VENDOR_INTRO_MAIL, "Send us your vendor", ghost=False)}</div>
+  <h3>Leave the insurance to us.</h3>
+  <p>Each vendor sends us a certificate of insurance before the day, and with it they are cleared to come up.
+  Introduce us, and we arrange it with them directly.</p>
+  <div class="btnrow">{mail_btn(VENDOR_INTRO_MAIL, "Introduce your vendor", ghost=False)}</div>
 </div>
-<div class="trio">
+<div class="send">
+  <span class="lab">A page to share with your vendors</span>
+  <span class="url" id="vendor-url">{VENDOR_URL.replace("https://", "")}</span>
+  <div class="btnrow">{copy_btn("vendor-url", "Copy the address")}{mail_btn(FORWARD_MAIL, "Email it")}</div>
+</div>
+{fold("Who needs a certificate, and when", f'''<div class="trio">
   <div>{ART_WHO}<span class="lab">Who</span><p>Chefs, caterers, bartenders, florists, musicians, photographers, rental companies.</p></div>
   <div>{ART_WHEN}<span class="lab">When</span><p>Seven days before. Fourteen for fifty or more guests.</p></div>
-  <div>{ART_LONG}<span class="lab">How long</span><p>Same day from an established caterer. A week or two from an independent chef.</p></div>
+  <div>{ART_LONG}<span class="lab">How long</span><p>Often the same day from an established caterer. An independent chef may need a week or two.</p></div>
 </div>
-<p class="flag">The detail that gets missed: the certificate must carry specific endorsement form numbers.</p>
-
-<div class="send">
-  <span class="lab">Send this to your vendor</span>
-  <span class="url" id="vendor-url">{VENDOR_URL.replace("https://", "")}</span>
-  <div class="btnrow">{copy_btn("vendor-url", "Copy the address")}{mail_btn(FORWARD_MAIL, "Email it")}{dl("insurance", "Requirements PDF", ghost=True)}</div>
-</div>
-{fold("What the certificate must show", requirements_html()
-      + '<h3>Why certificates come back</h3>' + facts(RETURNED)
+<p class="flag">One detail worth passing along: the certificate lists specific endorsement form numbers. The vendor page gives the exact wording.</p>''')}
+{fold("What the certificate includes", requirements_html()
+      + '<h3>Three things to check</h3>' + facts(CHECKS)
       + f'<div class="btnrow">{dl("insurance", "Download the requirements")}</div>')}
 
 {pic("lounge", cls="band")}
 
-<h2 class="sec first" id="fees" style="margin-top:36px">Fees</h2>
-<div class="checks">
+<h2 class="sec first" id="fees" style="margin-top:36px">Fees and timing</h2>
+<p class="sd">A $1,500 deposit, returned after the event, and a $350 cleaning fee. We ask for everything seven days ahead.</p>
+{fold("The two checks", '''<div class="checks">
   <div class="check"><span class="lab">Check one</span><div class="amt">$1,500</div><p>Damage deposit, returned after the event.</p></div>
   <div class="check"><span class="lab">Check two</span><div class="amt">$350</div><p>Cleaning fee, for the standard reset.</p></div>
 </div>
-<p class="note">From your own account, payable to 181 Fremont Residences, left with the Concierge.</p>
-<h3>Optional</h3>
-{kv([
+<p class="note">Both are personal checks from your own account, payable to 181 Fremont Residences. The Concierge is glad to receive them.</p>''')}
+{fold("Available on request", kv([
     ("An evening past 10:00 PM", "<b>$250</b>"),
     ("An attendant during the event", "<b>$51 an hour</b>, 4-hour minimum"),
     ("Overnight cleanup", "<b>$204</b>"),
     ("Terrace windows washed", "<b>$1,750</b>"),
-], "money")}
+], "money"))}
+{fold("A simple timeline", '''<div class="days">
+  <div class="day"><span class="lab">Before</span><div class="amt">7 days</div><p>Agreement, both checks, vendor certificates, vehicle details.</p></div>
+  <div class="day"><span class="lab">Before</span><div class="amt">24 hours</div><p>Your guest list and your vendors&rsquo; staff list.</p></div>
+  <div class="day"><span class="lab">The day</span><div class="amt">2 hours</div><p>Vendors are welcome from two hours before, with two hours after to pack down.</p></div>
+</div>
+<p class="note">There is a short walkthrough to sign before your vendors arrive and again once they have left.
+Your deposit is returned on that basis.</p>''')}
 {fold("Fifty guests or more", kv([
     ("Request the date", "<b>30 days</b> ahead"),
     ("Everything in", "<b>14 days</b> ahead"),
@@ -492,49 +505,40 @@ handle the room around you.</p>
     ("Security, three guards", "about <b>$660</b>"),
     ("Janitorial, two people", "about <b>$408</b>"),
     ("Marble and floor care", "<b>$500</b>"),
-], "money") + '<p class="note">Security and janitorial are billed hourly with a four-hour minimum. Rates can change.</p>')}
-
-<h2 class="sec" id="dates">Dates to keep</h2>
-<div class="days">
-  <div class="day"><span class="lab">Before</span><div class="amt">7 days</div><p>Agreement, both checks, vendor certificates, vehicle details.</p></div>
-  <div class="day"><span class="lab">Before</span><div class="amt">24 hours</div><p>Your guest list and your vendors&rsquo; staff list.</p></div>
-  <div class="day"><span class="lab">The day</span><div class="amt">2 hours</div><p>Vendors arrive up to two hours before, and leave within two hours after.</p></div>
-</div>
-<p class="note">You sign a short inspection before your vendors arrive and again after they leave.
-Your deposit is released on that basis.</p>
+], "money") + '<p class="note">Security and janitorial are billed hourly with a four-hour minimum. Rates may change.</p>')}
 
 <h2 class="sec" id="planning">Planning notes</h2>
-{fold("The kitchen", '<p>A residential kitchen: right for finishing and plating, not for cooking a full menu from raw.</p>' + facts([
-    "Ask us what equipment is here before the menu is set.",
-    "China and flatware are finite.",
-    "Glassware is plentiful but unmatched. Most hosts rent for a seated dinner.",
+{fold("The kitchen", '<p>A residential kitchen, ideal for finishing and plating. A full menu is best prepared ahead.</p>' + facts([
+    "We are glad to tell you what equipment is here before the menu is set.",
+    "China and flatware are limited, so do ask about your numbers.",
+    "Glassware is plentiful, though not a matched set. Most hosts rent for a seated dinner.",
     "Caterers usually bring their own serving pieces.",
 ]))}
 {fold("Cleaning", facts([
     "The fee covers the standard reset.",
-    "Your caterer cleans up and takes all refuse away.",
-    "A buffet or a carving station is worth an attendant.",
+    "Your caterer clears, cleans and takes refuse with them.",
+    "For a buffet or a carving station, an attendant is worth having.",
     "Breakage and stained linens are replaced at cost.",
 ]))}
 {fold("Guests and arrivals", facts([
-    "Everyone going up is on a list.",
-    "A late addition is fine if you tell us.",
-    "One person of yours on arrivals keeps a welcome from becoming a queue.",
+    "The lobby welcomes your guests by name, from your list.",
+    "Late additions are no trouble. Just let us know.",
+    "Someone of yours at arrivals keeps the welcome unhurried.",
 ]))}
 {fold("Music", facts([
-    "Music plays through the house system, which our team runs.",
+    "Music plays through the house system, which our team runs for you.",
     "Send a playlist ahead. Spotify is easiest.",
-    "No personal speakers.",
-    "Live music or a DJ is arranged in advance.",
+    "The house system takes the place of personal speakers.",
+    "Live music or a DJ is welcome when arranged in advance.",
 ]))}
 {fold("Parking and the loading dock", facts([
-    "The dock is booked ahead, vehicle by vehicle.",
-    "Spaces are limited. Offsite parking is the reliable answer.",
+    "We reserve the dock ahead for each vehicle.",
+    "Parking here is limited. Offsite parking is the surest choice.",
     "Vendors use the freight elevator.",
 ]))}
 {fold("Wine and spirits", facts([
-    "You provide the alcohol. Nothing is sold or charged to a guest.",
-    "Doors stay closed, and sound stays in the room.",
+    "The wine and spirits are yours to provide. Nothing is sold or charged to a guest.",
+    "With the doors closed, the sound stays in the room.",
 ]))}
 
 <h2 class="sec" id="documents">Documents</h2>
@@ -546,7 +550,7 @@ Your deposit is released on that basis.</p>
 
 {contact_block()}
 
-<p class="govern">A guide only. The Residence Event Agreement governs.</p>
+<p class="govern">This page is a guide. The Residence Event Agreement holds the full terms.</p>
 
 <footer>The Residents&rsquo; Club &middot; 181 Fremont Residences</footer>
 """
@@ -561,7 +565,7 @@ def vendor_body():
 <div class="eyebrow">For vendors</div>
 <h1>Working an event at The Residents&rsquo; Club</h1>
 <div class="tick"></div>
-<p class="lede">Two things get you through the door: a certificate of insurance on file, and your names on the list.</p>
+<p class="lede">We look forward to having you. Two things make arrival easy: your certificate of insurance on file, and your team&rsquo;s names on the list.</p>
 
 <nav class="jump" aria-label="On this page">
   <a href="#insurance">Insurance</a>
@@ -573,26 +577,26 @@ def vendor_body():
 
 <h2 class="sec first" id="insurance">Certificate of insurance</h2>
 <div class="card">
-  <h3>No certificate on file, no access.</h3>
-  <p>Due <b style="color:var(--ink);font-weight:600">seven days before the event</b>, fourteen for fifty or more
-  guests. Send it as soon as it is issued.</p>
+  <h3>Your certificate comes first.</h3>
+  <p>Please send it <b style="color:var(--ink);font-weight:600">seven days before the event</b>, or fourteen for
+  fifty or more guests. Once it is on file, you are cleared to come up.</p>
   <div class="btnrow">{mail_btn(COI_MAIL, "Email your certificate", ghost=False)}{dl("insurance", "Requirements PDF", ghost=True)}</div>
 </div>
-<p class="note">Required of every company or individual working the event. Anyone working alongside you must be
-covered by your policy.</p>
+<p class="note">We ask this of every company and individual working the event. Please make sure anyone working
+alongside you is covered by your policy.</p>
 
-{requirements_html()}
-
-<h3>Why certificates come back</h3>
-{facts(RETURNED)}
-<p class="note">Ask before your carrier issues it. Confirming the wording is quicker than a reissue.</p>
+<h3>Three things to check</h3>
+{facts(CHECKS)}
+<p class="note">We are glad to look over the wording before your carrier issues it. It is quicker than a reissue.</p>
+{fold("What the certificate includes", requirements_html())}
 
 <h2 class="sec" id="broker">For your broker</h2>
 <p class="sd">The exact wording, ready to paste into an email.</p>
-<pre class="broker" id="broker-text">{e(BROKER_TEXT)}</pre>
-<div class="btnrow">{copy_btn("broker-text", "Copy the wording", ghost=False)}</div>
+<div class="btnrow" style="margin:0 0 14px">{copy_btn("broker-text", "Copy the wording", ghost=False)}</div>
+{fold("See the wording", f'<pre class="broker" id="broker-text">{e(BROKER_TEXT)}</pre>')}
 
 <h2 class="sec" id="before">Before the event</h2>
+<p class="sd">What we ask for ahead of the day.</p>
 {facts([
     "Your company name.",
     "Your certificate of insurance.",
@@ -602,25 +606,25 @@ covered by your policy.</p>
 
 <h2 class="sec" id="access">Load-in and access</h2>
 {kv([
-    ("Hours", "Arrive up to <b>two hours before</b> the event. Out within <b>two hours after</b>. The Club runs 8:00 AM to 10:00 PM."),
-    ("Arriving", "Check in with the lobby concierge and sign in. You are escorted up the first time."),
-    ("Elevator", "<b>Freight elevator only</b>, for people and equipment. It is shared, so allow time."),
-    ("Loading dock", "Booked ahead, vehicle by vehicle. Unannounced vehicles are turned away."),
-    ("Parking", "Limited, and never promised on the day. Offsite parking is the reliable answer."),
+    ("Hours", "You are welcome from <b>two hours before</b> the event, with <b>two hours after</b> to pack down. The Club runs 8:00 AM to 10:00 PM."),
+    ("Arriving", "The lobby concierge signs you in, and we bring you up the first time."),
+    ("Elevator", "Please use the <b>freight elevator</b>, for people and equipment. It is shared, so allow a little time."),
+    ("Loading dock", "Reserved ahead for each vehicle. Please send vehicle details early, as the dock can only receive vehicles it is expecting."),
+    ("Parking", "Limited, and we are not able to hold a space on the day. Offsite parking is the surest choice."),
 ])}
 {fold("The kitchen", f'<p>The {CONTACT["role"]} hands the kitchen over before the event and takes it back after. '
-      'Ask that office what equipment is here. A walkthrough beforehand is encouraged.</p>')}
+      'That office is glad to tell you what equipment is here, and a walkthrough beforehand is welcome.</p>')}
 {fold("Cleaning and refuse", facts([
-    "Bring your own cleaning supplies, and enough staff to set up and break down.",
-    "Clean the space and take all refuse with you. Nothing goes in house bins.",
-    "The building&rsquo;s janitorial team resets the room afterwards. They do not clear, wash or pack down.",
+    "Please bring your own cleaning supplies, and enough staff to set up and break down.",
+    "Please leave the space clean and take all refuse with you. The house bins are not for event use.",
+    "The building&rsquo;s janitorial team resets the room afterwards. Clearing, washing and packing down stay with you.",
 ]))}
 {fold("On the floor", facts([
-    "The floor is inspected before you arrive and after you leave.",
+    "The room is looked over before you arrive and after you leave.",
     "The resident provides all alcohol. Nothing is sold or charged to a guest.",
-    "Entry doors stay closed, and sound stays in the room.",
-    "Music plays through the house system. No personal speakers.",
-    "Live music, a DJ or a microphone needs written approval in advance.",
+    "With the entry doors closed, the sound stays in the room.",
+    "Music plays through the house system, in place of personal speakers.",
+    "Live music, a DJ or a microphone is welcome with written approval in advance.",
 ]))}
 
 <h2 class="sec" id="documents">Documents</h2>
@@ -629,7 +633,7 @@ covered by your policy.</p>
 
 {contact_block()}
 
-<p class="govern">A guide only. The Residence Event Agreement between the resident and the Association governs.</p>
+<p class="govern">This page is a guide. The Residence Event Agreement between the resident and the Association holds the full terms.</p>
 
 <footer>The Residents&rsquo; Club &middot; 181 Fremont Residences</footer>
 """

@@ -136,7 +136,7 @@
   .steps b{display:block;color:var(--ink);font-weight:600}
 
   /* three facts with a mark each */
-  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:26px 0 24px}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:8px 0 22px}
   .trio svg{width:30px;height:30px;color:var(--red);display:block;margin-bottom:10px}
   .trio .lab,.send .lab,.check .lab,.day .lab{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);font-weight:600}
   .trio p{margin:4px 0 0;font-size:17px;line-height:1.5;color:var(--ink-body)}
@@ -145,7 +145,7 @@
     .trio div{position:relative;padding:14px 0 14px 46px;border-bottom:1px solid var(--line)}
     .trio svg{position:absolute;left:0;top:16px;margin:0}
   }
-  .flag{border-left:4px solid var(--red);padding:4px 0 4px 16px;margin:0 0 24px;color:var(--ink)}
+  .flag{border-left:2px solid var(--line);padding:2px 0 2px 16px;margin:0 0 6px;color:var(--ink-soft)}
 
   .kv{margin:0 0 22px;border-top:1px solid var(--line)}
   .kv div{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -174,6 +174,8 @@
   .card p{margin:0 0 10px}
   .card .btnrow:last-child{margin-bottom:0}
   .send{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 22px}
+  .dbody>.kv:last-child,.dbody>.checks+.note,.dbody>.note:last-child,.dbody>pre:last-child{margin-bottom:0}
+  .dbody .kv{border-top:none}
   .send .url{display:block;font-weight:600;color:var(--ink);font-size:clamp(17px,4.6vw,20px);word-break:break-all;margin:4px 0 0}
 
   .checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
@@ -182,7 +184,7 @@
   .check p,.day p{margin:0;font-size:16.5px;line-height:1.5;color:var(--ink-soft)}
   @media(max-width:420px){.checks{grid-template-columns:1fr}}
 
-  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 16px;border-bottom:1px solid var(--line)}
   .day{padding:18px 18px 18px 18px;border-left:1px solid var(--line)}
   .day:first-child{border-left:none;padding-left:0}
   .day .amt{font-size:clamp(24px,5.4vw,28px)}
@@ -227,23 +229,23 @@
 <h1>Hosting at The Residents&rsquo; Club</h1>
 <div class="tick"></div>
 <p class="lede">Reserve the Dining Room and South Lounge Bar, bring in whoever you like to cook and pour, and we
-handle the room around you.</p>
+take care of the room around you.</p>
 
 <div class="glance">
   <div><b>50 guests</b><span>comfortably. The room holds 100.</span></div>
   <div><b>5 days</b><span>a week: Monday, Wednesday, Friday, Saturday, Sunday.</span></div>
   <div><b>8 to 10</b><span>8:00 AM to 10:00 PM.</span></div>
-  <div><b>7 days</b><span>ahead, everything is in.</span></div>
+  <div><b>7 days</b><span>ahead, and everything is set.</span></div>
 </div>
 
 <div class="split bleed" id="how">
   <div>
     <h2 class="sec">How it works</h2>
     <ol class="steps">
-      <li><b>Ask about your date.</b>Tuesdays and Thursdays are usually held for Happy Hour.</li>
-      <li><b>Send us your vendors.</b>We settle their insurance with them directly.</li>
-      <li><b>Sign, and bring two checks.</b>That reserves the date.</li>
-      <li><b>Send your guest list.</b>Names only, 24 hours ahead.</li>
+      <li><b>Tell us the date you have in mind.</b>Tuesdays and Thursdays are usually kept for Happy Hour.</li>
+      <li><b>Introduce us to your vendors.</b>We arrange their insurance with them directly.</li>
+      <li><b>Sign the agreement.</b>With two checks, the date is yours.</li>
+      <li><b>Share your guest list.</b>Names only, a day ahead, so the lobby can welcome each guest.</li>
     </ol>
     <div class="btnrow"><a class="btn" href="mailto:leonardo@181sf.com?subject=Hosting%20at%20The%20Residents%27%20Club%3A%20a%20date&amp;body=Hello%2C%0A%0AI%20would%20like%20to%20ask%20about%20reserving%20the%20Dining%20Room%20and%20South%20Lounge%20Bar.%0A%0ADate%3A%0AOccasion%3A%0AGuests%2C%20roughly%3A%0A%0AThank%20you%2C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>Ask about a date</a></div>
   </div>
@@ -254,53 +256,50 @@ handle the room around you.</p>
 
 <h2 class="sec" id="insurance">Vendor insurance</h2>
 <div class="card">
-  <h3>You carry nothing yourself.</h3>
-  <p>Anyone working your event carries their own insurance and sends us a certificate first.
-  No certificate on file, no access.</p>
-  <div class="btnrow"><a class="btn" href="mailto:leonardo@181sf.com?subject=Hosting%20at%20The%20Residents%27%20Club%3A%20my%20vendor&amp;body=Hello%2C%0A%0AI%20am%20planning%20an%20event%20at%20The%20Residents%27%20Club.%20Here%20is%20my%20vendor%2C%20so%20you%20can%20work%20with%20them%20directly%20on%20their%20certificate%3A%0A%0AEvent%20date%3A%0AVendor%20company%3A%0AContact%20name%3A%0AEmail%3A%0ACell%3A%0A%0AThank%20you%2C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>Send us your vendor</a></div>
+  <h3>Leave the insurance to us.</h3>
+  <p>Each vendor sends us a certificate of insurance before the day, and with it they are cleared to come up.
+  Introduce us, and we arrange it with them directly.</p>
+  <div class="btnrow"><a class="btn" href="mailto:leonardo@181sf.com?subject=Hosting%20at%20The%20Residents%27%20Club%3A%20my%20vendor&amp;body=Hello%2C%0A%0AI%20am%20planning%20an%20event%20at%20The%20Residents%27%20Club.%20Here%20is%20my%20vendor%2C%20so%20you%20can%20arrange%20their%20certificate%20with%20them%20directly%3A%0A%0AEvent%20date%3A%0AVendor%20company%3A%0AContact%20name%3A%0AEmail%3A%0ACell%3A%0A%0AThank%20you%2C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>Introduce your vendor</a></div>
 </div>
-<div class="trio">
+<div class="send">
+  <span class="lab">A page to share with your vendors</span>
+  <span class="url" id="vendor-url">181residents.com/hosting/vendors</span>
+  <div class="btnrow"><button class="btn ghost" type="button" data-copy="vendor-url" data-label="Copy the address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy the address</button><a class="btn ghost" href="mailto:?subject=181%20Fremont%3A%20insurance%20and%20access%20for%20my%20event&amp;body=Hello%2C%0A%0AThank%20you%20for%20being%20part%20of%20my%20event%20at%20181%20Fremont.%20The%20building%20asks%20each%20vendor%20for%20a%20certificate%20of%20insurance%20ahead%20of%20the%20date%2C%20with%20some%20specific%20wording.%20Everything%20you%20need%20is%20on%20this%20page%3A%0A%0Ahttps%3A//181residents.com/hosting/vendors%0A%0AThe%20Resident%20Experience%20Manager%20is%20glad%20to%20answer%20questions%20and%20to%20look%20over%20the%20wording%20before%20your%20carrier%20issues%20it%3A%20leonardo%40181sf.com%2C%20%28415%29%20426-7830.%0A%0AThank%20you%2C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>Email it</a></div>
+</div>
+<details><summary><span class="dy">Who needs a certificate, and when</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><div class="trio">
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8.5V11"/><circle cx="12" cy="7" r="1.5"/></svg><span class="lab">Who</span><p>Chefs, caterers, bartenders, florists, musicians, photographers, rental companies.</p></div>
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8.5 14.5l2.5 2.5 4.5-5"/></svg><span class="lab">When</span><p>Seven days before. Fourteen for fifty or more guests.</p></div>
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span class="lab">How long</span><p>Same day from an established caterer. A week or two from an independent chef.</p></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span class="lab">How long</span><p>Often the same day from an established caterer. An independent chef may need a week or two.</p></div>
 </div>
-<p class="flag">The detail that gets missed: the certificate must carry specific endorsement form numbers.</p>
-
-<div class="send">
-  <span class="lab">Send this to your vendor</span>
-  <span class="url" id="vendor-url">181residents.com/hosting/vendors</span>
-  <div class="btnrow"><button class="btn ghost" type="button" data-copy="vendor-url" data-label="Copy the address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy the address</button><a class="btn ghost" href="mailto:?subject=181%20Fremont%3A%20insurance%20and%20access%20for%20my%20event&amp;body=Hello%2C%0A%0AThank%20you%20for%20working%20my%20event%20at%20181%20Fremont.%20The%20building%20needs%20a%20certificate%20of%20insurance%20from%20you%20before%20the%20date%2C%20and%20the%20wording%20it%20asks%20for%20is%20specific.%20Everything%20you%20need%20is%20on%20this%20page%3A%0A%0Ahttps%3A//181residents.com/hosting/vendors%0A%0AThe%20Resident%20Experience%20Manager%20is%20glad%20to%20answer%20questions%20and%20to%20check%20the%20wording%20before%20your%20carrier%20issues%20it%3A%20leonardo%40181sf.com%2C%20%28415%29%20426-7830.%0A%0AThank%20you%2C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>Email it</a><a class="btn ghost" href="/hosting/181-Fremont_Vendor-Insurance-Requirements.pdf" download="181-Fremont_Vendor-Insurance-Requirements.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>Requirements PDF</a></div>
-</div>
-<details><summary><span class="dy">What the certificate must show</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><h3>Minimum coverages</h3><div class="kv "><div><span class="k">General liability</span><span class="v">$1,000,000 per occurrence plus $1,000,000 excess, or $2,000,000 combined single limit</span></div><div><span class="k">Workers&rsquo; compensation</span><span class="v">$1,000,000, statutory</span></div><div><span class="k">Automobile liability</span><span class="v">Required where a vehicle is used for load-in or load-out</span></div><div><span class="k">Host liquor liability</span><span class="v">Required of any food service vendor serving alcohol</span></div><div><span class="k">Fidelity bond</span><span class="v">Required of janitorial vendors</span></div></div><h3>Certificate holder</h3><p><b style="color:var(--ink);font-weight:600">181 Fremont Residences Association</b><br>181 Fremont Street, San Francisco, California 94105</p><h3>Additional named insureds</h3><p class="note">All six must appear.</p><ol class="names"><li>181 Fremont Residences Association</li><li>181 Fremont Street LLC</li><li>181 Fremont Office LLC</li><li>181 Fremont Street Master Association</li><li>Paul Holdings Inc., dba Jay Paul Company, Four Embarcadero Center, Suite 3620, San Francisco, CA 94111</li><li>Action Property Management, 320 Commerce, Suite 200, Irvine, CA 92602</li></ol><h3>Endorsement forms</h3><p class="note">The form numbers themselves must appear on the certificate.</p><div class="kv "><div><span class="k">General liability</span><span class="v"><b>CG 20 10 11 85 or equivalent</b></span></div><div><span class="k">Automobile liability</span><span class="v"><b>CL CA 99 09 08 95</b></span></div></div><p>Policies must be primary and non-contributory, not excess or contributing.</p><h3>Why certificates come back</h3><ul class="facts"><li>The endorsement form numbers are missing. This is the most frequent cause by far.</li><li>Fewer than all six additional named insureds appear.</li><li>The policy is written as excess or contributing rather than primary.</li></ul><div class="btnrow"><a class="btn" href="/hosting/181-Fremont_Vendor-Insurance-Requirements.pdf" download="181-Fremont_Vendor-Insurance-Requirements.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>Download the requirements</a></div></div></details>
+<p class="flag">One detail worth passing along: the certificate lists specific endorsement form numbers. The vendor page gives the exact wording.</p></div></details>
+<details><summary><span class="dy">What the certificate includes</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><h3>Minimum coverages</h3><div class="kv "><div><span class="k">General liability</span><span class="v">$1,000,000 per occurrence plus $1,000,000 excess, or $2,000,000 combined single limit</span></div><div><span class="k">Workers&rsquo; compensation</span><span class="v">$1,000,000, statutory</span></div><div><span class="k">Automobile liability</span><span class="v">Required where a vehicle is used for load-in or load-out</span></div><div><span class="k">Host liquor liability</span><span class="v">Required of any food service vendor serving alcohol</span></div><div><span class="k">Fidelity bond</span><span class="v">Required of janitorial vendors</span></div></div><h3>Certificate holder</h3><p><b style="color:var(--ink);font-weight:600">181 Fremont Residences Association</b><br>181 Fremont Street, San Francisco, California 94105</p><h3>Additional named insureds</h3><p class="note">Please list all six.</p><ol class="names"><li>181 Fremont Residences Association</li><li>181 Fremont Street LLC</li><li>181 Fremont Office LLC</li><li>181 Fremont Street Master Association</li><li>Paul Holdings Inc., dba Jay Paul Company, Four Embarcadero Center, Suite 3620, San Francisco, CA 94111</li><li>Action Property Management, 320 Commerce, Suite 200, Irvine, CA 92602</li></ol><h3>Endorsement forms</h3><p class="note">Please show the form numbers on the certificate itself.</p><div class="kv "><div><span class="k">General liability</span><span class="v"><b>CG 20 10 11 85 or equivalent</b></span></div><div><span class="k">Automobile liability</span><span class="v"><b>CL CA 99 09 08 95</b></span></div></div><p>Policies must be primary and non-contributory, not excess or contributing.</p><h3>Three things to check</h3><ul class="facts"><li>The endorsement form numbers appear. These are the detail most often left off.</li><li>All six additional named insureds are listed.</li><li>The policy is written as primary, not excess or contributing.</li></ul><div class="btnrow"><a class="btn" href="/hosting/181-Fremont_Vendor-Insurance-Requirements.pdf" download="181-Fremont_Vendor-Insurance-Requirements.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>Download the requirements</a></div></div></details>
 
 <figure class="pic bleed band"><img src="/hosting/img/lounge.jpg" srcset="/hosting/img/lounge-640.jpg 640w, /hosting/img/lounge.jpg 1000w" sizes="(max-width:1040px) 100vw, 1000px" width="1000" height="750" alt="A lounge in The Residents&#x27; Club: sofas and armchairs beside a pale stone wall." loading="lazy"></figure>
 
-<h2 class="sec first" id="fees" style="margin-top:36px">Fees</h2>
-<div class="checks">
+<h2 class="sec first" id="fees" style="margin-top:36px">Fees and timing</h2>
+<p class="sd">A $1,500 deposit, returned after the event, and a $350 cleaning fee. We ask for everything seven days ahead.</p>
+<details><summary><span class="dy">The two checks</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><div class="checks">
   <div class="check"><span class="lab">Check one</span><div class="amt">$1,500</div><p>Damage deposit, returned after the event.</p></div>
   <div class="check"><span class="lab">Check two</span><div class="amt">$350</div><p>Cleaning fee, for the standard reset.</p></div>
 </div>
-<p class="note">From your own account, payable to 181 Fremont Residences, left with the Concierge.</p>
-<h3>Optional</h3>
-<div class="kv money"><div><span class="k">An evening past 10:00 PM</span><span class="v"><b>$250</b></span></div><div><span class="k">An attendant during the event</span><span class="v"><b>$51 an hour</b>, 4-hour minimum</span></div><div><span class="k">Overnight cleanup</span><span class="v"><b>$204</b></span></div><div><span class="k">Terrace windows washed</span><span class="v"><b>$1,750</b></span></div></div>
-<details><summary><span class="dy">Fifty guests or more</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><div class="kv money"><div><span class="k">Request the date</span><span class="v"><b>30 days</b> ahead</span></div><div><span class="k">Everything in</span><span class="v"><b>14 days</b> ahead</span></div><div><span class="k">Damage deposit</span><span class="v"><b>$3,000</b></span></div><div><span class="k">Security, three guards</span><span class="v">about <b>$660</b></span></div><div><span class="k">Janitorial, two people</span><span class="v">about <b>$408</b></span></div><div><span class="k">Marble and floor care</span><span class="v"><b>$500</b></span></div></div><p class="note">Security and janitorial are billed hourly with a four-hour minimum. Rates can change.</p></div></details>
-
-<h2 class="sec" id="dates">Dates to keep</h2>
-<div class="days">
+<p class="note">Both are personal checks from your own account, payable to 181 Fremont Residences. The Concierge is glad to receive them.</p></div></details>
+<details><summary><span class="dy">Available on request</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><div class="kv money"><div><span class="k">An evening past 10:00 PM</span><span class="v"><b>$250</b></span></div><div><span class="k">An attendant during the event</span><span class="v"><b>$51 an hour</b>, 4-hour minimum</span></div><div><span class="k">Overnight cleanup</span><span class="v"><b>$204</b></span></div><div><span class="k">Terrace windows washed</span><span class="v"><b>$1,750</b></span></div></div></div></details>
+<details><summary><span class="dy">A simple timeline</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><div class="days">
   <div class="day"><span class="lab">Before</span><div class="amt">7 days</div><p>Agreement, both checks, vendor certificates, vehicle details.</p></div>
   <div class="day"><span class="lab">Before</span><div class="amt">24 hours</div><p>Your guest list and your vendors&rsquo; staff list.</p></div>
-  <div class="day"><span class="lab">The day</span><div class="amt">2 hours</div><p>Vendors arrive up to two hours before, and leave within two hours after.</p></div>
+  <div class="day"><span class="lab">The day</span><div class="amt">2 hours</div><p>Vendors are welcome from two hours before, with two hours after to pack down.</p></div>
 </div>
-<p class="note">You sign a short inspection before your vendors arrive and again after they leave.
-Your deposit is released on that basis.</p>
+<p class="note">There is a short walkthrough to sign before your vendors arrive and again once they have left.
+Your deposit is returned on that basis.</p></div></details>
+<details><summary><span class="dy">Fifty guests or more</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><div class="kv money"><div><span class="k">Request the date</span><span class="v"><b>30 days</b> ahead</span></div><div><span class="k">Everything in</span><span class="v"><b>14 days</b> ahead</span></div><div><span class="k">Damage deposit</span><span class="v"><b>$3,000</b></span></div><div><span class="k">Security, three guards</span><span class="v">about <b>$660</b></span></div><div><span class="k">Janitorial, two people</span><span class="v">about <b>$408</b></span></div><div><span class="k">Marble and floor care</span><span class="v"><b>$500</b></span></div></div><p class="note">Security and janitorial are billed hourly with a four-hour minimum. Rates may change.</p></div></details>
 
 <h2 class="sec" id="planning">Planning notes</h2>
-<details><summary><span class="dy">The kitchen</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><p>A residential kitchen: right for finishing and plating, not for cooking a full menu from raw.</p><ul class="facts"><li>Ask us what equipment is here before the menu is set.</li><li>China and flatware are finite.</li><li>Glassware is plentiful but unmatched. Most hosts rent for a seated dinner.</li><li>Caterers usually bring their own serving pieces.</li></ul></div></details>
-<details><summary><span class="dy">Cleaning</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><ul class="facts"><li>The fee covers the standard reset.</li><li>Your caterer cleans up and takes all refuse away.</li><li>A buffet or a carving station is worth an attendant.</li><li>Breakage and stained linens are replaced at cost.</li></ul></div></details>
-<details><summary><span class="dy">Guests and arrivals</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><ul class="facts"><li>Everyone going up is on a list.</li><li>A late addition is fine if you tell us.</li><li>One person of yours on arrivals keeps a welcome from becoming a queue.</li></ul></div></details>
-<details><summary><span class="dy">Music</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><ul class="facts"><li>Music plays through the house system, which our team runs.</li><li>Send a playlist ahead. Spotify is easiest.</li><li>No personal speakers.</li><li>Live music or a DJ is arranged in advance.</li></ul></div></details>
-<details><summary><span class="dy">Parking and the loading dock</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><ul class="facts"><li>The dock is booked ahead, vehicle by vehicle.</li><li>Spaces are limited. Offsite parking is the reliable answer.</li><li>Vendors use the freight elevator.</li></ul></div></details>
-<details><summary><span class="dy">Wine and spirits</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><ul class="facts"><li>You provide the alcohol. Nothing is sold or charged to a guest.</li><li>Doors stay closed, and sound stays in the room.</li></ul></div></details>
+<details><summary><span class="dy">The kitchen</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><p>A residential kitchen, ideal for finishing and plating. A full menu is best prepared ahead.</p><ul class="facts"><li>We are glad to tell you what equipment is here before the menu is set.</li><li>China and flatware are limited, so do ask about your numbers.</li><li>Glassware is plentiful, though not a matched set. Most hosts rent for a seated dinner.</li><li>Caterers usually bring their own serving pieces.</li></ul></div></details>
+<details><summary><span class="dy">Cleaning</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><ul class="facts"><li>The fee covers the standard reset.</li><li>Your caterer clears, cleans and takes refuse with them.</li><li>For a buffet or a carving station, an attendant is worth having.</li><li>Breakage and stained linens are replaced at cost.</li></ul></div></details>
+<details><summary><span class="dy">Guests and arrivals</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><ul class="facts"><li>The lobby welcomes your guests by name, from your list.</li><li>Late additions are no trouble. Just let us know.</li><li>Someone of yours at arrivals keeps the welcome unhurried.</li></ul></div></details>
+<details><summary><span class="dy">Music</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><ul class="facts"><li>Music plays through the house system, which our team runs for you.</li><li>Send a playlist ahead. Spotify is easiest.</li><li>The house system takes the place of personal speakers.</li><li>Live music or a DJ is welcome when arranged in advance.</li></ul></div></details>
+<details><summary><span class="dy">Parking and the loading dock</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><ul class="facts"><li>We reserve the dock ahead for each vehicle.</li><li>Parking here is limited. Offsite parking is the surest choice.</li><li>Vendors use the freight elevator.</li></ul></div></details>
+<details><summary><span class="dy">Wine and spirits</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><ul class="facts"><li>The wine and spirits are yours to provide. Nothing is sold or charged to a guest.</li><li>With the doors closed, the sound stays in the room.</li></ul></div></details>
 
 <h2 class="sec" id="documents">Documents</h2>
 <div class="doc"><div class="dn"><span class="who">For you &middot; 2 pages</span><b>Residence Event Agreement</b></div><a class="btn ghost" href="/hosting/181-Fremont_Residence-Event-Agreement.pdf" download="181-Fremont_Residence-Event-Agreement.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>Download</a></div>
@@ -309,13 +308,13 @@ Your deposit is released on that basis.</p>
 <div class="doc"><div class="dn"><span class="who">For your vendors &middot; 2 pages</span><b>Load-In, Loading Dock and Access</b></div><a class="btn ghost" href="/hosting/181-Fremont_Load-In-and-Loading-Dock.pdf" download="181-Fremont_Load-In-and-Loading-Dock.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>Download</a></div>
 <p class="note" style="margin-top:10px">The agreement is the standard one. Yours is prepared with your date.</p>
 
-<h2 class="sec" id="contact">Questions</h2><p class="contact"><b>Resident Experience Manager</b><a href="mailto:leonardo@181sf.com">leonardo@181sf.com</a><br><a href="tel:+14154267830">(415) 426-7830</a></p>
+<h2 class="sec" id="contact">Questions</h2><p class="sd">We are glad to help at any point.</p><p class="contact"><b>Resident Experience Manager</b><a href="mailto:leonardo@181sf.com">leonardo@181sf.com</a><br><a href="tel:+14154267830">(415) 426-7830</a></p>
 
-<p class="govern">A guide only. The Residence Event Agreement governs.</p>
+<p class="govern">This page is a guide. The Residence Event Agreement holds the full terms.</p>
 
 <footer>The Residents&rsquo; Club &middot; 181 Fremont Residences</footer>
 
 </div>
-<script>document.documentElement.className+=" js";document.addEventListener("click",function(ev){var b=ev.target.closest("[data-copy]");if(!b)return;var u=document.getElementById(b.getAttribute("data-copy"));if(!u)return;var t=u.textContent.trim(),was=b.getAttribute("data-label");function say(w){b.lastChild.nodeValue=w;setTimeout(function(){b.lastChild.nodeValue=was},2200)}function fall(){var r=document.createRange();r.selectNodeContents(u);var s=getSelection();s.removeAllRanges();s.addRange(r);say("Selected")}if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){say("Copied")},fall)}else{fall()}});</script>
+<script>document.documentElement.className+=" js";document.addEventListener("click",function(ev){var b=ev.target.closest("[data-copy]");if(!b)return;var u=document.getElementById(b.getAttribute("data-copy"));if(!u)return;var t=u.textContent.trim(),was=b.getAttribute("data-label");function say(w){b.lastChild.nodeValue=w;setTimeout(function(){b.lastChild.nodeValue=was},2200)}function fall(){var d=u.closest("details");if(d)d.open=true;var r=document.createRange();r.selectNodeContents(u);var s=getSelection();s.removeAllRanges();s.addRange(r);say("Selected")}if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){say("Copied")},fall)}else{fall()}});</script>
 </body>
 </html>

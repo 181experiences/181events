@@ -136,7 +136,7 @@
   .steps b{display:block;color:var(--ink);font-weight:600}
 
   /* three facts with a mark each */
-  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:26px 0 24px}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:8px 0 22px}
   .trio svg{width:30px;height:30px;color:var(--red);display:block;margin-bottom:10px}
   .trio .lab,.send .lab,.check .lab,.day .lab{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);font-weight:600}
   .trio p{margin:4px 0 0;font-size:17px;line-height:1.5;color:var(--ink-body)}
@@ -145,7 +145,7 @@
     .trio div{position:relative;padding:14px 0 14px 46px;border-bottom:1px solid var(--line)}
     .trio svg{position:absolute;left:0;top:16px;margin:0}
   }
-  .flag{border-left:4px solid var(--red);padding:4px 0 4px 16px;margin:0 0 24px;color:var(--ink)}
+  .flag{border-left:2px solid var(--line);padding:2px 0 2px 16px;margin:0 0 6px;color:var(--ink-soft)}
 
   .kv{margin:0 0 22px;border-top:1px solid var(--line)}
   .kv div{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -174,6 +174,8 @@
   .card p{margin:0 0 10px}
   .card .btnrow:last-child{margin-bottom:0}
   .send{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 22px}
+  .dbody>.kv:last-child,.dbody>.checks+.note,.dbody>.note:last-child,.dbody>pre:last-child{margin-bottom:0}
+  .dbody .kv{border-top:none}
   .send .url{display:block;font-weight:600;color:var(--ink);font-size:clamp(17px,4.6vw,20px);word-break:break-all;margin:4px 0 0}
 
   .checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
@@ -182,7 +184,7 @@
   .check p,.day p{margin:0;font-size:16.5px;line-height:1.5;color:var(--ink-soft)}
   @media(max-width:420px){.checks{grid-template-columns:1fr}}
 
-  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 16px;border-bottom:1px solid var(--line)}
   .day{padding:18px 18px 18px 18px;border-left:1px solid var(--line)}
   .day:first-child{border-left:none;padding-left:0}
   .day .amt{font-size:clamp(24px,5.4vw,28px)}
@@ -226,7 +228,7 @@
 <div class="eyebrow">For vendors</div>
 <h1>Working an event at The Residents&rsquo; Club</h1>
 <div class="tick"></div>
-<p class="lede">Two things get you through the door: a certificate of insurance on file, and your names on the list.</p>
+<p class="lede">We look forward to having you. Two things make arrival easy: your certificate of insurance on file, and your team&rsquo;s names on the list.</p>
 
 <nav class="jump" aria-label="On this page">
   <a href="#insurance">Insurance</a>
@@ -238,23 +240,23 @@
 
 <h2 class="sec first" id="insurance">Certificate of insurance</h2>
 <div class="card">
-  <h3>No certificate on file, no access.</h3>
-  <p>Due <b style="color:var(--ink);font-weight:600">seven days before the event</b>, fourteen for fifty or more
-  guests. Send it as soon as it is issued.</p>
+  <h3>Your certificate comes first.</h3>
+  <p>Please send it <b style="color:var(--ink);font-weight:600">seven days before the event</b>, or fourteen for
+  fifty or more guests. Once it is on file, you are cleared to come up.</p>
   <div class="btnrow"><a class="btn" href="mailto:leonardo@181sf.com?subject=Certificate%20of%20insurance%20for%20an%20event%20at%20181%20Fremont&amp;body=Hello%2C%0A%0AAttached%20is%20our%20certificate%20of%20insurance.%0A%0AVendor%20company%3A%0AResident%20hosting%3A%0AEvent%20date%3A%0A%0AThank%20you%2C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>Email your certificate</a><a class="btn ghost" href="/hosting/181-Fremont_Vendor-Insurance-Requirements.pdf" download="181-Fremont_Vendor-Insurance-Requirements.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>Requirements PDF</a></div>
 </div>
-<p class="note">Required of every company or individual working the event. Anyone working alongside you must be
-covered by your policy.</p>
+<p class="note">We ask this of every company and individual working the event. Please make sure anyone working
+alongside you is covered by your policy.</p>
 
-<h3>Minimum coverages</h3><div class="kv "><div><span class="k">General liability</span><span class="v">$1,000,000 per occurrence plus $1,000,000 excess, or $2,000,000 combined single limit</span></div><div><span class="k">Workers&rsquo; compensation</span><span class="v">$1,000,000, statutory</span></div><div><span class="k">Automobile liability</span><span class="v">Required where a vehicle is used for load-in or load-out</span></div><div><span class="k">Host liquor liability</span><span class="v">Required of any food service vendor serving alcohol</span></div><div><span class="k">Fidelity bond</span><span class="v">Required of janitorial vendors</span></div></div><h3>Certificate holder</h3><p><b style="color:var(--ink);font-weight:600">181 Fremont Residences Association</b><br>181 Fremont Street, San Francisco, California 94105</p><h3>Additional named insureds</h3><p class="note">All six must appear.</p><ol class="names"><li>181 Fremont Residences Association</li><li>181 Fremont Street LLC</li><li>181 Fremont Office LLC</li><li>181 Fremont Street Master Association</li><li>Paul Holdings Inc., dba Jay Paul Company, Four Embarcadero Center, Suite 3620, San Francisco, CA 94111</li><li>Action Property Management, 320 Commerce, Suite 200, Irvine, CA 92602</li></ol><h3>Endorsement forms</h3><p class="note">The form numbers themselves must appear on the certificate.</p><div class="kv "><div><span class="k">General liability</span><span class="v"><b>CG 20 10 11 85 or equivalent</b></span></div><div><span class="k">Automobile liability</span><span class="v"><b>CL CA 99 09 08 95</b></span></div></div><p>Policies must be primary and non-contributory, not excess or contributing.</p>
-
-<h3>Why certificates come back</h3>
-<ul class="facts"><li>The endorsement form numbers are missing. This is the most frequent cause by far.</li><li>Fewer than all six additional named insureds appear.</li><li>The policy is written as excess or contributing rather than primary.</li></ul>
-<p class="note">Ask before your carrier issues it. Confirming the wording is quicker than a reissue.</p>
+<h3>Three things to check</h3>
+<ul class="facts"><li>The endorsement form numbers appear. These are the detail most often left off.</li><li>All six additional named insureds are listed.</li><li>The policy is written as primary, not excess or contributing.</li></ul>
+<p class="note">We are glad to look over the wording before your carrier issues it. It is quicker than a reissue.</p>
+<details><summary><span class="dy">What the certificate includes</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><h3>Minimum coverages</h3><div class="kv "><div><span class="k">General liability</span><span class="v">$1,000,000 per occurrence plus $1,000,000 excess, or $2,000,000 combined single limit</span></div><div><span class="k">Workers&rsquo; compensation</span><span class="v">$1,000,000, statutory</span></div><div><span class="k">Automobile liability</span><span class="v">Required where a vehicle is used for load-in or load-out</span></div><div><span class="k">Host liquor liability</span><span class="v">Required of any food service vendor serving alcohol</span></div><div><span class="k">Fidelity bond</span><span class="v">Required of janitorial vendors</span></div></div><h3>Certificate holder</h3><p><b style="color:var(--ink);font-weight:600">181 Fremont Residences Association</b><br>181 Fremont Street, San Francisco, California 94105</p><h3>Additional named insureds</h3><p class="note">Please list all six.</p><ol class="names"><li>181 Fremont Residences Association</li><li>181 Fremont Street LLC</li><li>181 Fremont Office LLC</li><li>181 Fremont Street Master Association</li><li>Paul Holdings Inc., dba Jay Paul Company, Four Embarcadero Center, Suite 3620, San Francisco, CA 94111</li><li>Action Property Management, 320 Commerce, Suite 200, Irvine, CA 92602</li></ol><h3>Endorsement forms</h3><p class="note">Please show the form numbers on the certificate itself.</p><div class="kv "><div><span class="k">General liability</span><span class="v"><b>CG 20 10 11 85 or equivalent</b></span></div><div><span class="k">Automobile liability</span><span class="v"><b>CL CA 99 09 08 95</b></span></div></div><p>Policies must be primary and non-contributory, not excess or contributing.</p></div></details>
 
 <h2 class="sec" id="broker">For your broker</h2>
 <p class="sd">The exact wording, ready to paste into an email.</p>
-<pre class="broker" id="broker-text">CERTIFICATE OF INSURANCE: 181 FREMONT RESIDENCES
+<div class="btnrow" style="margin:0 0 14px"><button class="btn" type="button" data-copy="broker-text" data-label="Copy the wording"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy the wording</button></div>
+<details><summary><span class="dy">See the wording</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><pre class="broker" id="broker-text">CERTIFICATE OF INSURANCE: 181 FREMONT RESIDENCES
 
 CERTIFICATE HOLDER
 181 Fremont Residences Association
@@ -281,29 +283,29 @@ Host liquor liability: required of any food service vendor serving alcohol
 Fidelity bond: required of janitorial vendors
 
 Send the certificate to the Resident Experience Manager, leonardo@181sf.com, (415) 426-7830.
-Due at least seven days before the event, or fourteen days for events of fifty or more guests.</pre>
-<div class="btnrow"><button class="btn" type="button" data-copy="broker-text" data-label="Copy the wording"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy the wording</button></div>
+Due at least seven days before the event, or fourteen days for events of fifty or more guests.</pre></div></details>
 
 <h2 class="sec" id="before">Before the event</h2>
+<p class="sd">What we ask for ahead of the day.</p>
 <ul class="facts"><li>Your company name.</li><li>Your certificate of insurance.</li><li>The make, model and license plate of any vehicle using the loading dock.</li><li>The name of everyone working, as it appears on their identification.</li></ul>
 
 <h2 class="sec" id="access">Load-in and access</h2>
-<div class="kv "><div><span class="k">Hours</span><span class="v">Arrive up to <b>two hours before</b> the event. Out within <b>two hours after</b>. The Club runs 8:00 AM to 10:00 PM.</span></div><div><span class="k">Arriving</span><span class="v">Check in with the lobby concierge and sign in. You are escorted up the first time.</span></div><div><span class="k">Elevator</span><span class="v"><b>Freight elevator only</b>, for people and equipment. It is shared, so allow time.</span></div><div><span class="k">Loading dock</span><span class="v">Booked ahead, vehicle by vehicle. Unannounced vehicles are turned away.</span></div><div><span class="k">Parking</span><span class="v">Limited, and never promised on the day. Offsite parking is the reliable answer.</span></div></div>
-<details><summary><span class="dy">The kitchen</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><p>The Resident Experience Manager hands the kitchen over before the event and takes it back after. Ask that office what equipment is here. A walkthrough beforehand is encouraged.</p></div></details>
-<details><summary><span class="dy">Cleaning and refuse</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><ul class="facts"><li>Bring your own cleaning supplies, and enough staff to set up and break down.</li><li>Clean the space and take all refuse with you. Nothing goes in house bins.</li><li>The building&rsquo;s janitorial team resets the room afterwards. They do not clear, wash or pack down.</li></ul></div></details>
-<details><summary><span class="dy">On the floor</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><ul class="facts"><li>The floor is inspected before you arrive and after you leave.</li><li>The resident provides all alcohol. Nothing is sold or charged to a guest.</li><li>Entry doors stay closed, and sound stays in the room.</li><li>Music plays through the house system. No personal speakers.</li><li>Live music, a DJ or a microphone needs written approval in advance.</li></ul></div></details>
+<div class="kv "><div><span class="k">Hours</span><span class="v">You are welcome from <b>two hours before</b> the event, with <b>two hours after</b> to pack down. The Club runs 8:00 AM to 10:00 PM.</span></div><div><span class="k">Arriving</span><span class="v">The lobby concierge signs you in, and we bring you up the first time.</span></div><div><span class="k">Elevator</span><span class="v">Please use the <b>freight elevator</b>, for people and equipment. It is shared, so allow a little time.</span></div><div><span class="k">Loading dock</span><span class="v">Reserved ahead for each vehicle. Please send vehicle details early, as the dock can only receive vehicles it is expecting.</span></div><div><span class="k">Parking</span><span class="v">Limited, and we are not able to hold a space on the day. Offsite parking is the surest choice.</span></div></div>
+<details><summary><span class="dy">The kitchen</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><p>The Resident Experience Manager hands the kitchen over before the event and takes it back after. That office is glad to tell you what equipment is here, and a walkthrough beforehand is welcome.</p></div></details>
+<details><summary><span class="dy">Cleaning and refuse</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><ul class="facts"><li>Please bring your own cleaning supplies, and enough staff to set up and break down.</li><li>Please leave the space clean and take all refuse with you. The house bins are not for event use.</li><li>The building&rsquo;s janitorial team resets the room afterwards. Clearing, washing and packing down stay with you.</li></ul></div></details>
+<details><summary><span class="dy">On the floor</span><span class="chev">&rsaquo;</span></summary><div class="dbody"><ul class="facts"><li>The room is looked over before you arrive and after you leave.</li><li>The resident provides all alcohol. Nothing is sold or charged to a guest.</li><li>With the entry doors closed, the sound stays in the room.</li><li>Music plays through the house system, in place of personal speakers.</li><li>Live music, a DJ or a microphone is welcome with written approval in advance.</li></ul></div></details>
 
 <h2 class="sec" id="documents">Documents</h2>
 <div class="doc"><div class="dn"><span class="who">1 page</span><b>Vendor Insurance Requirements</b></div><a class="btn ghost" href="/hosting/181-Fremont_Vendor-Insurance-Requirements.pdf" download="181-Fremont_Vendor-Insurance-Requirements.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>Download</a></div>
 <div class="doc"><div class="dn"><span class="who">2 pages</span><b>Load-In, Loading Dock and Access</b></div><a class="btn ghost" href="/hosting/181-Fremont_Load-In-and-Loading-Dock.pdf" download="181-Fremont_Load-In-and-Loading-Dock.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>Download</a></div>
 
-<h2 class="sec" id="contact">Questions</h2><p class="contact"><b>Resident Experience Manager</b><a href="mailto:leonardo@181sf.com">leonardo@181sf.com</a><br><a href="tel:+14154267830">(415) 426-7830</a></p>
+<h2 class="sec" id="contact">Questions</h2><p class="sd">We are glad to help at any point.</p><p class="contact"><b>Resident Experience Manager</b><a href="mailto:leonardo@181sf.com">leonardo@181sf.com</a><br><a href="tel:+14154267830">(415) 426-7830</a></p>
 
-<p class="govern">A guide only. The Residence Event Agreement between the resident and the Association governs.</p>
+<p class="govern">This page is a guide. The Residence Event Agreement between the resident and the Association holds the full terms.</p>
 
 <footer>The Residents&rsquo; Club &middot; 181 Fremont Residences</footer>
 
 </div>
-<script>document.documentElement.className+=" js";document.addEventListener("click",function(ev){var b=ev.target.closest("[data-copy]");if(!b)return;var u=document.getElementById(b.getAttribute("data-copy"));if(!u)return;var t=u.textContent.trim(),was=b.getAttribute("data-label");function say(w){b.lastChild.nodeValue=w;setTimeout(function(){b.lastChild.nodeValue=was},2200)}function fall(){var r=document.createRange();r.selectNodeContents(u);var s=getSelection();s.removeAllRanges();s.addRange(r);say("Selected")}if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){say("Copied")},fall)}else{fall()}});</script>
+<script>document.documentElement.className+=" js";document.addEventListener("click",function(ev){var b=ev.target.closest("[data-copy]");if(!b)return;var u=document.getElementById(b.getAttribute("data-copy"));if(!u)return;var t=u.textContent.trim(),was=b.getAttribute("data-label");function say(w){b.lastChild.nodeValue=w;setTimeout(function(){b.lastChild.nodeValue=was},2200)}function fall(){var d=u.closest("details");if(d)d.open=true;var r=document.createRange();r.selectNodeContents(u);var s=getSelection();s.removeAllRanges();s.addRange(r);say("Selected")}if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){say("Copied")},fall)}else{fall()}});</script>
 </body>
 </html>
