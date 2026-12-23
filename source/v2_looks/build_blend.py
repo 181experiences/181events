@@ -20,6 +20,8 @@ Ruled the same evening, and drawn here:
   fingerprint (remember.html); after that it is one touch (welcome.html);
   and a sign-in renews itself while the resident keeps visiting. The code
   stays as the way in when all else fails.
+  A notice is signed: the poster's own first name, or "The 181 Fremont
+  Residences Team", as they choose on the staff form. Sample names only.
 
 Ruled later that night: the notice handling above is right, and notices stay
 on the site only (email remains with BuildingLink and Mailchimp).
@@ -156,6 +158,7 @@ input.v{position:absolute;opacity:0;pointer-events:none}
 .notice.urgent .caps{display:inline-flex;align-items:center;gap:9px;color:#ffd9c6}
 .notice.urgent .caps::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffd9c6}
 .notice.urgent p{color:#f6e3da}
+.notice .since.by{color:var(--brass)}
 .notice .since{display:block;margin-top:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#f0c9b8}
 .alert{display:block;padding:11px 16px;text-align:center;text-decoration:none;font-size:14.5px;line-height:1.35;color:#fff;background:#6b151a}
 .alert b{font-weight:600}
@@ -264,7 +267,7 @@ def row(dow, d, title, when, sub, tag="", state=""):
 # ------------------------------------------------------------------ home
 URGENT = ("Happening now", "One elevator is out of service",
           "The other two are running. Please allow a few extra minutes, and we will say here the moment it is back.",
-          "Since 8:40 AM")
+          "Since 8:40 AM &middot; Marcus")
 TODAYS = [("7:00 AM to noon", "Parking ramp closed for cleaning"),
           ("10:00 AM to 2:00 PM", "Fire and life safety testing")]
 
@@ -320,7 +323,7 @@ def home():
 <div class="hero"><img src="../img/lounge.jpg" alt="" style="object-position:62% 50%">
   <div class="say"><div class="orn"><i></i></div><h1>Welcome home</h1><p>The Club, the building and the neighborhood, in one place.</p></div></div>
 <div class="wrap">
-<a class="notice" href="notices.html"><span class="caps">{NOTICE[0]}</span><h2>{NOTICE[1]}</h2><p>{NOTICE[2]}</p></a>
+<a class="notice" href="notices.html"><span class="caps">{NOTICE[0]}</span><h2>{NOTICE[1]}</h2><p>{NOTICE[2]}</p><span class="since by">The 181 Fremont Residences Team</span></a>
 <section>
   <div class="lead"><div class="orn"><i></i></div><span class="caps">This week</span><h2 class="cut">At 181 Fremont</h2></div>
   <div class="week">{week}</div>

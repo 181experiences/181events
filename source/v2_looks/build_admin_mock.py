@@ -11,20 +11,26 @@ the resident look, and the event form is too clunky. Two screens:
   admin/staff.html    the staff list, under Settings
 
 The staff list. Leo, Dec 23: access to this side must be managed from within
-the site, ready for the day he leaves, with a leader level and an admin
-level. The live site already has this list (Settings, Team, since Nov 28:
-owner, staff, desk, two owners always) but it was never started. The mockup
-shows it in the new look with what is new: a Leader level for the people who
-post notices, a position on every row (notices are signed by position, never
-by a person), and Owner renamed Admin.
+the site, ready for the day he leaves. The live site already has this list
+(Settings, Team, since Nov 28: owner, staff, desk, two owners always) but it
+was never started. His rulings for 2.0, drawn here:
+  Three levels, each holding everything the one below it holds: Staff (sees
+  events and the calendar, and looks after residents and RSVPs), Leader
+  (also creates, edits and removes events, and posts and takes down
+  notices), Admin (also keeps this list and the settings). Desk is gone; it
+  was redundant. Any leader may be asked to edit or take down an event when
+  someone is away, which is why the navigation has to be plain.
+  First names. It is a small team on a first-name basis, so the list holds
+  names, not positions, and a notice is signed either with the poster's own
+  name or as "The 181 Fremont Residences Team", their choice on the form.
+Sample names throughout; nobody here is a real person.
 
 Notices, ruled Dec 23: any leader may post one, so it has its own short form
 and its own page. A notice is planned or urgent, may come down on its own,
 and one at a time may be featured on the home screen (an urgent one takes
 that place without asking). The form shows the notice as residents will see
 it, and says what else is up that day so the poster knows where it will sit.
-Posted by a position, never a person, and any leader may take any notice
-down, so nothing waits on whoever wrote it.
+Any leader may take any notice down, so nothing waits on whoever wrote it.
 
 What changed in the editor, against the live one: the fields are the same,
 but they are grouped by the question they answer (what, when, RSVP, the
@@ -215,7 +221,7 @@ textarea.in.short{min-height:84px;border-radius:6px}
 """
 
 
-def shell(title, here, bar, body, who="Resident Experience Manager"):
+def shell(title, here, bar, body, who="Elena"):
     nav = "".join(
         f'<a href="{h}"{" class=\"on\"" if t == here else ""}>{t}{"<em>new</em>" if t == "Notices" else ""}</a>'
         for t, h in NAV)
@@ -352,39 +358,38 @@ def event():
 
 
 def staff():
-    # position, signs in as, level, chip, last here
+    # first name, signs in as, level, chip, last here
     rows = [
-        ("Resident Experience Manager", "experiences@181sf.com", "Admin", "soon", "Today"),
-        ("General Manager", "gm@181sf.com", "Admin", "soon", "Yesterday"),
-        ("Resident Experience Coordinator", "coordinator@181sf.com", "Staff", "plain", "Today"),
-        ("Chief Engineer", "engineering@181sf.com", "Leader", "plain", "Today"),
-        ("Director of Security", "security@181sf.com", "Leader", "plain", "Jan 14"),
-        ("Front Desk", "concierge@181sf.com", "Desk", "plain", "Today"),
+        ("Elena", "elena@181sf.com", "Admin", "soon", "Today"),
+        ("Graham", "graham@181sf.com", "Admin", "soon", "Yesterday"),
+        ("Marcus", "marcus@181sf.com", "Leader", "plain", "Today"),
+        ("Priya", "priya@181sf.com", "Leader", "plain", "Jan 14"),
+        ("Tomas", "tomas@181sf.com", "Staff", "plain", "Today"),
+        ("Front Desk", "concierge@181sf.com", "Staff", "plain", "Today"),
     ]
     trs = "".join(
-        f'<tr><td class="t"><a href="#">{pos}</a></td><td>{mail}</td><td><span class="chip {cls}">{lvl}</span></td>'
+        f'<tr><td class="t"><a href="#">{name}</a></td><td>{mail}</td><td><span class="chip {cls}">{lvl}</span></td>'
         f'<td class="n">{last}</td><td style="text-align:right"><a class="lnk" href="#">Change</a><a class="lnk rm" href="#">Remove</a></td></tr>'
-        for pos, mail, lvl, cls, last in rows)
+        for name, mail, lvl, cls, last in rows)
     bar = '<span class="crumb">Settings / <b>Staff</b></span><span class="grow"></span><span class="crumb">Only admins see this page</span>'
     body = f"""
 <div class="h"><h1>Staff</h1>{i("Who may sign in to this side of the site, and as what. Adding or removing someone here is all it takes, and a removal holds on their next click.")}</div>
 <div class="state"><span><span class="chip live">2 admins</span>The site always keeps two, so it never rests on one person. {i("The last two admins cannot be removed or stepped down, and nobody can change their own level.")}</span>
   <span><span class="chip live">The door is in step</span>{i("A lock stands in front of this side of the site. It follows this list on its own, so nobody has to open another system when staff change.")}</span></div>
 <div class="tablewrap" style="border-top:1px solid var(--line);border-radius:8px"><table style="min-width:560px">
-  <thead><tr><th>Position</th><th>Signs in as</th><th>Level</th><th>Last here</th><th></th></tr></thead>
+  <thead><tr><th>Name</th><th>Signs in as</th><th>Level</th><th>Last here</th><th></th></tr></thead>
   <tbody>{trs}</tbody></table></div>
 <div class="two">
   <div class="card"><h2>Add someone</h2><div class="f">
-    <div class="c6"><label class="lab">Position {i("Shown to residents on a notice. A position, never a person's name.")}</label><input class="in" placeholder="Assistant Chief Engineer" autocapitalize="words"></div>
+    <div class="c6"><label class="lab">First name {i("How they may sign a notice, if they choose to sign it themselves.")}</label><input class="in" placeholder="First name" autocapitalize="words"></div>
     <div class="c6"><label class="lab">Work email</label><input class="in" type="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@181sf.com"></div>
-    <div class="c12"><label class="lab">Level</label><div class="seg"><span>Desk</span><span>Staff</span><span class="on">Leader</span><span>Admin</span></div></div>
+    <div class="c12"><label class="lab">Level</label><div class="seg"><span>Staff</span><span class="on">Leader</span><span>Admin</span></div></div>
     <div class="c12"><button class="b pri">Add to the list</button></div>
   </div></div>
-  <div class="card"><h2>What each level opens</h2><div class="levels">
-    <p><b>Desk.</b> Residents and their codes, RSVPs, the Black Book.</p>
-    <p><b>Staff.</b> Events, the calendar, residents, RSVPs and notices.</p>
-    <p><b>Leader.</b> Notices: post one, take one down.</p>
-    <p><b>Admin.</b> Everything, and this list.</p></div></div>
+  <div class="card"><h2>Each level holds the one before it</h2><div class="levels">
+    <p><b>Staff.</b> Sees events and the calendar. Looks after residents and RSVPs.</p>
+    <p><b>Leader.</b> All of that, and creates, edits and removes events and notices.</p>
+    <p><b>Admin.</b> All of that, and this list and the settings.</p></div></div>
 </div>
 """
     return shell("Staff", "Settings", bar, body)
@@ -393,11 +398,11 @@ def staff():
 def notices():
     # title, sub, kind, shows, comes down, home screen, posted by
     rows = [
-        ("One elevator is out of service", "Up since 8:40 AM", "urgent", "Urgent", "Now", "By hand", "Top of the home screen", "Chief Engineer"),
-        ("Parking ramp closed for cleaning", "", "plain", "Planned", "Today, 7:00 AM to noon", "On its own, at noon", "One line", "Director of Security"),
-        ("Fire and life safety testing", "", "plain", "Planned", "Today, 10:00 AM to 2:00 PM", "On its own, at 2:00 PM", "One line", "Chief Engineer"),
-        ("Window washing, south side", "", "plain", "Planned", "Jan 25 to Jan 27", "On its own, Jan 27", "Featured, from Jan 24", "Chief Engineer"),
-        ("Lobby floor care", "", "plain", "Planned", "Jan 28, after 10:00 PM", "On its own, Jan 29", "Calendar only", "General Manager"),
+        ("One elevator is out of service", "Up since 8:40 AM", "urgent", "Urgent", "Now", "By hand", "Top of the home screen", "Marcus"),
+        ("Parking ramp closed for cleaning", "", "plain", "Planned", "Today, 7:00 AM to noon", "On its own, at noon", "One line", "Priya"),
+        ("Fire and life safety testing", "", "plain", "Planned", "Today, 10:00 AM to 2:00 PM", "On its own, at 2:00 PM", "One line", "Marcus"),
+        ("Window washing, south side", "", "plain", "Planned", "Jan 25 to Jan 27", "On its own, Jan 27", "Featured, from Jan 24", "Marcus"),
+        ("Lobby floor care", "", "plain", "Planned", "Jan 28, after 10:00 PM", "On its own, Jan 29", "Calendar only", "Graham"),
     ]
     trs = "".join(
         f'<tr><td class="t"><a href="notice.html">{t}</a><small>{by}{", " + sub[0].lower() + sub[1:] if sub else ""}</small></td>'
@@ -418,7 +423,7 @@ def notices():
 
 def notice():
     bar = ('<span class="crumb"><a href="notices.html">Notices</a> / <b>New notice</b></span>'
-           '<span class="grow"></span><span class="crumb">Posting as Chief Engineer</span>'
+           '<span class="grow"></span><span class="crumb">Posting as Marcus</span>'
            '<button class="b">Save for later</button><button class="b danger">Post now</button>')
     body = f"""
 <div class="cols">
@@ -443,6 +448,10 @@ def notice():
     <div class="c12"><div class="opt" style="border:0;min-height:0"><span class="sw on"></span><span class="name">Ask me again every four hours while it is still up</span>{i("An urgent notice with no end is the one most likely to be forgotten. The site asks its poster, then every leader, whether it still stands.")}</div></div>
   </div></div>
 
+  <div class="card"><h2>Signed</h2><div class="f">
+    <div class="c12"><div class="seg"><span class="on">Marcus</span><span>The 181 Fremont Residences Team</span></div></div>
+  </div></div>
+
   <div class="card"><h2>Where it shows</h2><div class="opts">
     <div class="opt"><span class="sw on"></span><span class="name">The calendar and the Notices page</span>{i("Always. Every notice sits on its day, and the Notices page is the whole record.")}</div>
     <div class="opt"><span class="sw on"></span><span class="name">The top of the home screen, and a line on every page</span>{i("An urgent notice takes the top of the home screen without asking, in its own color. For a planned notice this is a switch, Feature on the home screen, and the home screen features one at a time.")}</div>
@@ -453,7 +462,7 @@ def notice():
   <div class="card"><h2>As residents will see it</h2>
     <p class="cap">On the home screen</p>
     <div class="pvn"><small>Happening now</small><b>One elevator is out of service</b>
-      <p>The other two are running. Please allow a few extra minutes, and we will say here the moment it is back.</p><em>Since 8:40 AM</em></div>
+      <p>The other two are running. Please allow a few extra minutes, and we will say here the moment it is back.</p><em>Since 8:40 AM &middot; Marcus</em></div>
     <p class="cap two">Across every other page</p>
     <div class="pvl"><b>One elevator is out of service.</b> Allow a few extra minutes.</div></div>
   <div class="card"><h2>Also up today</h2><ul class="today">
@@ -464,7 +473,7 @@ def notice():
 </aside>
 </div>
 """
-    return shell("New notice", "Notices", bar, body, who="Chief Engineer")
+    return shell("New notice", "Notices", bar, body, who="Marcus")
 
 
 if __name__ == "__main__":
