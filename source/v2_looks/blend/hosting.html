@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hosting &middot; Limestone and brass &middot; mockup</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Hanken Grotesk',-apple-system,'Segoe UI',sans-serif;font-size:18px;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.mock{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;justify-content:center;background:#1b3a6b;color:#fff;
+  font:600 11.5px/1.3 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;
+  padding-top:max(8px,env(safe-area-inset-top))}
+.mock a{color:#cfe0ff;text-underline-offset:3px}
+
+:root{--ink:#2b2620;--soft:#6a6055;--bronze:#8a6838;--brass:#cba55c;--brass-hi:#ecd292;--brass-lo:#a67c36;--cream:#f1e8d8}
+body{background:#e9e2d5 url(../tex/limestone.jpg) 0 0/640px;color:var(--ink)}
+h1,h2,h3{font-family:'Marcellus',Georgia,serif;font-weight:400;margin:0}
+.cut{color:#4a4136;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.caps{font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--bronze)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.top{position:absolute;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:baseline;padding:30px 34px;color:#fff}
+.top .wm{font-family:'Marcellus',serif;font-size:20px;letter-spacing:.22em}
+.top a{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;font-weight:600;color:var(--brass-hi)}
+.hero{position:relative;height:min(76vh,700px);min-height:500px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,11,8,.58) 0,rgba(14,11,8,0) 28%,rgba(14,11,8,0) 42%,rgba(16,12,8,.8) 82%,rgba(16,12,8,.9) 100%)}
+/* a line of brass let into the picture */
+.hero::after{content:"";position:absolute;inset:14px;z-index:2;border:1px solid rgba(222,190,122,.7);pointer-events:none}
+.hero .say{position:absolute;left:0;right:0;bottom:84px;z-index:2;text-align:center;padding:0 34px;color:#fff}
+.hero h1{font-size:clamp(42px,10vw,68px);line-height:1.05}
+.hero p{margin:12px auto 0;font-size:clamp(17px,4.2vw,20px);max-width:24em;color:#efe6d6}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 14px}
+.orn::before,.orn::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--o,var(--brass-lo)))}
+.orn::after{transform:scaleX(-1)}
+.orn i{width:7px;height:7px;background:var(--o,var(--brass-lo));transform:rotate(45deg)}
+.hero .orn,.dark .orn{--o:var(--brass)}
+/* the notice: a slab of dark marble laid across the foot of the picture */
+.notice{position:relative;z-index:4;display:block;text-decoration:none;max-width:640px;margin:-52px auto 0;padding:26px 28px 28px;text-align:center;color:var(--cream);
+  background:#0e0d0e url(../tex/marble-dark.jpg) 30% 40%/1000px;box-shadow:0 22px 34px -20px rgba(40,28,10,.75),0 2px 3px rgba(40,28,10,.35)}
+.notice::after{content:"";position:absolute;inset:7px;border:1px solid rgba(215,180,110,.55);pointer-events:none}
+.notice .caps{color:var(--brass)}
+.notice h2{font-size:clamp(24px,5.6vw,29px);line-height:1.2;margin:8px 0 8px}
+.notice p{margin:0;font-size:16.5px;line-height:1.5;color:#e2d7c4}
+section{padding:46px 0 8px}
+.lead{text-align:center;margin:0 0 24px}
+.lead h2{font-size:clamp(27px,6vw,36px);margin:8px 0 0;line-height:1.15}
+/* the week: the date carved beside each line */
+.week{max-width:620px;margin:0 auto}
+.week a{display:grid;grid-template-columns:74px 1fr;gap:18px;align-items:center;padding:13px 0;text-decoration:none}
+.week .d{text-align:center}
+.week .d b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:38px;line-height:1}
+.week .d span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--soft)}
+.week h3{font-size:23px;line-height:1.2}
+.week p{margin:2px 0 0;font-size:16px;color:var(--soft)}
+.week .when{color:var(--bronze);font-weight:600}
+.week .tag{display:inline-block;margin:0 0 3px;padding:3px 9px 2px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--brass-hi);background:#17130f}
+.more{display:block;width:max-content;margin:20px auto 0;padding:0 0 5px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--bronze);text-decoration:none;border-bottom:1px solid var(--brass-lo)}
+/* the doors: two pictures lettered in cream, then four slabs of pale marble */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.door{position:relative;display:block;text-decoration:none;overflow:hidden}
+.door.pic{grid-column:1 / -1;aspect-ratio:16/10;background:#1a1716;color:var(--cream);box-shadow:0 18px 28px -20px rgba(70,52,24,.8)}
+.door.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.door.pic::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,11,8,0) 34%,rgba(14,11,8,.88) 100%)}
+.door.pic::after{content:"";position:absolute;inset:9px;z-index:2;border:1px solid rgba(222,190,122,.6)}
+.door.pic .t{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 24px 24px}
+.door.pic h3{font-size:clamp(23px,5.6vw,29px);line-height:1.15}
+.door.pic p{margin:6px 0 0;font-size:15px;line-height:1.4;color:#e6dcc9}
+.door.slab{border-radius:3px;background:#f4f2ee url(../tex/marble-pale.jpg) var(--p,0 0)/760px;
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.5),0 1px 1px rgba(70,52,24,.18),0 14px 26px -16px rgba(70,52,24,.55)}
+.door.slab .t{padding:18px 16px 20px}
+.door.slab h3{font-size:clamp(19px,4.8vw,23px);line-height:1.2}
+.door.slab h3::after{content:"";display:block;width:26px;height:1.5px;background:var(--brass-lo);margin:10px 0 9px}
+.door.slab p{margin:0;font-size:15px;line-height:1.45;color:var(--soft)}
+@media(min-width:760px){
+  .doors{grid-template-columns:repeat(4,1fr);gap:18px}
+  .door.pic{grid-column:span 2;aspect-ratio:16/9}
+  .door.slab .t{padding:22px 22px 26px}
+}
+/* the foot of every page is the dark marble again */
+footer{margin-top:58px;text-align:center;padding:46px 22px 46px;color:var(--cream);background:#0e0d0e url(../tex/marble-dark.jpg) 50% 0/1100px}
+footer .caps{color:var(--brass)}
+footer .wm{font-family:'Marcellus',serif;letter-spacing:.22em;font-size:16px}
+footer small{display:block;letter-spacing:.22em;font-size:11px;text-transform:uppercase;color:#b8ab96;margin-top:8px;font-weight:600}
+footer .ask{padding:0 0 38px}
+footer .ask a{display:block;text-decoration:none;font-family:'Marcellus',serif;font-size:clamp(20px,5vw,25px);margin-top:4px}
+
+/* the information page */
+.info .hero{height:min(62vh,600px);min-height:400px}
+.info .hero::before{background:linear-gradient(180deg,rgba(14,11,8,.58) 0,rgba(14,11,8,0) 30%)}
+.intro{text-align:center;max-width:680px;margin:0 auto;padding:38px 22px 0}
+.intro h1{font-size:clamp(34px,8vw,52px);line-height:1.08;margin:10px 0 0}
+.intro .facts{margin:18px 0 0;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--soft);line-height:2}
+.intro p.l{font-size:clamp(18px,4.6vw,21px);margin:18px 0 0;color:#3d362d}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:28px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;text-decoration:none;color:#201708;
+  font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+  background:linear-gradient(180deg,var(--brass-hi),var(--brass) 45%,var(--brass-lo));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 18px -12px rgba(70,52,24,.9)}
+.btn.q{background:none;color:var(--bronze);box-shadow:inset 0 0 0 1.5px var(--brass-lo)}
+.prose{max-width:620px;margin:0 auto;padding:0 22px}
+.prose .orn{margin:46px 0 12px}
+.prose h2{font-size:clamp(26px,5.8vw,32px);margin:0 0 12px;line-height:1.2;text-align:center}
+.prose p{margin:0 0 14px;color:#3d362d}
+figure.set{margin:40px auto 0;max-width:780px;padding:0 22px}
+figure.set div{position:relative;box-shadow:0 22px 36px -22px rgba(70,52,24,.8)}
+figure.set div::after{content:"";position:absolute;inset:10px;border:1px solid rgba(222,190,122,.62)}
+figure.set img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 64%}
+figcaption{text-align:center;margin-top:14px;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--soft)}
+.folds{max-width:620px;margin:8px auto 0;padding:0 22px;display:grid;gap:10px}
+details{border-radius:3px;background:#f4f2ee url(../tex/marble-pale.jpg) var(--p,0 0)/760px;
+  box-shadow:inset 0 1px 0 #fff,0 1px 1px rgba(70,52,24,.18),0 12px 22px -16px rgba(70,52,24,.5)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:60px;padding:0 18px;font-family:'Marcellus',serif;font-size:20px}
+summary::after{content:"+";font-family:'Hanken Grotesk',sans-serif;font-size:24px;font-weight:300;color:var(--brass-lo)}
+details[open] summary::after{content:"\2212"}
+details p{margin:0;padding:0 18px 18px;font-size:16.5px;color:#3d362d}
+
+</style>
+</head>
+<body class="info">
+<div class="mock"><span>Mockup &middot; Limestone and brass &middot; sample content</span><a href="index.html">The home screen</a><a href="../limestone/hosting.html">Next look: Limestone</a><a href="../index.html">All looks</a></div>
+
+<header class="top"><span class="wm">181 FREMONT</span><a href="index.html">Home</a></header>
+<div class="hero"><img src="../img/bar.jpg" alt="" style="object-position:50% 58%"></div>
+<div class="intro">
+  <div class="orn"><i></i></div>
+  <span class="caps">The Residents&rsquo; Club</span>
+  <h1 class="cut">Hosting at The Residents&rsquo; Club</h1>
+  <div class="facts">Fifty guests, comfortably<br>Five days a week &middot; 8:00 AM to 10:00 PM</div>
+  <p class="l">Reserve the Dining Room and South Lounge Bar, bring in whoever you like to cook and pour, and we take care of the room around you.</p>
+  <div class="btns"><a class="btn" href="#">Ask about a date</a><a class="btn q" href="#">Introduce your vendor</a></div>
+</div>
+<div class="prose">
+  <div class="orn"><i></i></div><h2 class="cut">How it works</h2>
+  <p>Tell us the date you have in mind. Introduce us to your vendors, and we arrange their insurance with them directly. Sign the agreement, and with two checks the date is yours. Then share your guest list a day ahead, so the lobby can welcome each guest by name.</p>
+</div>
+<figure class="set"><div><img src="../img/dining.jpg" alt=""></div><figcaption>The Dining Room</figcaption></figure>
+<div class="prose">
+  <div class="orn"><i></i></div><h2 class="cut">Leave the insurance to us</h2>
+  <p>Each vendor sends us a certificate of insurance before the day, and with it they are cleared to come up. Introduce us, and we arrange it with them directly.</p>
+  <div class="orn"><i></i></div><h2 class="cut">Good to know</h2>
+</div>
+<div class="folds"><details style="--p:0 0"><summary class="cut">Fees and timing</summary><p>A $1,500 deposit, returned after the event, and a $350 cleaning fee. We ask for everything seven days ahead, or fourteen for fifty guests or more.</p></details><details style="--p:-300px -180px"><summary class="cut">The kitchen</summary><p>A residential kitchen, ideal for finishing and plating. A full menu is best prepared ahead, and we are glad to tell you what equipment is here.</p></details><details style="--p:-120px -520px"><summary class="cut">Guests and arrivals</summary><p>The lobby welcomes your guests by name, from your list. Late additions are no trouble. Just let us know.</p></details><details style="--p:-460px -80px"><summary class="cut">Music</summary><p>Music plays through the house system, which our team runs for you. Send a playlist ahead. Live music or a DJ is welcome when arranged in advance.</p></details><details style="--p:-220px -360px"><summary class="cut">Parking and the loading dock</summary><p>We reserve the dock ahead for each vehicle. Parking here is limited, so offsite parking is the surest choice.</p></details><details style="--p:-520px -600px"><summary class="cut">Documents</summary><p>The agreement, the planning notes, and two pages to pass to your vendors.</p></details></div>
+<footer class="dark"><div class="ask"><div class="orn"><i></i></div><span class="caps">Resident Experience Manager</span><a href="#">leonardo@181sf.com</a><a href="#">(415) 426-7830</a></div>
+<span class="wm">181 FREMONT</span><small>The Residents&rsquo; Club &middot; Resident Experiences</small></footer>
+
+</body>
+</html>

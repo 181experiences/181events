@@ -7,6 +7,7 @@ calendar) and one information page (Hosting), drawn the welcoming way the
 Friendsgiving and Gala pages are: a photograph, a headline, a few facts, one
 paragraph, a button, and the detail behind a click.
 
+  blend/       Leo's pick: limestone, with marble and brass, and a building notice
   limestone/   light and warm, from the pale stone wall in the lounge
   steel/       dusk and brushed metal, with the tower's diagonal lines
   brass/       dark marble and brass, from the bar
@@ -23,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 e = html.escape
 
 LOOKS = [
+    ("blend", "Limestone and brass", "The blend. Limestone&rsquo;s light ground and pale slabs, with the brass line, the picture doors and the dark marble of the bar. A notice from the building lands at the top."),
     ("limestone", "Limestone", "Light and warm. Honed stone underfoot, pale marble for anything you can press, bronze for the fine lines."),
     ("steel", "Steel", "Dusk and brushed metal. The tower&rsquo;s diagonal braces run through the page, and the light is the lit crown."),
     ("brass", "Marble and brass", "Dark and warm, taken from the bar: black marble, brass, and the pictures doing the welcoming."),
@@ -87,7 +89,7 @@ summary::-webkit-details-marker{{display:none}}
 </style>
 </head>
 <body class="{here}">
-<div class="mock"><span>Mockup &middot; {names[look]} &middot; sample content</span><a href="{other[0]}">{other[1]}</a><a href="../{nxt}/{'index.html' if here == 'home' else 'hosting.html'}">Next look: {names[nxt]}</a><a href="../index.html">All three</a></div>
+<div class="mock"><span>Mockup &middot; {names[look]} &middot; sample content</span><a href="{other[0]}">{other[1]}</a><a href="../{nxt}/{'index.html' if here == 'home' else 'hosting.html'}">Next look: {names[nxt]}</a><a href="../index.html">All looks</a></div>
 {body}
 </body>
 </html>
@@ -524,10 +526,193 @@ def brass_info():
 """
 
 
+# ================================================================== THE BLEND: LIMESTONE AND BRASS
+# Leo's pick, Dec 23: Limestone's light ground and pale slabs, with what Marble
+# and brass brought: the brass line let into the pictures, pictures as doors,
+# and dark marble kept for the few things that must stand out. The first of
+# those is a notice from the building, which lands on the home screen above
+# the week and again on its day in the week.
+NOTICE = ("From the building", "Elevator service on Thursday",
+          "One residential elevator is out for maintenance on Thursday, January 7, from 9:00 AM to 1:00 PM. The others run as usual.")
+NOTICE_ROW = ("Thu", "7", "January", "9:00 AM to 1:00 PM", "Elevator service", "One elevator out for maintenance.")
+
+BLEND_CSS = r"""
+:root{--ink:#2b2620;--soft:#6a6055;--bronze:#8a6838;--brass:#cba55c;--brass-hi:#ecd292;--brass-lo:#a67c36;--cream:#f1e8d8}
+body{background:#e9e2d5 url(../tex/limestone.jpg) 0 0/640px;color:var(--ink)}
+h1,h2,h3{font-family:'Marcellus',Georgia,serif;font-weight:400;margin:0}
+.cut{color:#4a4136;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.caps{font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--bronze)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.top{position:absolute;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:baseline;padding:30px 34px;color:#fff}
+.top .wm{font-family:'Marcellus',serif;font-size:20px;letter-spacing:.22em}
+.top a{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;font-weight:600;color:var(--brass-hi)}
+.hero{position:relative;height:min(76vh,700px);min-height:500px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,11,8,.58) 0,rgba(14,11,8,0) 28%,rgba(14,11,8,0) 42%,rgba(16,12,8,.8) 82%,rgba(16,12,8,.9) 100%)}
+/* a line of brass let into the picture */
+.hero::after{content:"";position:absolute;inset:14px;z-index:2;border:1px solid rgba(222,190,122,.7);pointer-events:none}
+.hero .say{position:absolute;left:0;right:0;bottom:84px;z-index:2;text-align:center;padding:0 34px;color:#fff}
+.hero h1{font-size:clamp(42px,10vw,68px);line-height:1.05}
+.hero p{margin:12px auto 0;font-size:clamp(17px,4.2vw,20px);max-width:24em;color:#efe6d6}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 14px}
+.orn::before,.orn::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--o,var(--brass-lo)))}
+.orn::after{transform:scaleX(-1)}
+.orn i{width:7px;height:7px;background:var(--o,var(--brass-lo));transform:rotate(45deg)}
+.hero .orn,.dark .orn{--o:var(--brass)}
+/* the notice: a slab of dark marble laid across the foot of the picture */
+.notice{position:relative;z-index:4;display:block;text-decoration:none;max-width:640px;margin:-52px auto 0;padding:26px 28px 28px;text-align:center;color:var(--cream);
+  background:#0e0d0e url(../tex/marble-dark.jpg) 30% 40%/1000px;box-shadow:0 22px 34px -20px rgba(40,28,10,.75),0 2px 3px rgba(40,28,10,.35)}
+.notice::after{content:"";position:absolute;inset:7px;border:1px solid rgba(215,180,110,.55);pointer-events:none}
+.notice .caps{color:var(--brass)}
+.notice h2{font-size:clamp(24px,5.6vw,29px);line-height:1.2;margin:8px 0 8px}
+.notice p{margin:0;font-size:16.5px;line-height:1.5;color:#e2d7c4}
+section{padding:46px 0 8px}
+.lead{text-align:center;margin:0 0 24px}
+.lead h2{font-size:clamp(27px,6vw,36px);margin:8px 0 0;line-height:1.15}
+/* the week: the date carved beside each line */
+.week{max-width:620px;margin:0 auto}
+.week a{display:grid;grid-template-columns:74px 1fr;gap:18px;align-items:center;padding:13px 0;text-decoration:none}
+.week .d{text-align:center}
+.week .d b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:38px;line-height:1}
+.week .d span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--soft)}
+.week h3{font-size:23px;line-height:1.2}
+.week p{margin:2px 0 0;font-size:16px;color:var(--soft)}
+.week .when{color:var(--bronze);font-weight:600}
+.week .tag{display:inline-block;margin:0 0 3px;padding:3px 9px 2px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--brass-hi);background:#17130f}
+.more{display:block;width:max-content;margin:20px auto 0;padding:0 0 5px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--bronze);text-decoration:none;border-bottom:1px solid var(--brass-lo)}
+/* the doors: two pictures lettered in cream, then four slabs of pale marble */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.door{position:relative;display:block;text-decoration:none;overflow:hidden}
+.door.pic{grid-column:1 / -1;aspect-ratio:16/10;background:#1a1716;color:var(--cream);box-shadow:0 18px 28px -20px rgba(70,52,24,.8)}
+.door.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.door.pic::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,11,8,0) 34%,rgba(14,11,8,.88) 100%)}
+.door.pic::after{content:"";position:absolute;inset:9px;z-index:2;border:1px solid rgba(222,190,122,.6)}
+.door.pic .t{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 24px 24px}
+.door.pic h3{font-size:clamp(23px,5.6vw,29px);line-height:1.15}
+.door.pic p{margin:6px 0 0;font-size:15px;line-height:1.4;color:#e6dcc9}
+.door.slab{border-radius:3px;background:#f4f2ee url(../tex/marble-pale.jpg) var(--p,0 0)/760px;
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.5),0 1px 1px rgba(70,52,24,.18),0 14px 26px -16px rgba(70,52,24,.55)}
+.door.slab .t{padding:18px 16px 20px}
+.door.slab h3{font-size:clamp(19px,4.8vw,23px);line-height:1.2}
+.door.slab h3::after{content:"";display:block;width:26px;height:1.5px;background:var(--brass-lo);margin:10px 0 9px}
+.door.slab p{margin:0;font-size:15px;line-height:1.45;color:var(--soft)}
+@media(min-width:760px){
+  .doors{grid-template-columns:repeat(4,1fr);gap:18px}
+  .door.pic{grid-column:span 2;aspect-ratio:16/9}
+  .door.slab .t{padding:22px 22px 26px}
+}
+/* the foot of every page is the dark marble again */
+footer{margin-top:58px;text-align:center;padding:46px 22px 46px;color:var(--cream);background:#0e0d0e url(../tex/marble-dark.jpg) 50% 0/1100px}
+footer .caps{color:var(--brass)}
+footer .wm{font-family:'Marcellus',serif;letter-spacing:.22em;font-size:16px}
+footer small{display:block;letter-spacing:.22em;font-size:11px;text-transform:uppercase;color:#b8ab96;margin-top:8px;font-weight:600}
+footer .ask{padding:0 0 38px}
+footer .ask a{display:block;text-decoration:none;font-family:'Marcellus',serif;font-size:clamp(20px,5vw,25px);margin-top:4px}
+
+/* the information page */
+.info .hero{height:min(62vh,600px);min-height:400px}
+.info .hero::before{background:linear-gradient(180deg,rgba(14,11,8,.58) 0,rgba(14,11,8,0) 30%)}
+.intro{text-align:center;max-width:680px;margin:0 auto;padding:38px 22px 0}
+.intro h1{font-size:clamp(34px,8vw,52px);line-height:1.08;margin:10px 0 0}
+.intro .facts{margin:18px 0 0;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--soft);line-height:2}
+.intro p.l{font-size:clamp(18px,4.6vw,21px);margin:18px 0 0;color:#3d362d}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:28px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;text-decoration:none;color:#201708;
+  font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+  background:linear-gradient(180deg,var(--brass-hi),var(--brass) 45%,var(--brass-lo));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 18px -12px rgba(70,52,24,.9)}
+.btn.q{background:none;color:var(--bronze);box-shadow:inset 0 0 0 1.5px var(--brass-lo)}
+.prose{max-width:620px;margin:0 auto;padding:0 22px}
+.prose .orn{margin:46px 0 12px}
+.prose h2{font-size:clamp(26px,5.8vw,32px);margin:0 0 12px;line-height:1.2;text-align:center}
+.prose p{margin:0 0 14px;color:#3d362d}
+figure.set{margin:40px auto 0;max-width:780px;padding:0 22px}
+figure.set div{position:relative;box-shadow:0 22px 36px -22px rgba(70,52,24,.8)}
+figure.set div::after{content:"";position:absolute;inset:10px;border:1px solid rgba(222,190,122,.62)}
+figure.set img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 64%}
+figcaption{text-align:center;margin-top:14px;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--soft)}
+.folds{max-width:620px;margin:8px auto 0;padding:0 22px;display:grid;gap:10px}
+details{border-radius:3px;background:#f4f2ee url(../tex/marble-pale.jpg) var(--p,0 0)/760px;
+  box-shadow:inset 0 1px 0 #fff,0 1px 1px rgba(70,52,24,.18),0 12px 22px -16px rgba(70,52,24,.5)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:60px;padding:0 18px;font-family:'Marcellus',serif;font-size:20px}
+summary::after{content:"+";font-family:'Hanken Grotesk',sans-serif;font-size:24px;font-weight:300;color:var(--brass-lo)}
+details[open] summary::after{content:"\2212"}
+details p{margin:0;padding:0 18px 18px;font-size:16.5px;color:#3d362d}
+"""
+
+BLEND_POS = ["0 0", "-300px -180px", "-120px -520px", "-460px -80px", "-220px -360px", "-520px -600px"]
+
+
+def blend_home():
+    rows = [EVENTS[0], NOTICE_ROW, EVENTS[1], EVENTS[2]]
+    week = ""
+    for r in rows:
+        dow, d, mo, tm, t, s = r
+        tag = '<span class="tag">Building notice</span><br>' if r is NOTICE_ROW else ""
+        week += (f'<a href="#"><div class="d cut"><b>{d}</b><span>{dow}</span></div>'
+                 f'<div>{tag}<h3 class="cut">{t}</h3><p><span class="when">{tm}</span> &middot; {s}</p></div></a>')
+    doors = ""
+    for i, (k, t, s, img, op) in enumerate(DOORS):
+        href = "hosting.html" if k == "hosting" else "#"
+        if i < 2:
+            doors += (f'<a class="door pic" href="{href}"><img src="../img/{img}.jpg" alt="" style="object-position:{op}">'
+                      f'<div class="t"><h3>{t}</h3><p>{s}</p></div></a>')
+        else:
+            doors += f'<a class="door slab" href="{href}" style="--p:{BLEND_POS[i]}"><div class="t"><h3 class="cut">{t}</h3><p>{s}</p></div></a>'
+    return f"""
+<header class="top"><span class="wm">181 FREMONT</span><a href="#">My RSVPs</a></header>
+<div class="hero"><img src="../img/lounge.jpg" alt="" style="object-position:62% 50%">
+  <div class="say"><div class="orn"><i></i></div><h1>Welcome home</h1><p>The Club, the building and the neighborhood, in one place.</p></div></div>
+<div class="wrap">
+<a class="notice" href="#"><span class="caps">{NOTICE[0]}</span><h2>{NOTICE[1]}</h2><p>{NOTICE[2]}</p></a>
+<section>
+  <div class="lead"><div class="orn"><i></i></div><span class="caps">This week</span><h2 class="cut">At 181 Fremont</h2></div>
+  <div class="week">{week}</div>
+  <a class="more" href="#">The full calendar</a>
+</section>
+<section>
+  <div class="lead"><div class="orn"><i></i></div><span class="caps">181 Fremont</span><h2 class="cut">Everything else</h2></div>
+  <div class="doors">{doors}</div>
+</section>
+</div>
+<footer class="dark"><div class="orn"><i></i></div><span class="wm">181 FREMONT</span><small>The Residents&rsquo; Club &middot; Resident Experiences</small></footer>
+"""
+
+
+def blend_info():
+    folds = "".join(f'<details style="--p:{BLEND_POS[i]}"><summary class="cut">{t}</summary><p>{b}</p></details>' for i, (t, b) in enumerate(FOLDS))
+    return f"""
+<header class="top"><span class="wm">181 FREMONT</span><a href="index.html">Home</a></header>
+<div class="hero"><img src="../img/bar.jpg" alt="" style="object-position:50% 58%"></div>
+<div class="intro">
+  <div class="orn"><i></i></div>
+  <span class="caps">The Residents&rsquo; Club</span>
+  <h1 class="cut">Hosting at The Residents&rsquo; Club</h1>
+  <div class="facts">Fifty guests, comfortably<br>Five days a week &middot; 8:00 AM to 10:00 PM</div>
+  <p class="l">Reserve the Dining Room and South Lounge Bar, bring in whoever you like to cook and pour, and we take care of the room around you.</p>
+  <div class="btns"><a class="btn" href="#">Ask about a date</a><a class="btn q" href="#">Introduce your vendor</a></div>
+</div>
+<div class="prose">
+  <div class="orn"><i></i></div><h2 class="cut">How it works</h2>
+  <p>{HOW}</p>
+</div>
+<figure class="set"><div><img src="../img/dining.jpg" alt=""></div><figcaption>The Dining Room</figcaption></figure>
+<div class="prose">
+  <div class="orn"><i></i></div><h2 class="cut">Leave the insurance to us</h2>
+  <p>{INSURANCE}</p>
+  <div class="orn"><i></i></div><h2 class="cut">Good to know</h2>
+</div>
+<div class="folds">{folds}</div>
+<footer class="dark"><div class="ask"><div class="orn"><i></i></div><span class="caps">{CONTACT[0]}</span><a href="#">{CONTACT[1]}</a><a href="#">{CONTACT[2]}</a></div>
+<span class="wm">181 FREMONT</span><small>The Residents&rsquo; Club &middot; Resident Experiences</small></footer>
+"""
+
+
 # ================================================================== the cover
 def cover():
     cols = ""
-    for k, name, line in LOOKS:
+    for n, (k, name, line) in enumerate(LOOKS):
+        if n == 1:
+            cols += '<section class="look"><p class="was">The first three, kept for reference</p></section>'
         cols += f"""<section class="look">
   <h2>{name}</h2>
   <p>{line}</p>
@@ -543,7 +728,7 @@ def cover():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>181residents.com 2.0 &middot; three looks</title>
+<title>181residents.com 2.0 &middot; the looks</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -555,6 +740,7 @@ header p{{margin:0;max-width:46em;color:#55524d}}
 .look{{max-width:1180px;margin:0 auto;padding:40px 24px 10px}}
 .look h2{{font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:30px;margin:0 0 4px}}
 .look>p{{margin:0 0 20px;max-width:40em;color:#55524d}}
+.look>p.was{{margin:30px 0 0;padding-top:34px;border-top:1px solid #d6d2ca;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;max-width:none}}
 .pair{{display:flex;gap:28px;flex-wrap:wrap}}
 figure{{margin:0}}
 .phone{{width:375px;height:740px;border-radius:30px;overflow:hidden;background:#000;box-shadow:0 0 0 9px #1b1b1d,0 0 0 10px #3a3a3e,0 30px 50px -24px rgba(0,0,0,.5)}}
@@ -567,7 +753,7 @@ footer{{max-width:1180px;margin:0 auto;padding:44px 24px 60px;color:#6b6761;font
 </head>
 <body>
 <header>
-  <h1>181residents.com 2.0: three looks</h1>
+  <h1>181residents.com 2.0: the blend</h1>
   <p>The same two screens in each: the home screen, and the hosting page drawn the welcoming way the Gala and
   Friendsgiving pages are. Each phone scrolls. Sample content throughout, and nothing here is published.</p>
 </header>
@@ -580,6 +766,7 @@ The four photographs are the ones we have of the building.</footer>
 
 
 BUILD = {
+    "blend": (BLEND_CSS, blend_home, blend_info),
     "limestone": (LIME_CSS, lime_home, lime_info),
     "steel": (STEEL_CSS, steel_home, steel_info),
     "brass": (BRASS_CSS, brass_home, brass_info),
