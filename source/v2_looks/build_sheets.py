@@ -22,6 +22,11 @@ Each is one letter page, 8.5 by 11, upright. What shaped the layout:
   both of which print.
   A signed-in resident sees their own floor's hour on the site. Paper cannot
   know who is reading, so the sheet lists every floor.
+  The building's logo closes every sheet, at the bottom (Leo, Dec 23: Scott
+  loves the branded logo, the building with "181 Fremont Residences", and it
+  goes on the bottom). The file was not on hand when this was drawn. Save it
+  as img/logo-181.svg (or .png) and run this again: it takes the marked
+  place by itself. Until then a stand-in holds the space.
 
 Every size is a share of the page's width, so the same sheet shows whole on
 a phone, on a desk and on paper. No scripts. Sample content.
@@ -43,44 +48,49 @@ body{margin:0;background:#d9d6d0;color:#2b2620;font-family:'Hanken Grotesk',-app
 .mock a{color:#cfe0ff;text-decoration:underline;text-underline-offset:3px}
 .stage{padding:22px 12px 40px}
 .paper{container-type:inline-size;position:relative;width:min(816px,100%);aspect-ratio:8.5/11;margin:0 auto;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.2),0 26px 44px -26px rgba(0,0,0,.55)}
-.in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6.6cqw 9cqw 8cqw}
+.in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6.6cqw 9cqw 5.6cqw}
 /* a fine brass line just inside the edge: a border, so it prints */
 .in::before{content:"";position:absolute;inset:3.4cqw;border:.14cqw solid #a67c36;pointer-events:none}
 .house{font-family:'Marcellus',Georgia,serif;font-size:2.7cqw;letter-spacing:.34em;margin-right:-.34em;color:#2b2620}
-.orn{display:flex;align-items:center;justify-content:center;gap:1.4cqw;margin:2.4cqw 0 3.8cqw}
+.orn{display:flex;align-items:center;justify-content:center;gap:1.4cqw;margin:1.2cqw 0 2.6cqw}
 .orn::before,.orn::after{content:"";width:6cqw;border-top:.14cqw solid #a67c36}
 .orn i{width:.9cqw;height:.9cqw;border:.45cqw solid #a67c36;transform:rotate(45deg)}
 .caps{font-size:1.75cqw;letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase;font-weight:700;color:#8a6838}
-h1{margin:2cqw 0 0;font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:7.6cqw;line-height:1.06;color:#2b2620}
+h1{margin:2cqw 0 0;font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:7.2cqw;line-height:1.06;color:#2b2620}
 .when{margin-top:3cqw;font-size:2.55cqw;letter-spacing:.16em;text-transform:uppercase;font-weight:700;line-height:1.6}
 .tag{margin-top:2cqw;padding:.8cqw 1.8cqw .7cqw;border:.2cqw solid #2b2620;font-size:1.6cqw;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
 .say{margin:3.6cqw 0 0;max-width:68cqw;font-size:3.05cqw;line-height:1.42;color:#3d362d}
 .say.big{font-family:'Marcellus',Georgia,serif;font-size:4.7cqw;line-height:1.25;color:#2b2620;max-width:74cqw}
 .hours{margin-top:3.2cqw}
-.hours p{margin:1cqw 0 0;font-size:2.75cqw;color:#2b2620}
+.hours p{margin:.8cqw 0 0;font-size:2.75cqw;color:#2b2620}
 .hours b{font-weight:700;color:#8a6838;margin-left:1.6cqw}
-.also{margin:3cqw 0 0;max-width:66cqw;font-size:2.45cqw;line-height:1.45;color:#6a6055}
+.also{margin:2.4cqw 0 0;max-width:66cqw;font-size:2.45cqw;line-height:1.45;color:#6a6055}
 .foot{margin-top:auto;padding-top:2.6cqw;display:flex;align-items:center;gap:3.2cqw;text-align:left}
-.foot svg{flex:none;width:14cqw;height:14cqw}
+.foot svg{flex:none;width:12.5cqw;height:12.5cqw}
 .foot b{display:block;font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:3.1cqw;line-height:1.2;color:#2b2620}
 .foot span{display:block;margin-top:.8cqw;font-size:2.1cqw;line-height:1.4;color:#6a6055}
 .fine{margin-top:2.8cqw;font-size:1.45cqw;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#6a6055;line-height:1.7}
+/* the building's logo closes the sheet */
+.brand{margin-top:2.6cqw;flex:none}
+.brand img{display:block;height:9cqw;width:auto;max-width:44cqw;object-fit:contain}
+.brand.stand{padding:1.3cqw 4.4cqw 1.1cqw;border:.14cqw dashed #a67c36}
+.brand.stand span{display:block;margin-top:.4cqw;font-size:1.5cqw;letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase;font-weight:600;color:#6a6055}
+.brand.stand em{display:block;margin-top:.7cqw;font-style:normal;font-size:1.2cqw;color:#8a6838}
 
 /* urgent: a bar across the top and its own color. Both are borders and text, so both print. */
-.urgent .in{border-top:3.2cqw solid #8a1f25;padding-top:10cqw}
+.urgent .in{border-top:3.2cqw solid #8a1f25;padding-top:8cqw}
 .urgent .in::before{top:3.4cqw;border-color:#8a1f25}
 .urgent .caps,.urgent h1{color:#8a1f25}
 .urgent .orn::before,.urgent .orn::after,.urgent .orn i{border-color:#8a1f25}
 .urgent h1{font-size:9cqw}
 
 /* an event: the photograph leads. A real image, so it prints. */
-.event .in{padding:0 0 6.4cqw}
+.event .in{padding:0 0 4.6cqw}
 .event .in::before{display:none}
 .event .pic{position:relative;width:100%;height:45cqw;flex:none}
 .event .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .event .pic::after{content:"";position:absolute;inset:2.4cqw;border:.14cqw solid #e6c98a}
-.event .house{margin-top:5cqw}
-.event .orn{margin:2cqw 0 3.4cqw}
+.event .orn{margin:4.6cqw 0 3cqw}
 .event h1{font-size:8.6cqw}
 .event .foot{padding:0 9cqw}
 
@@ -113,14 +123,17 @@ def sheet(name, title, cls, body):
 """
 
 
-HOUSE = '<div class="house">181 FREMONT</div><div class="orn"><i></i></div>'
+TOP = '<div class="orn"><i></i></div>'
+LOGO = next((f for f in ("logo-181.svg", "logo-181.png") if os.path.exists(os.path.join(HERE, "img", f))), None)
+BRAND = (f'<div class="brand"><img src="../img/{LOGO}" alt="181 Fremont Residences"></div>' if LOGO else
+         '<div class="brand stand"><div class="house">181 FREMONT</div><span>Residences</span><em>The logo goes here</em></div>')
 
 
 def notice():
     hours = (("Units 70 to 67", "10:00 to 10:45 AM"), ("Units 66 to 62", "10:45 to 11:30 AM"),
              ("Units 61 to 57", "11:30 AM to 12:15 PM"), ("Units 56 to 54, and the Club", "12:15 to 1:00 PM"))
     return f"""
-{HOUSE}
+{TOP}
 <span class="caps">From the building</span>
 <h1>Fire and life safety testing</h1>
 <div class="when">Tuesday, January 19<br>10:00 AM to 1:00 PM</div>
@@ -130,13 +143,14 @@ def notice():
 <p class="also">Coffee at The Residents&rsquo; Club from 10:00 AM to 12:15 PM, away from the noise.</p>
 <div class="foot">{qr_svg("https://181residents.com/n/fire-and-life-safety")}
   <div><b>Anything that changes is here first</b><span>Point your camera at the square, or open 181residents.com and choose Notices.</span></div></div>
-<div class="fine">The 181 Fremont Residences Team<br>Printed January 14 &middot; Comes down January 19</div>
+<div class="fine">Printed January 14 &middot; Comes down January 19</div>
+{BRAND}
 """
 
 
 def urgent():
     return f"""
-{HOUSE}
+{TOP}
 <span class="caps">Happening now</span>
 <h1>Elevator K is out of service</h1>
 <div class="when">Since 8:40 AM &middot; Tuesday, January 19</div>
@@ -145,13 +159,14 @@ def urgent():
 <div class="foot">{qr_svg("https://181residents.com/n/elevator-k")}
   <div><b>The latest word is here</b><span>This sheet cannot change. The notice on 181residents.com does, the moment there is news.</span></div></div>
 <div class="fine">Marcus &middot; Printed 8:45 AM &middot; Comes down when it is back</div>
+{BRAND}
 """
 
 
 def event():
     return f"""
 <div class="pic"><img src="../img/dining.jpg" alt=""></div>
-{HOUSE}
+{TOP}
 <span class="caps">Community Dinner</span>
 <h1>A Winter Table</h1>
 <div class="when">Friday, January 15 &middot; 6:30 PM<br>The Dining Room</div>
@@ -159,6 +174,7 @@ def event():
 <div class="foot">{qr_svg("https://181residents.com/q/a-winter-table")}
   <div><b>RSVP by Wednesday, January 13</b><span>Point your camera at the square, or open 181residents.com.</span></div></div>
 <div class="fine">The Residents&rsquo; Club &middot; Resident Experiences</div>
+{BRAND}
 """
 
 
