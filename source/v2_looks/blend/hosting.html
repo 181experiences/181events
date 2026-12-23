@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hosting &middot; Limestone and brass &middot; mockup</title>
+<title>Hosting &middot; 181 Fremont &middot; mockup</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
@@ -120,12 +120,96 @@ summary::after{content:"+";font-family:'Hanken Grotesk',sans-serif;font-size:24p
 details[open] summary::after{content:"\2212"}
 details p{margin:0;padding:0 18px 18px;font-size:16.5px;color:#3d362d}
 
+/* the header: over the picture where there is one, a band of dark marble where there is not */
+.top{align-items:center}
+.top a.wm{font-family:'Marcellus',serif;font-size:20px;letter-spacing:.22em;text-transform:none;font-weight:400;color:#fff}
+.band{position:relative;padding:14px 22px;background:#0e0d0e url(../tex/marble-dark.jpg) 40% 30%/1100px}
+.menu{position:relative;border-radius:0;background:none;box-shadow:none}
+.menu summary::after,.menu[open] summary::after{content:none}
+.menu summary{display:flex;align-items:center;justify-content:flex-end;min-height:44px;padding:0 0 0 16px;font-family:'Hanken Grotesk',sans-serif;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--brass-hi)}
+.menu nav{position:absolute;right:0;top:48px;z-index:9;min-width:262px;padding:14px 0;background:#0e0d0e url(../tex/marble-dark.jpg) 60% 60%/1000px;box-shadow:0 24px 36px -18px rgba(20,12,4,.85)}
+.menu nav::after{content:"";position:absolute;inset:6px;border:1px solid rgba(215,180,110,.5);pointer-events:none}
+.top .menu nav a{display:flex;align-items:center;min-height:46px;padding:0 26px;font-family:'Marcellus',serif;font-size:19px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--cream)}
+.top .menu nav a.here{color:var(--brass-hi)}
+
+.pagehead{text-align:center;padding:36px 22px 0;max-width:680px;margin:0 auto}
+.pagehead h1{font-size:clamp(35px,8.6vw,54px);line-height:1.08;margin:8px 0 0}
+.pagehead p{margin:14px 0 0;font-size:clamp(17px,4.4vw,19.5px);color:#3d362d}
+.pagehead .facts{margin:16px 0 0;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--soft);line-height:2}
+.slab{border-radius:3px;background:#f4f2ee url(../tex/marble-pale.jpg) var(--p,0 0)/760px;
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.5),0 1px 1px rgba(70,52,24,.18),0 14px 26px -16px rgba(70,52,24,.55)}
+.btn.wide{display:flex;justify-content:center;width:100%;padding:10px 16px;text-align:center;line-height:1.4}
+.fine{max-width:560px;margin:18px auto 0;padding:0 22px;text-align:center;font-size:15px;color:var(--soft)}
+.fine a{color:var(--bronze);text-underline-offset:3px}
+
+/* the calendar */
+.monthnav{display:flex;justify-content:center;gap:26px;margin-top:6px}
+.monthnav a{display:inline-flex;align-items:center;min-height:44px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--bronze);text-decoration:none}
+.cal{padding:0 22px}
+input.v{position:absolute;opacity:0;pointer-events:none}
+.views{display:flex;justify-content:center;margin:14px 0 0}
+.views label{display:inline-flex;align-items:center;min-height:44px;padding:0 28px;cursor:pointer;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--bronze);box-shadow:inset 0 0 0 1.5px var(--brass-lo)}
+.views label + label{margin-left:-1.5px}
+#v-month:checked ~ .views label[for=v-month],#v-list:checked ~ .views label[for=v-list]{color:#201708;background:linear-gradient(180deg,var(--brass-hi),var(--brass) 45%,var(--brass-lo));box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+#v-month:checked ~ .listview,#v-list:checked ~ .monthview{display:none}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);max-width:520px;margin:24px auto 0;padding:16px 10px 12px}
+.grid .dw{padding-bottom:8px;text-align:center;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--soft)}
+.grid .c{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding-bottom:6px;font-family:'Marcellus',serif;font-size:19px;color:#4a4136;text-decoration:none}
+.grid .c.has::after{content:"";position:absolute;bottom:17%;width:5px;height:5px;background:var(--brass-lo);transform:rotate(45deg)}
+.grid .c.note::after{background:#17130f}
+.grid .c.today{box-shadow:inset 0 0 0 1.5px var(--brass-lo)}
+.grid .c.sel{background:#17130f;color:var(--cream)}
+.grid .c.sel::after{background:var(--brass)}
+.key{display:flex;justify-content:center;gap:22px;margin:14px 0 0;font-size:12.5px;color:var(--soft)}
+.key i{display:inline-block;width:6px;height:6px;margin-right:8px;background:var(--brass-lo);transform:rotate(45deg) translateY(-2px)}
+.key i.n{background:#17130f}
+.day{max-width:520px;margin:30px auto 0}
+.day h2{text-align:center;font-size:clamp(24px,5.6vw,30px)}
+.day a{display:block;padding:14px 0 2px;text-decoration:none;text-align:center}
+.day .when{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--bronze)}
+.day h3{font-size:23px;margin:3px 0 1px}
+.day p{margin:0;font-size:16px;color:var(--soft)}
+.day .tag{display:inline-block;margin:0 0 6px;padding:3px 9px 2px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--brass-hi);background:#17130f}
+.listview .week{margin-top:22px}
+.wk{margin:22px 0 4px;text-align:center;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--soft)}
+.pocket{max-width:560px;margin:44px auto 0;padding:0 22px;text-align:center}
+.pocket h2{font-size:clamp(24px,5.6vw,30px);line-height:1.2}
+.pocket p{margin:10px 0 18px;color:#3d362d}
+
+/* the RSVP, My RSVPs, notes */
+.sheet{max-width:560px;margin:26px auto 0;padding:24px 22px 26px}
+.sheet .caps{display:block}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 22px}
+.seg span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;font-size:15.5px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1.5px rgba(138,104,56,.45)}
+.seg span.on{background:#17130f;color:var(--cream);box-shadow:none}
+.sheet textarea,.sheet input{display:block;width:100%;margin:10px 0 22px;padding:13px 14px;border:0;border-radius:0;font:inherit;color:var(--ink);background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1.5px rgba(138,104,56,.45)}
+.sheet textarea{min-height:88px;resize:vertical}
+.sheet input.code{font-family:'Marcellus',serif;font-size:24px;letter-spacing:.24em;text-align:center;text-transform:uppercase}
+.week .state{display:inline-block;margin-top:4px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--bronze)}
+.week .state.w{color:var(--soft)}
+.notes{max-width:560px;margin:28px auto 0;padding:0 22px;display:grid;gap:12px}
+.pin{padding:20px 20px 16px}
+.pin p{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.5;color:#2f2922}
+.pin .by{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--soft)}
+.pin .hand{text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;color:var(--bronze);box-shadow:inset 0 0 0 1.5px var(--brass-lo)}
+.pin .hand.up{color:#201708;background:linear-gradient(180deg,var(--brass-hi),var(--brass) 45%,var(--brass-lo));box-shadow:none}
+
+/* notices on their own page: the slab sits in the page, not across a picture */
+.notice.flat{margin:28px auto 0}
+.rule{max-width:620px;margin:0 auto}
+
+/* sign-in */
+.or{display:flex;align-items:center;gap:14px;max-width:560px;margin:26px auto 0;padding:0 22px;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--soft)}
+.or::before,.or::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--brass-lo))}
+.or::after{transform:scaleX(-1)}
+.sheet details{margin-top:10px;background:none;box-shadow:none}
+.proposal{max-width:560px;margin:22px auto 0;padding:0 22px;text-align:center;font-size:14px;color:var(--soft)}
 </style>
 </head>
 <body class="info">
-<div class="mock"><span>Mockup &middot; Limestone and brass &middot; sample content</span><a href="index.html">The home screen</a><a href="../limestone/hosting.html">Next look: Limestone</a><a href="../index.html">All looks</a></div>
+<div class="mock"><span>Mockup &middot; sample content</span><a href="signin.html">Next: Sign in</a><a href="../index.html">All screens</a></div>
 
-<header class="top"><span class="wm">181 FREMONT</span><a href="index.html">Home</a></header>
+<header class="top"><a class="wm" href="index.html">181 FREMONT</a><details class="menu"><summary>Menu</summary><nav><a href="index.html">Home</a><a href="calendar.html">Calendar</a><a href="my.html">My RSVPs</a><a href="notes.html">Neighbor Notes</a><a href="notices.html">From the building</a><a href="hosting.html" class="here">Hosting</a><a href="signin.html">Sign in</a></nav></details></header>
 <div class="hero"><img src="../img/bar.jpg" alt="" style="object-position:50% 58%"></div>
 <div class="intro">
   <div class="orn"><i></i></div>
@@ -135,19 +219,14 @@ details p{margin:0;padding:0 18px 18px;font-size:16.5px;color:#3d362d}
   <p class="l">Reserve the Dining Room and South Lounge Bar, bring in whoever you like to cook and pour, and we take care of the room around you.</p>
   <div class="btns"><a class="btn" href="#">Ask about a date</a><a class="btn q" href="#">Introduce your vendor</a></div>
 </div>
-<div class="prose">
-  <div class="orn"><i></i></div><h2 class="cut">How it works</h2>
-  <p>Tell us the date you have in mind. Introduce us to your vendors, and we arrange their insurance with them directly. Sign the agreement, and with two checks the date is yours. Then share your guest list a day ahead, so the lobby can welcome each guest by name.</p>
-</div>
+<div class="prose"><div class="orn"><i></i></div><h2 class="cut">How it works</h2><p>Tell us the date you have in mind. Introduce us to your vendors, and we arrange their insurance with them directly. Sign the agreement, and with two checks the date is yours. Then share your guest list a day ahead, so the lobby can welcome each guest by name.</p></div>
 <figure class="set"><div><img src="../img/dining.jpg" alt=""></div><figcaption>The Dining Room</figcaption></figure>
 <div class="prose">
-  <div class="orn"><i></i></div><h2 class="cut">Leave the insurance to us</h2>
-  <p>Each vendor sends us a certificate of insurance before the day, and with it they are cleared to come up. Introduce us, and we arrange it with them directly.</p>
+  <div class="orn"><i></i></div><h2 class="cut">Leave the insurance to us</h2><p>Each vendor sends us a certificate of insurance before the day, and with it they are cleared to come up. Introduce us, and we arrange it with them directly.</p>
   <div class="orn"><i></i></div><h2 class="cut">Good to know</h2>
 </div>
 <div class="folds"><details style="--p:0 0"><summary class="cut">Fees and timing</summary><p>A $1,500 deposit, returned after the event, and a $350 cleaning fee. We ask for everything seven days ahead, or fourteen for fifty guests or more.</p></details><details style="--p:-300px -180px"><summary class="cut">The kitchen</summary><p>A residential kitchen, ideal for finishing and plating. A full menu is best prepared ahead, and we are glad to tell you what equipment is here.</p></details><details style="--p:-120px -520px"><summary class="cut">Guests and arrivals</summary><p>The lobby welcomes your guests by name, from your list. Late additions are no trouble. Just let us know.</p></details><details style="--p:-460px -80px"><summary class="cut">Music</summary><p>Music plays through the house system, which our team runs for you. Send a playlist ahead. Live music or a DJ is welcome when arranged in advance.</p></details><details style="--p:-220px -360px"><summary class="cut">Parking and the loading dock</summary><p>We reserve the dock ahead for each vehicle. Parking here is limited, so offsite parking is the surest choice.</p></details><details style="--p:-520px -600px"><summary class="cut">Documents</summary><p>The agreement, the planning notes, and two pages to pass to your vendors.</p></details></div>
-<footer class="dark"><div class="ask"><div class="orn"><i></i></div><span class="caps">Resident Experience Manager</span><a href="#">leonardo@181sf.com</a><a href="#">(415) 426-7830</a></div>
-<span class="wm">181 FREMONT</span><small>The Residents&rsquo; Club &middot; Resident Experiences</small></footer>
+<footer class="dark"><div class="ask"><div class="orn"><i></i></div><span class="caps">Resident Experience Manager</span><a href="#">leonardo@181sf.com</a><a href="#">(415) 426-7830</a></div><span class="wm">181 FREMONT</span><small>The Residents&rsquo; Club &middot; Resident Experiences</small></footer>
 
 </body>
 </html>

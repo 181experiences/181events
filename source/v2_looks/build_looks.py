@@ -7,7 +7,6 @@ calendar) and one information page (Hosting), drawn the welcoming way the
 Friendsgiving and Gala pages are: a photograph, a headline, a few facts, one
 paragraph, a button, and the detail behind a click.
 
-  blend/       Leo's pick: limestone, with marble and brass, and a building notice
   limestone/   light and warm, from the pale stone wall in the lounge
   steel/       dusk and brushed metal, with the tower's diagonal lines
   brass/       dark marble and brass, from the bar
@@ -16,7 +15,11 @@ Everything is made here: the surfaces come from make_textures.py, the fonts
 and the four photographs are the site's own, and no page runs a script.
 Sample content throughout. Nothing here is published.
 
-Run: python build_looks.py -> index.html and the three folders beside it.
+The pick was a blend of the first and third. Its pieces (BLEND_CSS and the
+shared content) live here, and build_blend.py builds it out and writes the
+cover, index.html.
+
+Run: python build_looks.py -> looks.html and the three folders beside it.
 """
 import html, os
 
@@ -24,7 +27,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 e = html.escape
 
 LOOKS = [
-    ("blend", "Limestone and brass", "The blend. Limestone&rsquo;s light ground and pale slabs, with the brass line, the picture doors and the dark marble of the bar. A notice from the building lands at the top."),
     ("limestone", "Limestone", "Light and warm. Honed stone underfoot, pale marble for anything you can press, bronze for the fine lines."),
     ("steel", "Steel", "Dusk and brushed metal. The tower&rsquo;s diagonal braces run through the page, and the light is the lit crown."),
     ("brass", "Marble and brass", "Dark and warm, taken from the bar: black marble, brass, and the pictures doing the welcoming."),
@@ -89,7 +91,7 @@ summary::-webkit-details-marker{{display:none}}
 </style>
 </head>
 <body class="{here}">
-<div class="mock"><span>Mockup &middot; {names[look]} &middot; sample content</span><a href="{other[0]}">{other[1]}</a><a href="../{nxt}/{'index.html' if here == 'home' else 'hosting.html'}">Next look: {names[nxt]}</a><a href="../index.html">All looks</a></div>
+<div class="mock"><span>Mockup &middot; {names[look]} &middot; sample content</span><a href="{other[0]}">{other[1]}</a><a href="../{nxt}/{'index.html' if here == 'home' else 'hosting.html'}">Next look: {names[nxt]}</a><a href="../looks.html">All three</a></div>
 {body}
 </body>
 </html>
@@ -711,8 +713,6 @@ def blend_info():
 def cover():
     cols = ""
     for n, (k, name, line) in enumerate(LOOKS):
-        if n == 1:
-            cols += '<section class="look"><p class="was">The first three, kept for reference</p></section>'
         cols += f"""<section class="look">
   <h2>{name}</h2>
   <p>{line}</p>
@@ -753,12 +753,12 @@ footer{{max-width:1180px;margin:0 auto;padding:44px 24px 60px;color:#6b6761;font
 </head>
 <body>
 <header>
-  <h1>181residents.com 2.0: the blend</h1>
+  <h1>181residents.com 2.0: the first three looks</h1>
   <p>The same two screens in each: the home screen, and the hosting page drawn the welcoming way the Gala and
   Friendsgiving pages are. Each phone scrolls. Sample content throughout, and nothing here is published.</p>
 </header>
 {cols}
-<footer>The Building and The Neighborhood are examples of where the site could grow, not features that exist.
+<footer>The look that was chosen, built out, is at <a href="index.html">the cover</a>. The Building and The Neighborhood are examples of where the site could grow, not features that exist.
 The four photographs are the ones we have of the building.</footer>
 </body>
 </html>
@@ -766,7 +766,6 @@ The four photographs are the ones we have of the building.</footer>
 
 
 BUILD = {
-    "blend": (BLEND_CSS, blend_home, blend_info),
     "limestone": (LIME_CSS, lime_home, lime_info),
     "steel": (STEEL_CSS, steel_home, steel_info),
     "brass": (BRASS_CSS, brass_home, brass_info),
@@ -779,6 +778,6 @@ if __name__ == "__main__":
         for name, fn, here, title in (("index.html", home, "home", "Home"), ("hosting.html", info, "info", "Hosting")):
             with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as f:
                 f.write(page(key, title, css, fn(), here))
-    with open(os.path.join(HERE, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+    with open(os.path.join(HERE, "looks.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(cover())
     print("built the cover and", len(BUILD) * 2, "pages")

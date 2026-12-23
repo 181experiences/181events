@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""181residents.com 2.0, the staff side. MOCKUPS.
+
+Leo, Dec 23: the back end should look more like software, it need not share
+the resident look, and the event form is too clunky. Two screens:
+
+  admin/events.html   the events list
+  admin/event.html    the event editor
+
+What changed in the editor, against the live one: the fields are the same,
+but they are grouped by the question they answer (what, when, RSVP, the
+words, options) instead of running in one long column; long rows of pills
+became a menu or a short switch; the grey help paragraphs went behind an "i"
+by each label; Save and Publish stay in reach at the top; and a rail on the
+right shows the event as residents will see it and what is still missing.
+
+System fonts, so it reads as a tool. No scripts: the "i" notes are plain
+HTML. Sample content. Nothing here is published.
+
+Run: python build_admin_mock.py
+"""
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "admin")
+
+NAV = [("Dashboard", "#"), ("Events", "events.html"), ("Calendar", "#"), ("Notices", "#"),
+       ("Residents", "#"), ("Services", "#"), ("Operations", "#"), ("Developer", "#"), ("Settings", "#")]
+
+CSS = r"""
+*{box-sizing:border-box}
+:root{--bg:#f4f5f7;--panel:#fff;--line:#e2e5ea;--line-2:#cfd4dc;--text:#1b2330;--mute:#647084;--side:#141a22;--side-2:#1f2732;
+  --accent:#2c5c8f;--accent-soft:#e8f0f8;--ok:#1d7a4c;--ok-soft:#e6f4ec;--warn:#946200;--warn-soft:#fbf1d9;--danger:#b3261e}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.mock{display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:center;background:#1b3a6b;color:#fff;font:600 11.5px/1.3 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px}
+.mock a{color:#cfe0ff;text-decoration:underline;text-underline-offset:3px}
+.app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:calc(100vh - 30px)}
+
+/* the side */
+.side{background:var(--side);color:#c9d1dc;padding:18px 12px;display:flex;flex-direction:column;gap:2px}
+.brand{padding:4px 10px 18px}
+.brand b{display:block;color:#fff;font-size:15px;font-weight:600;letter-spacing:.02em}
+.brand span{font-size:12px;color:#8a96a8}
+.side a{display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:0 10px;border-radius:6px;color:#c9d1dc;font-weight:500}
+.side a.on{background:var(--side-2);color:#fff;box-shadow:inset 3px 0 0 #7fb0e0}
+.side a em{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#141a22;background:#9cc3ea;border-radius:10px;padding:1px 7px}
+.side .who{margin-top:auto;padding:14px 10px 2px;border-top:1px solid #2a3340;font-size:12.5px;color:#8a96a8}
+.side .who b{display:block;color:#dfe5ec;font-weight:500}
+
+/* the top of the work area */
+.main{min-width:0}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 24px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.crumb{color:var(--mute)}
+.crumb b{color:var(--text);font-weight:600}
+.grow{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:12px;font-size:12px;font-weight:600}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.draft{background:var(--warn-soft);color:var(--warn)}
+.chip.live{background:var(--ok-soft);color:var(--ok)}
+.chip.soon{background:var(--accent-soft);color:var(--accent)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border-radius:6px;border:1px solid var(--line-2);background:#fff;font-weight:600;color:var(--text);cursor:pointer}
+.b.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.b.quiet{border-color:transparent;color:var(--mute)}
+.body{padding:22px 24px 60px;max-width:1240px}
+
+/* the list */
+.h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.h h1{margin:0;font-size:22px;font-weight:600}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:0}
+.tabs a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;color:var(--mute);font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a.on{color:var(--text);border-color:var(--accent)}
+.tabs a span{font-weight:500;color:var(--mute)}
+.search{min-height:40px;width:260px;max-width:100%;padding:0 12px;border:1px solid var(--line-2);border-radius:6px;background:#fff}
+.tablewrap{background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th{padding:10px 16px;text-align:left;font-size:12px;font-weight:600;color:var(--mute);background:#fafbfc;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:0 16px;height:52px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f8fafc}
+td.t a{color:var(--text);font-weight:600}
+td.t small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+td.n{font-variant-numeric:tabular-nums}
+.meter{display:inline-block;vertical-align:middle;width:64px;height:6px;margin-left:10px;border-radius:3px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent)}
+
+/* the editor */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.title{width:100%;margin:0 0 16px;padding:6px 0;border:0;border-bottom:1px solid transparent;background:none;font-size:26px;font-weight:600}
+.title:focus{outline:0;border-color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:16px}
+.card > h2{margin:0;padding:13px 18px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:.02em}
+.card > h2 span{font-weight:400;color:var(--mute);margin-left:8px}
+.f{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px 16px;padding:16px 18px 18px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.lab{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12.5px;font-weight:600;color:#3b4656}
+.in{display:block;width:100%;min-height:40px;padding:0 11px;border:1px solid var(--line-2);border-radius:6px;background:#fff}
+select.in{appearance:auto}
+textarea.in{min-height:150px;padding:10px 11px;resize:vertical;line-height:1.5;border-radius:0 0 6px 6px}
+.in:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line-2);border-radius:6px;overflow:hidden;background:#fff}
+.seg span{display:inline-flex;align-items:center;min-height:38px;padding:0 13px;border-right:1px solid var(--line-2);color:#3b4656;cursor:pointer}
+.seg span:last-child{border-right:0}
+.seg span.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tools{display:flex;gap:2px;padding:5px;border:1px solid var(--line-2);border-bottom:0;border-radius:6px 6px 0 0;background:#fafbfc}
+.tools span{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 8px;border-radius:4px;font-weight:600;color:#3b4656}
+.tools span:hover{background:#eceff3}
+.hint{margin-top:6px;font-size:12.5px;color:var(--mute)}
+/* the "i": help waits behind it, never as a grey paragraph under the field */
+details.i{position:relative;display:inline-block}
+details.i summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--line-2);font:italic 600 11px Georgia,serif;color:var(--mute);cursor:pointer;background:#fff}
+details.i summary::-webkit-details-marker{display:none}
+details.i[open] summary{background:var(--accent);border-color:var(--accent);color:#fff}
+details.i p{position:absolute;z-index:6;left:-8px;top:26px;width:280px;margin:0;padding:11px 13px;border-radius:8px;background:#1b2330;color:#e7ebf0;font-size:12.5px;font-weight:400;line-height:1.5;box-shadow:0 14px 28px -12px rgba(10,20,35,.5)}
+.opts{padding:4px 18px 8px}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line)}
+.opt:last-child{border-bottom:0}
+.opt .name{font-weight:500}
+.sw{flex:none;position:relative;width:36px;height:20px;border-radius:10px;background:#c4cad3}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.sw.on{background:var(--accent)}
+.sw.on::after{left:18px}
+
+/* the rail */
+.rail{position:sticky;top:78px}
+.rail .card > h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.pv{margin:14px;border-radius:6px;overflow:hidden;background:#ece6da;color:#2b2620;box-shadow:0 0 0 1px #d9d2c4}
+.pv img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pv div{padding:16px 16px 18px;text-align:center}
+.pv small{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:#8a6838}
+.pv b{display:block;margin:6px 0 6px;font:400 24px/1.1 'Marcellus',Georgia,serif;color:#4a4136}
+.pv em{display:block;font-style:normal;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#6a6055;line-height:1.9}
+.pv i{display:inline-block;margin-top:12px;padding:9px 22px;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#201708;background:linear-gradient(180deg,#ecd292,#cba55c 45%,#a67c36)}
+.check{list-style:none;margin:0;padding:6px 18px 12px}
+.check li{display:flex;align-items:center;gap:10px;min-height:34px}
+.check li::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line-2)}
+.check li.ok::before{border-color:var(--ok);background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.3l2.4 2.4 5-5.2' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px}
+.check li.no{color:var(--warn);font-weight:600}
+.check li.no::before{border-color:var(--warn)}
+.kit{padding:14px 18px 16px;font-size:13px;color:var(--mute)}
+.kit code{display:block;margin-bottom:8px;padding:8px 10px;border-radius:6px;background:#f1f3f6;color:#2b3442;font:12.5px ui-monospace,Consolas,monospace}
+
+@media(max-width:1000px){.cols{grid-template-columns:1fr}.rail{position:static}}
+@media(max-width:760px){
+  .app{grid-template-columns:1fr}
+  .side{flex-direction:row;overflow-x:auto;padding:8px;gap:4px}
+  .brand,.side .who{display:none}
+  .side a{flex:none}
+  .side a.on{box-shadow:inset 0 -3px 0 #7fb0e0}
+  .bar,.body{padding-left:14px;padding-right:14px}
+  .c3,.c4{grid-column:span 6}.c6,.c8{grid-column:span 12}
+}
+"""
+
+
+def shell(title, here, bar, body):
+    nav = "".join(
+        f'<a href="{h}"{" class=\"on\"" if t == here else ""}>{t}{"<em>new</em>" if t == "Notices" else ""}</a>'
+        for t, h in NAV)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} &middot; 181 Fremont admin &middot; mockup</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>{CSS}</style>
+</head>
+<body>
+<div class="mock"><span>Mockup &middot; staff side &middot; sample content</span><a href="events.html">Events list</a><a href="event.html">Event editor</a><a href="../index.html">All screens</a></div>
+<div class="app">
+<aside class="side">
+  <div class="brand"><b>181 Fremont</b><span>Resident Experiences</span></div>
+  {nav}
+  <div class="who">Signed in as<b>Resident Experience Manager</b></div>
+</aside>
+<div class="main">
+<div class="bar">{bar}</div>
+<div class="body">{body}</div>
+</div></div>
+</body>
+</html>
+"""
+
+
+def i(text):
+    return f'<details class="i"><summary>i</summary><p>{text}</p></details>'
+
+
+def events():
+    rows = [
+        ("Wed, Jan 6", "7:00 AM", "Caf&eacute; 181", "Weekly, Wednesdays", "Morning Offering", "", "live", "Live"),
+        ("Thu, Jan 7", "5:30 PM", "Happy Hour", "Weekly, Tuesdays and Thursdays", "Happy Hour", "", "live", "Live"),
+        ("Tue, Jan 12", "4:30 PM", "Book Club", "Monthly", "Enrichment Experience", "11 / 16", "live", "Live"),
+        ("Fri, Jan 15", "6:30 PM", "A Winter Table", "", "Community Dinner", "15 / 24", "live", "Live"),
+        ("Sat, Jan 23", "3:00 PM", "The Dumpling Table", "2 waiting", "Culinary Experience", "12 / 12", "live", "Live"),
+        ("Sat, Feb 6", "6:00 PM", "Lunar New Year", "Details held", "Signature Event", "", "soon", "Coming soon"),
+        ("Thu, Feb 11", "6:30 PM", "A Valentine Table", "", "Community Dinner", "0 / 24", "draft", "Draft"),
+    ]
+    trs = ""
+    for date, time, title, sub, cat, seats, cls, state in rows:
+        meter = ""
+        if seats:
+            a, b = (int(x) for x in seats.split(" / "))
+            meter = f'{seats}<span class="meter"><i style="width:{round(100 * a / b)}%"></i></span>'
+        trs += (f'<tr><td class="n">{date}</td><td class="n">{time}</td>'
+                f'<td class="t"><a href="event.html">{title}</a>{"<small>" + sub + "</small>" if sub else ""}</td>'
+                f'<td>{cat}</td><td class="n">{meter or "<span style=\"color:var(--mute)\">No RSVP</span>"}</td>'
+                f'<td><span class="chip {cls}">{state}</span></td></tr>')
+    bar = '<span class="crumb"><b>Events</b></span><span class="grow"></span><a class="b quiet" href="../blend/calendar.html">View the calendar</a>'
+    body = f"""
+<div class="h"><h1>Events</h1><span class="grow"></span>
+  <input class="search" type="search" placeholder="Find an event" inputmode="search">
+  <a class="b pri" href="event.html">New event</a></div>
+<div class="tabs"><a class="on" href="#">Upcoming <span>7</span></a><a href="#">Drafts <span>1</span></a><a href="#">Past</a></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Date</th><th>Time</th><th>Event</th><th>Category</th><th>RSVPs</th><th>Status</th></tr></thead>
+<tbody>{trs}</tbody></table></div>
+"""
+    return shell("Events", "Events", bar, body)
+
+
+def event():
+    cats = ["Morning Offering", "Happy Hour", "Community Dinner", "Culinary Experience", "Enrichment Experience", "Signature Event", "Board Meeting"]
+    cat = "".join(f'<option{" selected" if c == "Community Dinner" else ""}>{c}</option>' for c in cats)
+    bar = ('<span class="crumb"><a href="events.html">Events</a> / <b>A Winter Table</b></span><span class="chip draft">Draft</span>'
+           '<span class="grow"></span><span class="crumb">Saved 2 minutes ago</span>'
+           '<button class="b">Save draft</button><button class="b pri">Publish</button>')
+    opts = [
+        ("Feature on the calendar", False, "The featured event. Its row on the calendar wears a quiet highlight so it stands out."),
+        ("Coming soon: show the date and title, hold the details", False, "For an event still taking shape. RSVP and Add to my calendar stay closed until this is off, so plans can change without anyone rebooking."),
+        ("Potluck: ask each party what they are bringing", False, "Adds one question to the RSVP, and shows what is already coming."),
+        ("Also take outside guests", False, "Residents RSVP as usual, and saving also reserves the room with its own registration page for invited guests."),
+        ("Announce ahead of the calendar window", False, "Steps this one event out of the window, so it can be announced early."),
+        ("Count in engagement reporting", True, "Off lists the event without counting it in the Dashboard figures."),
+    ]
+    rows = "".join(f'<div class="opt"><span class="sw{" on" if on else ""}"></span><span class="name">{n}</span>{i(h)}</div>' for n, on, h in opts)
+    body = f"""
+<div class="cols">
+<div>
+  <input class="title" value="A Winter Table" aria-label="Event title" autocapitalize="words">
+
+  <div class="card"><h2>What and where</h2><div class="f">
+    <div class="c6"><label class="lab">Category {i("Sets the label residents see above the title, and how the event is counted.")}</label><select class="in">{cat}</select></div>
+    <div class="c6"><label class="lab">Location</label><select class="in"><option>The Dining Room</option><option>The Residents&rsquo; Club</option><option>South Lounge</option></select></div>
+    <div class="c6"><label class="lab">Hosted by {i("Shown to residents when it is someone other than Resident Experiences.")}</label><select class="in"><option>Resident Experiences</option></select></div>
+  </div></div>
+
+  <div class="card"><h2>When</h2><div class="f">
+    <div class="c4"><label class="lab">Date</label><input class="in" type="date" value="2027-01-15"></div>
+    <div class="c4"><label class="lab">Starts</label><input class="in" value="6:30 PM" inputmode="text" autocapitalize="characters"></div>
+    <div class="c4"><label class="lab">Ends</label><input class="in" value="8:30 PM" inputmode="text" autocapitalize="characters"></div>
+    <div class="c12"><label class="lab">Repeats {i("A weekly or monthly event runs to the end of the calendar. The line residents see writes itself.")}</label>
+      <div class="seg"><span class="on">Does not repeat</span><span>Weekly</span><span>Monthly</span></div></div>
+  </div></div>
+
+  <div class="card"><h2>RSVP</h2><div class="f">
+    <div class="c12"><label class="lab">How residents RSVP {i("Seat holds a place for each person against the capacity. Guest count only asks how many. Partner email sends the request to another building.")}</label>
+      <div class="seg"><span>None</span><span>Guest count only</span><span class="on">Seat</span><span>Paid seat</span><span>Partner email</span></div></div>
+    <div class="c3"><label class="lab">Capacity</label><input class="in" value="24" inputmode="numeric"></div>
+    <div class="c4"><label class="lab">Largest party {i("The most seats one resident may book.")}</label><select class="in"><option>Just myself</option><option selected>Myself +1</option><option>Myself +2</option><option>Myself +3</option><option>Myself +4</option></select></div>
+    <div class="c4"><label class="lab">RSVPs close</label><input class="in" type="date" value="2027-01-13"></div>
+  </div></div>
+
+  <div class="card"><h2>The words <span>Shown exactly as typed</span></h2><div class="f">
+    <div class="c12"><div class="tools"><span>B</span><span><i>I</i></span><span><u>U</u></span><span>Link</span><span>List</span></div>
+    <textarea class="in" autocapitalize="sentences">One long table, set for the season. Three courses from the kitchen, served family style, with wine poured alongside. Come as you are, and sit next to someone new.</textarea>
+    <div class="hint">The first paragraph travels with Add to my calendar.</div></div>
+  </div></div>
+
+  <div class="card"><h2>Options</h2><div class="opts">{rows}</div></div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="b quiet" style="color:var(--danger)">Cancel this date</button><button class="b quiet">Archive</button></div>
+</div>
+
+<aside class="rail">
+  <div class="card"><h2>As residents will see it</h2>
+    <div class="pv"><img src="../img/dining.jpg" alt=""><div><small>Community Dinner</small><b>A Winter Table</b>
+      <em>Friday, January 15 &middot; 6:30 PM<br>The Dining Room &middot; 24 seats</em><i>RSVP</i></div></div></div>
+  <div class="card"><h2>Before you publish</h2><ul class="check">
+    <li class="ok">Title, date and time</li><li class="ok">Location</li><li class="ok">RSVP and capacity</li>
+    <li class="ok">Description</li><li class="no">No photograph in the kit yet</li></ul></div>
+  <div class="card"><h2>Asset kit</h2><div class="kit"><code>2027-01-15_a-winter-table</code>
+    Every file in the kit carries this name. <a href="#">Add files</a></div></div>
+</aside>
+</div>
+"""
+    return shell("A Winter Table", "Events", bar, body)
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    for name, fn in (("events.html", events), ("event.html", event)):
+        with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
+            f.write(fn())
+    print("built 2 staff screens")
