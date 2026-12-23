@@ -215,7 +215,7 @@ input.v{position:absolute;opacity:0;pointer-events:none}
 .thisphone p{margin:10px 0 0;color:#3d362d}
 
 .week .state.c{color:#8a1f25}
-footer .logo{display:block;height:104px;width:auto;margin:0 auto 26px}
+footer .logo{display:block;height:104px;width:auto;margin:0 auto 18px}
 /* a date never breaks across two lines (Leo, Dec 23): it gets a line of its own, and is held together */
 .nb,.week .when,.also a span,.day .grp a span,.pagehead .tag,.trail b{white-space:nowrap}
 /* a notice, opened; the newest update on an urgent slab; a word from the team */
@@ -264,10 +264,11 @@ def head(here, over):
 def foot(contact=False):
     ask = (f'<div class="ask"><div class="orn"><i></i></div><span class="caps">{CONTACT[0]}</span>'
            f'<a href="#">{CONTACT[1]}</a><a href="#">{CONTACT[2]}</a></div>') if contact else '<div class="orn"><i></i></div>'
-    # Leo, Dec 23: the logo closes every page; then "181 Fremont", then "Resident Experiences".
+    # Leo, Dec 23: the logo closes every page, then "Resident Experiences". No "181 Fremont" line
+    # beneath it: the logo already says it.
     # The Residents' Club leaves the footer: the site is the whole resident experience now.
     return (f'<footer class="dark">{ask}<img class="logo" src="../img/logo-181-white.svg" alt="181 Fremont Residences">'
-            '<span class="wm">181 FREMONT</span><small>Resident Experiences</small></footer>')
+            '<small>Resident Experiences</small></footer>')
 
 
 def page(here, body, cls=""):
