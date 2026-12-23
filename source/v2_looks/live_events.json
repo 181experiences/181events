@@ -1,0 +1,1229 @@
+{
+ "read": "2026-12-23",
+ "site": "https://181residents.com",
+ "events": [
+  {
+   "date": "2026-12-01",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Wine & Beer Happy Hour",
+   "category": "Happy Hour",
+   "past": true,
+   "where": "Level 39, Residents’ Club",
+   "repeats": "Every Tuesday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Every Tuesday on Level 39, from 5:30 to 7:30. A rotating selection of wine and beer in good company. Come as you are, and stay as long as you like."
+    ],
+    [
+     "You don’t need to RSVP to join us on your own. If you’re bringing a guest from outside the building, please let us know so we can pour for them."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "",
+   "key": "2026-12-01_wine-and-beer-happy-hour"
+  },
+  {
+   "date": "2026-12-03",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Café 181",
+   "category": "Morning Offering",
+   "past": true,
+   "where": "Level 39, Residents’ Club",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Leigh Anne hosts a coffee house on Level 39 on Tuesday and Thursday mornings, from 7:30 to 9:00. Come down for a proper cup before the day gets going."
+    ],
+    [
+     "No sign-up needed. This one is Leigh Anne’s, so please send any questions her way."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "",
+   "key": "2026-12-03_cafe-181"
+  },
+  {
+   "date": "2026-12-03",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Happy Hour & Bites",
+   "category": "Happy Hour",
+   "past": true,
+   "where": "Level 39, Residents’ Club",
+   "repeats": "Every Thursday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Thursdays on Level 39, from 5:30 to 7:30. The same easy evening, with something from the kitchen alongside the wine and beer."
+    ],
+    [
+     "You don’t need to RSVP to join us on your own. If you’re bringing a guest from outside the building, please let us know so we can pour for them."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "",
+   "key": "2026-12-03_happy-hour-and-bites"
+  },
+  {
+   "date": "2026-12-08",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Café 181",
+   "category": "Morning Offering",
+   "past": true,
+   "where": "Level 39, Residents’ Club",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Leigh Anne hosts a coffee house on Level 39 on Tuesday and Thursday mornings, from 7:30 to 9:00. Come down for a proper cup before the day gets going."
+    ],
+    [
+     "No sign-up needed. This one is Leigh Anne’s, so please send any questions her way."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "",
+   "key": "2026-12-08_cafe-181"
+  },
+  {
+   "date": "2026-12-08",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Wine & Beer Happy Hour",
+   "category": "Happy Hour",
+   "past": true,
+   "where": "Level 39, Residents’ Club",
+   "repeats": "Every Tuesday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Every Tuesday on Level 39, from 5:30 to 7:30. A rotating selection of wine and beer in good company. Come as you are, and stay as long as you like."
+    ],
+    [
+     "You don’t need to RSVP to join us on your own. If you’re bringing a guest from outside the building, please let us know so we can pour for them."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "",
+   "key": "2026-12-08_wine-and-beer-happy-hour"
+  },
+  {
+   "date": "2026-12-09",
+   "start": "6:00 PM",
+   "end": "7:30 PM",
+   "title": "Holiday Cookie Decorating Workshop",
+   "category": "Culinary Experience",
+   "past": true,
+   "where": "The Resident's Club | Dining Room",
+   "repeats": "",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "Monday, Dec 7 · now closed",
+   "copy": [
+    [
+     "Get into the holiday spirit with an evening of icing, sprinkles, and festive fun. Residents of all ages are welcome, so bring the whole family and decorate a batch of holiday cookies to enjoy or share. Doors open at 6:00pm, and decorating begins shortly after."
+    ],
+    [
+     "Please RSVP so we have enough cookies and supplies for everyone. If anyone in your party has dietary restrictions or allergies, please email me at leonardo@181sf.com."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/holiday-cookie-decorating-workshop",
+   "key": "2026-12-09_holiday-cookie-decorating-workshop"
+  },
+  {
+   "date": "2026-12-10",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Café 181",
+   "category": "Morning Offering",
+   "past": true,
+   "where": "Level 39, Residents’ Club",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Leigh Anne hosts a coffee house on Level 39 on Tuesday and Thursday mornings, from 7:30 to 9:00. Come down for a proper cup before the day gets going."
+    ],
+    [
+     "No sign-up needed. This one is Leigh Anne’s, so please send any questions her way."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "",
+   "key": "2026-12-10_cafe-181"
+  },
+  {
+   "date": "2026-12-10",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Happy Hour & Bites",
+   "category": "Happy Hour",
+   "past": true,
+   "where": "Level 39, Residents’ Club",
+   "repeats": "Every Thursday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Thursdays on Level 39, from 5:30 to 7:30. The same easy evening, with something from the kitchen alongside the wine and beer."
+    ],
+    [
+     "You don’t need to RSVP to join us on your own. If you’re bringing a guest from outside the building, please let us know so we can pour for them."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "",
+   "key": "2026-12-10_happy-hour-and-bites"
+  },
+  {
+   "date": "2026-12-15",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Café 181",
+   "category": "Morning Offering",
+   "past": true,
+   "where": "Level 39, Residents’ Club",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Leigh Anne hosts a coffee house on Level 39 on Tuesday and Thursday mornings, from 7:30 to 9:00. Come down for a proper cup before the day gets going."
+    ],
+    [
+     "No sign-up needed. This one is Leigh Anne’s, so please send any questions her way."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "",
+   "key": "2026-12-15_cafe-181"
+  },
+  {
+   "date": "2026-12-15",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Wine & Beer Happy Hour",
+   "category": "Happy Hour",
+   "past": true,
+   "where": "Level 39, Residents’ Club",
+   "repeats": "Every Tuesday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Every Tuesday on Level 39, from 5:30 to 7:30. A rotating selection of wine and beer in good company. Come as you are, and stay as long as you like."
+    ],
+    [
+     "You don’t need to RSVP to join us on your own. If you’re bringing a guest from outside the building, please let us know so we can pour for them."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "",
+   "key": "2026-12-15_wine-and-beer-happy-hour"
+  },
+  {
+   "date": "2026-12-17",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Café 181",
+   "category": "Morning Offering",
+   "past": true,
+   "where": "Level 39, Residents’ Club",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Leigh Anne hosts a coffee house on Level 39 on Tuesday and Thursday mornings, from 7:30 to 9:00. Come down for a proper cup before the day gets going."
+    ],
+    [
+     "No sign-up needed. This one is Leigh Anne’s, so please send any questions her way."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "",
+   "key": "2026-12-17_cafe-181"
+  },
+  {
+   "date": "2026-12-18",
+   "start": "6:30 PM",
+   "end": "9:00 PM",
+   "title": "Lights, Camera, Gala",
+   "category": "Signature Event",
+   "past": true,
+   "where": "The Residents' Club",
+   "repeats": "",
+   "host": "Resident Experiences",
+   "capacity": "50 places",
+   "rsvp_by": "Friday, Dec 11 · now closed",
+   "copy": [
+    [
+     "Our end-of-year party, and the one evening the whole building comes together. A red-carpet gala in the spirit of Old Hollywood. Black tie if you have it, and glamour however you care to define it."
+    ],
+    [
+     "Walk the red carpet on arrival, then join us for an evening of food, drink, and merriment, from 6:30 until 9:00 at The Residents' Club."
+    ],
+    [
+     "Open to residents and everyone who lives in your home. This is the one evening we aren't able to include outside guests, as the room only holds so many.",
+     "Need inspiration? The dress code decoded, the looks, and what to expect are all here: 181residents.com/gala"
+    ],
+    [
+     "We'd love to see you in Old Hollywood glamour."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/lights-camera-gala",
+   "key": "2026-12-18_lights-camera-gala"
+  },
+  {
+   "date": "2027-01-07",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Cafe 181",
+   "category": "Morning Offering",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Hosted morning coffee, twice a week. Stop in for a cup, see who else is around, and start the day at an easy pace.",
+     "No RSVP needed."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/181-cafe",
+   "key": "2027-01-07_cafe-181"
+  },
+  {
+   "date": "2027-01-07",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Happy Hour & Bites",
+   "category": "Happy Hour",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Thursday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Cocktails from the Club menu, zero-proof drinks made with the same care, and light bites prepared in house."
+    ],
+    [
+     "Your RSVP helps us plan food and drinks.",
+     "Each home is welcome to bring up to two guests; please include them in your RSVP."
+    ]
+   ],
+   "rsvp": "Register Guests",
+   "guests": [
+    "Bringing someone from outside the building?",
+    "You’re always welcome on your own, with no RSVP needed. We only ask for a count of guests from outside the building, so we can pour and plate for them."
+   ],
+   "hero": "/hero/happy-hour-and-bites",
+   "key": "2027-01-07_happy-hour-and-bites"
+  },
+  {
+   "date": "2027-01-12",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Cafe 181",
+   "category": "Morning Offering",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Hosted morning coffee, twice a week. Stop in for a cup, see who else is around, and start the day at an easy pace.",
+     "No RSVP needed."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/181-cafe",
+   "key": "2027-01-12_cafe-181"
+  },
+  {
+   "date": "2027-01-12",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Wine & Beer Happy Hour",
+   "category": "Happy Hour",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Join us for a glass of wine or a pint of beer at the South Bar Lounge."
+    ]
+   ],
+   "rsvp": "Register Guests",
+   "guests": [
+    "Bringing someone from outside the building?",
+    "You’re always welcome on your own, with no RSVP needed. We only ask for a count of guests from outside the building, so we can pour and plate for them."
+   ],
+   "hero": "/hero/wine-and-beer-happy-hour",
+   "key": "2027-01-12_wine-and-beer-happy-hour"
+  },
+  {
+   "date": "2027-01-14",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Cafe 181",
+   "category": "Morning Offering",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Hosted morning coffee, twice a week. Stop in for a cup, see who else is around, and start the day at an easy pace.",
+     "No RSVP needed."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/181-cafe",
+   "key": "2027-01-14_cafe-181"
+  },
+  {
+   "date": "2027-01-14",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Happy Hour & Bites",
+   "category": "Happy Hour",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Thursday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Cocktails from the Club menu, zero-proof drinks made with the same care, and light bites prepared in house."
+    ],
+    [
+     "Your RSVP helps us plan food and drinks.",
+     "Each home is welcome to bring up to two guests; please include them in your RSVP."
+    ]
+   ],
+   "rsvp": "Register Guests",
+   "guests": [
+    "Bringing someone from outside the building?",
+    "You’re always welcome on your own, with no RSVP needed. We only ask for a count of guests from outside the building, so we can pour and plate for them."
+   ],
+   "hero": "/hero/happy-hour-and-bites",
+   "key": "2027-01-14_happy-hour-and-bites"
+  },
+  {
+   "date": "2027-01-19",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Cafe 181",
+   "category": "Morning Offering",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Hosted morning coffee, twice a week. Stop in for a cup, see who else is around, and start the day at an easy pace.",
+     "No RSVP needed."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/181-cafe",
+   "key": "2027-01-19_cafe-181"
+  },
+  {
+   "date": "2027-01-19",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Wine & Beer Happy Hour",
+   "category": "Happy Hour",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Join us for a glass of wine or a pint of beer at the South Bar Lounge."
+    ]
+   ],
+   "rsvp": "Register Guests",
+   "guests": [
+    "Bringing someone from outside the building?",
+    "You’re always welcome on your own, with no RSVP needed. We only ask for a count of guests from outside the building, so we can pour and plate for them."
+   ],
+   "hero": "/hero/wine-and-beer-happy-hour",
+   "key": "2027-01-19_wine-and-beer-happy-hour"
+  },
+  {
+   "date": "2027-01-21",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Cafe 181",
+   "category": "Morning Offering",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Hosted morning coffee, twice a week. Stop in for a cup, see who else is around, and start the day at an easy pace.",
+     "No RSVP needed."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/181-cafe",
+   "key": "2027-01-21_cafe-181"
+  },
+  {
+   "date": "2027-01-21",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Happy Hour & Bites",
+   "category": "Happy Hour",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Thursday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Cocktails from the Club menu, zero-proof drinks made with the same care, and light bites prepared in house."
+    ],
+    [
+     "Your RSVP helps us plan food and drinks.",
+     "Each home is welcome to bring up to two guests; please include them in your RSVP."
+    ]
+   ],
+   "rsvp": "Register Guests",
+   "guests": [
+    "Bringing someone from outside the building?",
+    "You’re always welcome on your own, with no RSVP needed. We only ask for a count of guests from outside the building, so we can pour and plate for them."
+   ],
+   "hero": "/hero/happy-hour-and-bites",
+   "key": "2027-01-21_happy-hour-and-bites"
+  },
+  {
+   "date": "2027-01-26",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Cafe 181",
+   "category": "Morning Offering",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Hosted morning coffee, twice a week. Stop in for a cup, see who else is around, and start the day at an easy pace.",
+     "No RSVP needed."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/181-cafe",
+   "key": "2027-01-26_cafe-181"
+  },
+  {
+   "date": "2027-01-26",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Wine & Beer Happy Hour",
+   "category": "Happy Hour",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Join us for a glass of wine or a pint of beer at the South Bar Lounge."
+    ]
+   ],
+   "rsvp": "Register Guests",
+   "guests": [
+    "Bringing someone from outside the building?",
+    "You’re always welcome on your own, with no RSVP needed. We only ask for a count of guests from outside the building, so we can pour and plate for them."
+   ],
+   "hero": "/hero/wine-and-beer-happy-hour",
+   "key": "2027-01-26_wine-and-beer-happy-hour"
+  },
+  {
+   "date": "2027-01-27",
+   "start": "5:30 PM",
+   "end": "6:30 PM",
+   "title": "The 181 Book Club",
+   "category": "Enrichment Experience",
+   "past": false,
+   "where": "Level 39, Residents’ Club",
+   "repeats": "Last Wednesday of the month",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Pull up a chair for Book Club. We'll talk this month's read over wine and light bites"
+    ]
+   ],
+   "rsvp": "RSVP",
+   "guests": [],
+   "hero": "/hero/book-club-2027",
+   "key": "2027-01-27_book-club-2027"
+  },
+  {
+   "date": "2027-01-28",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Cafe 181",
+   "category": "Morning Offering",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Hosted morning coffee, twice a week. Stop in for a cup, see who else is around, and start the day at an easy pace.",
+     "No RSVP needed."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/181-cafe",
+   "key": "2027-01-28_cafe-181"
+  },
+  {
+   "date": "2027-01-28",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Happy Hour & Bites",
+   "category": "Happy Hour",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Thursday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Cocktails from the Club menu, zero-proof drinks made with the same care, and light bites prepared in house."
+    ],
+    [
+     "Your RSVP helps us plan food and drinks.",
+     "Each home is welcome to bring up to two guests; please include them in your RSVP."
+    ]
+   ],
+   "rsvp": "Register Guests",
+   "guests": [
+    "Bringing someone from outside the building?",
+    "You’re always welcome on your own, with no RSVP needed. We only ask for a count of guests from outside the building, so we can pour and plate for them."
+   ],
+   "hero": "/hero/happy-hour-and-bites",
+   "key": "2027-01-28_happy-hour-and-bites"
+  },
+  {
+   "date": "2027-01-31",
+   "start": "10:00 AM",
+   "end": "2:00 PM",
+   "title": "The 181 Brunch",
+   "category": "Enrichment Experience",
+   "past": false,
+   "where": "Level 39, Residents’ Club",
+   "repeats": "Last Sunday of the month",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Our monthly brunch, with a set menu of house favorites served the same way each time."
+    ],
+    [
+     "Food is planned to the RSVP list, so please let us know you're coming, along with any guests and dietary needs."
+    ]
+   ],
+   "rsvp": "RSVP",
+   "guests": [],
+   "hero": "/hero/the-181-brunch",
+   "key": "2027-01-31_the-181-brunch"
+  },
+  {
+   "date": "2027-02-02",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Cafe 181",
+   "category": "Morning Offering",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Hosted morning coffee, twice a week. Stop in for a cup, see who else is around, and start the day at an easy pace.",
+     "No RSVP needed."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/181-cafe",
+   "key": "2027-02-02_cafe-181"
+  },
+  {
+   "date": "2027-02-02",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Wine & Beer Happy Hour",
+   "category": "Happy Hour",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Join us for a glass of wine or a pint of beer at the South Bar Lounge."
+    ]
+   ],
+   "rsvp": "Register Guests",
+   "guests": [
+    "Bringing someone from outside the building?",
+    "You’re always welcome on your own, with no RSVP needed. We only ask for a count of guests from outside the building, so we can pour and plate for them."
+   ],
+   "hero": "/hero/wine-and-beer-happy-hour",
+   "key": "2027-02-02_wine-and-beer-happy-hour"
+  },
+  {
+   "date": "2027-02-04",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Cafe 181",
+   "category": "Morning Offering",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Hosted morning coffee, twice a week. Stop in for a cup, see who else is around, and start the day at an easy pace.",
+     "No RSVP needed."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/181-cafe",
+   "key": "2027-02-04_cafe-181"
+  },
+  {
+   "date": "2027-02-04",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Happy Hour & Bites",
+   "category": "Happy Hour",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Thursday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Cocktails from the Club menu, zero-proof drinks made with the same care, and light bites prepared in house."
+    ],
+    [
+     "Your RSVP helps us plan food and drinks.",
+     "Each home is welcome to bring up to two guests; please include them in your RSVP."
+    ]
+   ],
+   "rsvp": "Register Guests",
+   "guests": [
+    "Bringing someone from outside the building?",
+    "You’re always welcome on your own, with no RSVP needed. We only ask for a count of guests from outside the building, so we can pour and plate for them."
+   ],
+   "hero": "/hero/happy-hour-and-bites",
+   "key": "2027-02-04_happy-hour-and-bites"
+  },
+  {
+   "date": "2027-02-09",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Cafe 181",
+   "category": "Morning Offering",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Hosted morning coffee, twice a week. Stop in for a cup, see who else is around, and start the day at an easy pace.",
+     "No RSVP needed."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/181-cafe",
+   "key": "2027-02-09_cafe-181"
+  },
+  {
+   "date": "2027-02-09",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Wine & Beer Happy Hour",
+   "category": "Happy Hour",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Join us for a glass of wine or a pint of beer at the South Bar Lounge."
+    ]
+   ],
+   "rsvp": "Register Guests",
+   "guests": [
+    "Bringing someone from outside the building?",
+    "You’re always welcome on your own, with no RSVP needed. We only ask for a count of guests from outside the building, so we can pour and plate for them."
+   ],
+   "hero": "/hero/wine-and-beer-happy-hour",
+   "key": "2027-02-09_wine-and-beer-happy-hour"
+  },
+  {
+   "date": "2027-02-11",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Cafe 181",
+   "category": "Morning Offering",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Hosted morning coffee, twice a week. Stop in for a cup, see who else is around, and start the day at an easy pace.",
+     "No RSVP needed."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/181-cafe",
+   "key": "2027-02-11_cafe-181"
+  },
+  {
+   "date": "2027-02-11",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Happy Hour & Bites",
+   "category": "Happy Hour",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Thursday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Cocktails from the Club menu, zero-proof drinks made with the same care, and light bites prepared in house."
+    ],
+    [
+     "Your RSVP helps us plan food and drinks.",
+     "Each home is welcome to bring up to two guests; please include them in your RSVP."
+    ]
+   ],
+   "rsvp": "Register Guests",
+   "guests": [
+    "Bringing someone from outside the building?",
+    "You’re always welcome on your own, with no RSVP needed. We only ask for a count of guests from outside the building, so we can pour and plate for them."
+   ],
+   "hero": "/hero/happy-hour-and-bites",
+   "key": "2027-02-11_happy-hour-and-bites"
+  },
+  {
+   "date": "2027-02-14",
+   "start": "3:00 PM",
+   "end": "7:00 PM",
+   "title": "Superbowl Viewing",
+   "category": "Culinary Experience",
+   "past": false,
+   "where": "The Residents' Club",
+   "repeats": "",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Watch Super Bowl LXI with your neighbors at The Residents' Club. Doors open at 3:00pm, with game-day snacks and drinks, zero-proof included, through the final whistle. Come for the game, the halftime show or the commercials. Each home is welcome to bring up to two guests; please RSVP with your full party so we can plan food and drinks."
+    ]
+   ],
+   "rsvp": "RSVP",
+   "guests": [],
+   "hero": "/hero/superbowl-viewing",
+   "key": "2027-02-14_superbowl-viewing"
+  },
+  {
+   "date": "2027-02-16",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Cafe 181",
+   "category": "Morning Offering",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Hosted morning coffee, twice a week. Stop in for a cup, see who else is around, and start the day at an easy pace.",
+     "No RSVP needed."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/181-cafe",
+   "key": "2027-02-16_cafe-181"
+  },
+  {
+   "date": "2027-02-16",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Wine & Beer Happy Hour",
+   "category": "Happy Hour",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Join us for a glass of wine or a pint of beer at the South Bar Lounge."
+    ]
+   ],
+   "rsvp": "Register Guests",
+   "guests": [
+    "Bringing someone from outside the building?",
+    "You’re always welcome on your own, with no RSVP needed. We only ask for a count of guests from outside the building, so we can pour and plate for them."
+   ],
+   "hero": "/hero/wine-and-beer-happy-hour",
+   "key": "2027-02-16_wine-and-beer-happy-hour"
+  },
+  {
+   "date": "2027-02-18",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Cafe 181",
+   "category": "Morning Offering",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Hosted morning coffee, twice a week. Stop in for a cup, see who else is around, and start the day at an easy pace.",
+     "No RSVP needed."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/181-cafe",
+   "key": "2027-02-18_cafe-181"
+  },
+  {
+   "date": "2027-02-18",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Happy Hour & Bites",
+   "category": "Happy Hour",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Thursday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Cocktails from the Club menu, zero-proof drinks made with the same care, and light bites prepared in house."
+    ],
+    [
+     "Your RSVP helps us plan food and drinks.",
+     "Each home is welcome to bring up to two guests; please include them in your RSVP."
+    ]
+   ],
+   "rsvp": "Register Guests",
+   "guests": [
+    "Bringing someone from outside the building?",
+    "You’re always welcome on your own, with no RSVP needed. We only ask for a count of guests from outside the building, so we can pour and plate for them."
+   ],
+   "hero": "/hero/happy-hour-and-bites",
+   "key": "2027-02-18_happy-hour-and-bites"
+  },
+  {
+   "date": "2027-02-23",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Cafe 181",
+   "category": "Morning Offering",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Hosted morning coffee, twice a week. Stop in for a cup, see who else is around, and start the day at an easy pace.",
+     "No RSVP needed."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/181-cafe",
+   "key": "2027-02-23_cafe-181"
+  },
+  {
+   "date": "2027-02-23",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Wine & Beer Happy Hour",
+   "category": "Happy Hour",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Join us for a glass of wine or a pint of beer at the South Bar Lounge."
+    ]
+   ],
+   "rsvp": "Register Guests",
+   "guests": [
+    "Bringing someone from outside the building?",
+    "You’re always welcome on your own, with no RSVP needed. We only ask for a count of guests from outside the building, so we can pour and plate for them."
+   ],
+   "hero": "/hero/wine-and-beer-happy-hour",
+   "key": "2027-02-23_wine-and-beer-happy-hour"
+  },
+  {
+   "date": "2027-02-24",
+   "start": "5:30 PM",
+   "end": "6:30 PM",
+   "title": "The 181 Book Club",
+   "category": "Enrichment Experience",
+   "past": false,
+   "where": "Level 39, Residents’ Club",
+   "repeats": "Last Wednesday of the month",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Pull up a chair for Book Club. We'll talk this month's read over wine and light bites"
+    ]
+   ],
+   "rsvp": "RSVP",
+   "guests": [],
+   "hero": "/hero/book-club-2027",
+   "key": "2027-02-24_book-club-2027"
+  },
+  {
+   "date": "2027-02-25",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Cafe 181",
+   "category": "Morning Offering",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Hosted morning coffee, twice a week. Stop in for a cup, see who else is around, and start the day at an easy pace.",
+     "No RSVP needed."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/181-cafe",
+   "key": "2027-02-25_cafe-181"
+  },
+  {
+   "date": "2027-02-25",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Happy Hour & Bites",
+   "category": "Happy Hour",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Thursday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Cocktails from the Club menu, zero-proof drinks made with the same care, and light bites prepared in house."
+    ],
+    [
+     "Your RSVP helps us plan food and drinks.",
+     "Each home is welcome to bring up to two guests; please include them in your RSVP."
+    ]
+   ],
+   "rsvp": "Register Guests",
+   "guests": [
+    "Bringing someone from outside the building?",
+    "You’re always welcome on your own, with no RSVP needed. We only ask for a count of guests from outside the building, so we can pour and plate for them."
+   ],
+   "hero": "/hero/happy-hour-and-bites",
+   "key": "2027-02-25_happy-hour-and-bites"
+  },
+  {
+   "date": "2027-02-28",
+   "start": "10:00 AM",
+   "end": "2:00 PM",
+   "title": "The 181 Brunch",
+   "category": "Enrichment Experience",
+   "past": false,
+   "where": "Level 39, Residents’ Club",
+   "repeats": "Last Sunday of the month",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Our monthly brunch, with a set menu of house favorites served the same way each time."
+    ],
+    [
+     "Food is planned to the RSVP list, so please let us know you're coming, along with any guests and dietary needs."
+    ]
+   ],
+   "rsvp": "RSVP",
+   "guests": [],
+   "hero": "/hero/the-181-brunch",
+   "key": "2027-02-28_the-181-brunch"
+  },
+  {
+   "date": "2027-03-02",
+   "start": "7:30 AM",
+   "end": "9:00 AM",
+   "title": "Cafe 181",
+   "category": "Morning Offering",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday and Thursday",
+   "host": "Leigh Anne",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Hosted morning coffee, twice a week. Stop in for a cup, see who else is around, and start the day at an easy pace.",
+     "No RSVP needed."
+    ]
+   ],
+   "rsvp": "",
+   "guests": [],
+   "hero": "/hero/181-cafe",
+   "key": "2027-03-02_cafe-181"
+  },
+  {
+   "date": "2027-03-02",
+   "start": "5:30 PM",
+   "end": "7:30 PM",
+   "title": "Wine & Beer Happy Hour",
+   "category": "Happy Hour",
+   "past": false,
+   "where": "The Residents' Club | South Bar Lounge",
+   "repeats": "Every Tuesday",
+   "host": "Resident Experiences",
+   "capacity": "",
+   "rsvp_by": "",
+   "copy": [
+    [
+     "Join us for a glass of wine or a pint of beer at the South Bar Lounge."
+    ]
+   ],
+   "rsvp": "Register Guests",
+   "guests": [
+    "Bringing someone from outside the building?",
+    "You’re always welcome on your own, with no RSVP needed. We only ask for a count of guests from outside the building, so we can pour and plate for them."
+   ],
+   "hero": "/hero/wine-and-beer-happy-hour",
+   "key": "2027-03-02_wine-and-beer-happy-hour"
+  }
+ ]
+}

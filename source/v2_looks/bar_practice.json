@@ -1,0 +1,2065 @@
+{
+"note": "Practice numbers from the local server's happy hour log on Dec 23, 2026. No name was ever in this file.",
+"drinks": [
+{
+"name": "Fremont Old Fashioned",
+"base": "Bourbon",
+"section": "cocktails",
+"on": true
+},
+{
+"name": "Negroni",
+"base": "Gin",
+"section": "cocktails",
+"on": true
+},
+{
+"name": "G&T",
+"base": "Gin",
+"section": "cocktails",
+"on": true
+},
+{
+"name": "Espresso Martini",
+"base": "Vodka",
+"section": "cocktails",
+"on": true
+},
+{
+"name": "Ginger Mule",
+"base": "Vodka",
+"section": "cocktails",
+"on": true
+},
+{
+"name": "39 Margarita",
+"base": "Tequila",
+"section": "cocktails",
+"on": true
+},
+{
+"name": "Dark & Stormy",
+"base": "Rum",
+"section": "cocktails",
+"on": true
+},
+{
+"name": "The 181",
+"base": "Sparkling wine",
+"section": "cocktails",
+"on": true
+},
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"on": true
+},
+{
+"name": "Aviation",
+"base": "Gin",
+"section": "seasonal",
+"on": true
+},
+{
+"name": "Mistletoe",
+"base": "Liqueur",
+"section": "seasonal",
+"on": true
+},
+{
+"name": "Holiday Cider",
+"base": "Bourbon",
+"section": "seasonal",
+"on": true
+},
+{
+"name": "Stella Artois",
+"base": "Beer",
+"section": "beer",
+"on": true
+},
+{
+"name": "Guinness",
+"base": "Beer",
+"section": "beer",
+"on": true
+},
+{
+"name": "Jackrabbit Pilsner",
+"base": "Beer",
+"section": "beer",
+"on": true
+},
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"on": true
+},
+{
+"name": "Golden State Cider",
+"base": "Cider",
+"section": "beer",
+"on": true
+},
+{
+"name": "Sparkling",
+"base": "Sparkling wine",
+"section": "wine",
+"on": true
+},
+{
+"name": "White wine",
+"base": "White wine",
+"section": "wine",
+"on": true
+},
+{
+"name": "Red wine",
+"base": "Red wine",
+"section": "wine",
+"on": true
+},
+{
+"name": "Vodka Martini",
+"base": "Vodka",
+"section": "request",
+"on": true
+},
+{
+"name": "Gin Martini",
+"base": "Gin",
+"section": "request",
+"on": true
+},
+{
+"name": "Vodka Soda",
+"base": "Vodka",
+"section": "request",
+"on": true
+},
+{
+"name": "Manhattan",
+"base": "Bourbon",
+"section": "request",
+"on": true
+},
+{
+"name": "Mocktail",
+"base": "No alcohol",
+"section": "none",
+"on": true
+},
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"on": true
+},
+{
+"name": "Sparkling water",
+"base": "No alcohol",
+"section": "none",
+"on": true
+}
+],
+"nights": {
+"2026-11-03": [
+{
+"at": "17:31",
+"guest": false,
+"orders": [
+{
+"name": "Sparkling",
+"base": "Sparkling wine",
+"section": "wine",
+"at": "17:33"
+},
+{
+"name": "Jackrabbit Pilsner",
+"base": "Beer",
+"section": "beer",
+"at": "17:57"
+}
+]
+},
+{
+"at": "17:32",
+"guest": false,
+"orders": [
+{
+"name": "Red wine",
+"base": "Red wine",
+"section": "wine",
+"at": "17:34"
+},
+{
+"name": "Sparkling",
+"base": "Sparkling wine",
+"section": "wine",
+"at": "18:09"
+}
+]
+},
+{
+"at": "17:41",
+"guest": false,
+"orders": [
+{
+"name": "Golden State Cider",
+"base": "Cider",
+"section": "beer",
+"at": "17:43"
+},
+{
+"name": "Sparkling",
+"base": "Sparkling wine",
+"section": "wine",
+"at": "18:05"
+}
+]
+},
+{
+"at": "17:42",
+"guest": false,
+"orders": [
+{
+"name": "Sparkling water",
+"base": "No alcohol",
+"section": "none",
+"at": "17:44"
+},
+{
+"name": "Mocktail",
+"base": "No alcohol",
+"section": "none",
+"at": "18:11"
+}
+]
+},
+{
+"at": "17:49",
+"guest": false,
+"orders": [
+{
+"name": "Red wine",
+"base": "Red wine",
+"section": "wine",
+"at": "17:51"
+},
+{
+"name": "Stella Artois",
+"base": "Beer",
+"section": "beer",
+"at": "18:21"
+}
+]
+},
+{
+"at": "17:51",
+"guest": false,
+"orders": [
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"at": "17:53"
+},
+{
+"name": "White wine",
+"base": "White wine",
+"section": "wine",
+"at": "18:21"
+}
+]
+},
+{
+"at": "18:13",
+"guest": false,
+"orders": [
+{
+"name": "Guinness",
+"base": "Beer",
+"section": "beer",
+"at": "18:15"
+},
+{
+"name": "Sparkling water",
+"base": "No alcohol",
+"section": "none",
+"at": "18:41"
+},
+{
+"name": "Red wine",
+"base": "Red wine",
+"section": "wine",
+"at": "19:11"
+}
+]
+},
+{
+"at": "18:52",
+"guest": false,
+"orders": [
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"at": "18:54"
+},
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"at": "19:27"
+}
+]
+}
+],
+"2026-11-05": [
+{
+"at": "17:30",
+"guest": false,
+"orders": [
+{
+"name": "39 Margarita",
+"base": "Tequila",
+"section": "cocktails",
+"at": "17:32"
+},
+{
+"name": "Holiday Cider",
+"base": "Bourbon",
+"section": "seasonal",
+"at": "18:03"
+},
+{
+"name": "39 Margarita",
+"base": "Tequila",
+"section": "cocktails",
+"at": "18:33"
+}
+]
+},
+{
+"at": "17:32",
+"guest": false,
+"orders": [
+{
+"name": "Vodka Martini",
+"base": "Vodka",
+"section": "request",
+"at": "17:34"
+},
+{
+"name": "Holiday Cider",
+"base": "Bourbon",
+"section": "seasonal",
+"at": "18:04"
+},
+{
+"name": "G&T",
+"base": "Gin",
+"section": "cocktails",
+"at": "18:19"
+}
+]
+},
+{
+"at": "17:37",
+"guest": false,
+"orders": [
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"at": "17:39"
+}
+]
+},
+{
+"at": "17:38",
+"guest": false,
+"orders": [
+{
+"name": "G&T",
+"base": "Gin",
+"section": "cocktails",
+"at": "17:40"
+},
+{
+"name": "Fremont Old Fashioned",
+"base": "Bourbon",
+"section": "cocktails",
+"at": "18:05"
+},
+{
+"name": "Golden State Cider",
+"base": "Cider",
+"section": "beer",
+"at": "18:40"
+},
+{
+"name": "Fremont Old Fashioned",
+"base": "Bourbon",
+"section": "cocktails",
+"at": "19:15"
+}
+]
+},
+{
+"at": "17:39",
+"guest": false,
+"orders": [
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "17:41"
+}
+]
+},
+{
+"at": "17:48",
+"guest": false,
+"orders": [
+{
+"name": "Golden State Cider",
+"base": "Cider",
+"section": "beer",
+"at": "17:50"
+},
+{
+"name": "Ginger Mule",
+"base": "Vodka",
+"section": "cocktails",
+"at": "18:10"
+}
+]
+},
+{
+"at": "17:57",
+"guest": false,
+"orders": [
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"at": "17:59"
+}
+]
+},
+{
+"at": "18:48",
+"guest": false,
+"orders": [
+{
+"name": "Gin Martini",
+"base": "Gin",
+"section": "request",
+"at": "18:50"
+},
+{
+"name": "Fremont Old Fashioned",
+"base": "Bourbon",
+"section": "cocktails",
+"at": "19:11"
+}
+]
+}
+],
+"2026-11-10": [
+{
+"at": "17:42",
+"guest": false,
+"orders": [
+{
+"name": "Sparkling",
+"base": "Sparkling wine",
+"section": "wine",
+"at": "17:44"
+}
+]
+},
+{
+"at": "17:49",
+"guest": false,
+"orders": [
+{
+"name": "Mocktail",
+"base": "No alcohol",
+"section": "none",
+"at": "17:51"
+},
+{
+"name": "Red wine",
+"base": "Red wine",
+"section": "wine",
+"at": "18:13"
+},
+{
+"name": "Jackrabbit Pilsner",
+"base": "Beer",
+"section": "beer",
+"at": "18:37"
+}
+]
+},
+{
+"at": "18:05",
+"guest": false,
+"orders": [
+{
+"name": "Golden State Cider",
+"base": "Cider",
+"section": "beer",
+"at": "18:07"
+}
+]
+},
+{
+"at": "18:42",
+"guest": false,
+"orders": [
+{
+"name": "Jackrabbit Pilsner",
+"base": "Beer",
+"section": "beer",
+"at": "18:44"
+},
+{
+"name": "Guinness",
+"base": "Beer",
+"section": "beer",
+"at": "19:08"
+}
+]
+},
+{
+"at": "19:07",
+"guest": false,
+"orders": [
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"at": "19:09"
+}
+]
+}
+],
+"2026-11-12": [
+{
+"at": "17:30",
+"guest": false,
+"orders": [
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"at": "17:32"
+},
+{
+"name": "G&T",
+"base": "Gin",
+"section": "cocktails",
+"at": "17:51"
+},
+{
+"name": "Golden State Cider",
+"base": "Cider",
+"section": "beer",
+"at": "18:10"
+}
+]
+},
+{
+"at": "17:31",
+"guest": false,
+"orders": [
+{
+"name": "Sparkling water",
+"base": "No alcohol",
+"section": "none",
+"at": "17:33"
+},
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"at": "17:51"
+},
+{
+"name": "G&T",
+"base": "Gin",
+"section": "cocktails",
+"at": "18:17"
+}
+]
+},
+{
+"at": "17:33",
+"guest": false,
+"orders": [
+{
+"name": "Negroni",
+"base": "Gin",
+"section": "cocktails",
+"at": "17:35"
+}
+]
+},
+{
+"at": "17:40",
+"guest": false,
+"orders": [
+{
+"name": "39 Margarita",
+"base": "Tequila",
+"section": "cocktails",
+"at": "17:42"
+}
+]
+},
+{
+"at": "17:45",
+"guest": false,
+"orders": [
+{
+"name": "Negroni",
+"base": "Gin",
+"section": "cocktails",
+"at": "17:47"
+},
+{
+"name": "Manhattan",
+"base": "Bourbon",
+"section": "request",
+"at": "18:19"
+}
+]
+},
+{
+"at": "17:56",
+"guest": false,
+"orders": [
+{
+"name": "Negroni",
+"base": "Gin",
+"section": "cocktails",
+"at": "17:58"
+},
+{
+"name": "Dark & Stormy",
+"base": "Rum",
+"section": "cocktails",
+"at": "18:22"
+},
+{
+"name": "Fremont Old Fashioned",
+"base": "Bourbon",
+"section": "cocktails",
+"at": "18:37"
+},
+{
+"name": "G&T",
+"base": "Gin",
+"section": "cocktails",
+"at": "19:01"
+}
+]
+},
+{
+"at": "18:15",
+"guest": false,
+"orders": [
+{
+"name": "Golden State Cider",
+"base": "Cider",
+"section": "beer",
+"at": "18:17"
+},
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "18:49"
+}
+]
+},
+{
+"at": "18:31",
+"guest": false,
+"orders": [
+{
+"name": "Fremont Old Fashioned",
+"base": "Bourbon",
+"section": "cocktails",
+"at": "18:33"
+},
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"at": "19:04"
+}
+]
+},
+{
+"at": "18:41",
+"guest": false,
+"orders": [
+{
+"name": "Aviation",
+"base": "Gin",
+"section": "seasonal",
+"at": "18:43"
+},
+{
+"name": "Sparkling water",
+"base": "No alcohol",
+"section": "none",
+"at": "19:16"
+}
+]
+}
+],
+"2026-11-17": [
+{
+"at": "17:30",
+"guest": false,
+"orders": [
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"at": "17:32"
+},
+{
+"name": "Jackrabbit Pilsner",
+"base": "Beer",
+"section": "beer",
+"at": "17:50"
+},
+{
+"name": "Red wine",
+"base": "Red wine",
+"section": "wine",
+"at": "18:25"
+}
+]
+},
+{
+"at": "17:37",
+"guest": false,
+"orders": [
+{
+"name": "Mocktail",
+"base": "No alcohol",
+"section": "none",
+"at": "17:39"
+}
+]
+},
+{
+"at": "17:39",
+"guest": false,
+"orders": [
+{
+"name": "Red wine",
+"base": "Red wine",
+"section": "wine",
+"at": "17:41"
+},
+{
+"name": "White wine",
+"base": "White wine",
+"section": "wine",
+"at": "18:17"
+}
+]
+},
+{
+"at": "17:57",
+"guest": false,
+"orders": [
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"at": "17:59"
+},
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"at": "18:16"
+},
+{
+"name": "Stella Artois",
+"base": "Beer",
+"section": "beer",
+"at": "18:51"
+}
+]
+},
+{
+"at": "17:59",
+"guest": false,
+"orders": [
+{
+"name": "Jackrabbit Pilsner",
+"base": "Beer",
+"section": "beer",
+"at": "18:01"
+},
+{
+"name": "Jackrabbit Pilsner",
+"base": "Beer",
+"section": "beer",
+"at": "18:28"
+}
+]
+},
+{
+"at": "18:04",
+"guest": false,
+"orders": [
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"at": "18:06"
+}
+]
+},
+{
+"at": "18:20",
+"guest": false,
+"orders": [
+{
+"name": "Sparkling",
+"base": "Sparkling wine",
+"section": "wine",
+"at": "18:22"
+},
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"at": "18:46"
+},
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"at": "19:13"
+}
+]
+},
+{
+"at": "18:22",
+"guest": false,
+"orders": [
+{
+"name": "Mocktail",
+"base": "No alcohol",
+"section": "none",
+"at": "18:24"
+},
+{
+"name": "Jackrabbit Pilsner",
+"base": "Beer",
+"section": "beer",
+"at": "18:43"
+},
+{
+"name": "Guinness",
+"base": "Beer",
+"section": "beer",
+"at": "19:15"
+}
+]
+},
+{
+"at": "18:53",
+"guest": false,
+"orders": [
+{
+"name": "Sparkling",
+"base": "Sparkling wine",
+"section": "wine",
+"at": "18:55"
+}
+]
+}
+],
+"2026-11-19": [
+{
+"at": "17:30",
+"guest": false,
+"orders": [
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"at": "17:32"
+}
+]
+},
+{
+"at": "17:31",
+"guest": false,
+"orders": [
+{
+"name": "Espresso Martini",
+"base": "Vodka",
+"section": "cocktails",
+"at": "17:33"
+},
+{
+"name": "Holiday Cider",
+"base": "Bourbon",
+"section": "seasonal",
+"at": "17:55"
+}
+]
+},
+{
+"at": "17:41",
+"guest": false,
+"orders": [
+{
+"name": "Negroni",
+"base": "Gin",
+"section": "cocktails",
+"at": "17:43"
+},
+{
+"name": "39 Margarita",
+"base": "Tequila",
+"section": "cocktails",
+"at": "17:59"
+},
+{
+"name": "Mocktail",
+"base": "No alcohol",
+"section": "none",
+"at": "18:34"
+},
+{
+"name": "Dark & Stormy",
+"base": "Rum",
+"section": "cocktails",
+"at": "19:10"
+}
+]
+},
+{
+"at": "17:58",
+"guest": false,
+"orders": [
+{
+"name": "Golden State Cider",
+"base": "Cider",
+"section": "beer",
+"at": "18:00"
+},
+{
+"name": "G&T",
+"base": "Gin",
+"section": "cocktails",
+"at": "18:32"
+},
+{
+"name": "Stella Artois",
+"base": "Beer",
+"section": "beer",
+"at": "19:07"
+}
+]
+},
+{
+"at": "18:06",
+"guest": false,
+"orders": [
+{
+"name": "Vodka Martini",
+"base": "Vodka",
+"section": "request",
+"at": "18:08"
+},
+{
+"name": "Manhattan",
+"base": "Bourbon",
+"section": "request",
+"at": "18:42"
+},
+{
+"name": "Vodka Martini",
+"base": "Vodka",
+"section": "request",
+"at": "19:01"
+}
+]
+},
+{
+"at": "18:16",
+"guest": false,
+"orders": [
+{
+"name": "Stella Artois",
+"base": "Beer",
+"section": "beer",
+"at": "18:18"
+},
+{
+"name": "Holiday Cider",
+"base": "Bourbon",
+"section": "seasonal",
+"at": "18:41"
+}
+]
+},
+{
+"at": "18:21",
+"guest": false,
+"orders": [
+{
+"name": "Mocktail",
+"base": "No alcohol",
+"section": "none",
+"at": "18:23"
+}
+]
+},
+{
+"at": "18:28",
+"guest": false,
+"orders": [
+{
+"name": "Vodka Martini",
+"base": "Vodka",
+"section": "request",
+"at": "18:30"
+},
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"at": "18:53"
+}
+]
+},
+{
+"at": "18:44",
+"guest": false,
+"orders": [
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"at": "18:46"
+},
+{
+"name": "Espresso Martini",
+"base": "Vodka",
+"section": "cocktails",
+"at": "19:18"
+}
+]
+}
+],
+"2026-11-24": [
+{
+"at": "17:33",
+"guest": false,
+"orders": [
+{
+"name": "Jackrabbit Pilsner",
+"base": "Beer",
+"section": "beer",
+"at": "17:35"
+}
+]
+},
+{
+"at": "17:37",
+"guest": false,
+"orders": [
+{
+"name": "White wine",
+"base": "White wine",
+"section": "wine",
+"at": "17:39"
+},
+{
+"name": "White wine",
+"base": "White wine",
+"section": "wine",
+"at": "18:14"
+},
+{
+"name": "White wine",
+"base": "White wine",
+"section": "wine",
+"at": "18:35"
+}
+]
+},
+{
+"at": "17:43",
+"guest": false,
+"orders": [
+{
+"name": "Stella Artois",
+"base": "Beer",
+"section": "beer",
+"at": "17:45"
+},
+{
+"name": "Mocktail",
+"base": "No alcohol",
+"section": "none",
+"at": "18:03"
+}
+]
+},
+{
+"at": "17:50",
+"guest": false,
+"orders": [
+{
+"name": "Sparkling",
+"base": "Sparkling wine",
+"section": "wine",
+"at": "17:52"
+},
+{
+"name": "Sparkling",
+"base": "Sparkling wine",
+"section": "wine",
+"at": "18:15"
+},
+{
+"name": "Red wine",
+"base": "Red wine",
+"section": "wine",
+"at": "18:35"
+}
+]
+},
+{
+"at": "17:51",
+"guest": false,
+"orders": [
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"at": "17:53"
+},
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"at": "18:18"
+},
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"at": "18:38"
+}
+]
+},
+{
+"at": "17:53",
+"guest": false,
+"orders": [
+{
+"name": "Guinness",
+"base": "Beer",
+"section": "beer",
+"at": "17:55"
+},
+{
+"name": "Red wine",
+"base": "Red wine",
+"section": "wine",
+"at": "18:28"
+},
+{
+"name": "Sparkling",
+"base": "Sparkling wine",
+"section": "wine",
+"at": "19:00"
+}
+]
+},
+{
+"at": "17:54",
+"guest": false,
+"orders": [
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"at": "17:56"
+},
+{
+"name": "Stella Artois",
+"base": "Beer",
+"section": "beer",
+"at": "18:28"
+}
+]
+},
+{
+"at": "18:03",
+"guest": false,
+"orders": [
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"at": "18:05"
+},
+{
+"name": "Mocktail",
+"base": "No alcohol",
+"section": "none",
+"at": "18:37"
+},
+{
+"name": "Red wine",
+"base": "Red wine",
+"section": "wine",
+"at": "19:13"
+}
+]
+},
+{
+"at": "18:06",
+"guest": false,
+"orders": [
+{
+"name": "Jackrabbit Pilsner",
+"base": "Beer",
+"section": "beer",
+"at": "18:08"
+}
+]
+},
+{
+"at": "18:16",
+"guest": false,
+"orders": [
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"at": "18:18"
+},
+{
+"name": "Mocktail",
+"base": "No alcohol",
+"section": "none",
+"at": "18:52"
+},
+{
+"name": "White wine",
+"base": "White wine",
+"section": "wine",
+"at": "19:11"
+}
+]
+}
+],
+"2026-11-26": [
+{
+"at": "17:30",
+"guest": false,
+"orders": [
+{
+"name": "Mocktail",
+"base": "No alcohol",
+"section": "none",
+"at": "17:32"
+},
+{
+"name": "39 Margarita",
+"base": "Tequila",
+"section": "cocktails",
+"at": "18:02"
+}
+]
+},
+{
+"at": "17:32",
+"guest": false,
+"orders": [
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "17:34"
+},
+{
+"name": "Gin Martini",
+"base": "Gin",
+"section": "request",
+"at": "18:02"
+}
+]
+},
+{
+"at": "17:32",
+"guest": false,
+"orders": [
+{
+"name": "Manhattan",
+"base": "Bourbon",
+"section": "request",
+"at": "17:34"
+},
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"at": "17:50"
+}
+]
+},
+{
+"at": "17:33",
+"guest": false,
+"orders": [
+{
+"name": "Manhattan",
+"base": "Bourbon",
+"section": "request",
+"at": "17:35"
+},
+{
+"name": "Ginger Mule",
+"base": "Vodka",
+"section": "cocktails",
+"at": "18:04"
+},
+{
+"name": "Aviation",
+"base": "Gin",
+"section": "seasonal",
+"at": "18:32"
+}
+]
+},
+{
+"at": "17:35",
+"guest": false,
+"orders": [
+{
+"name": "G&T",
+"base": "Gin",
+"section": "cocktails",
+"at": "17:37"
+},
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "18:10"
+}
+]
+},
+{
+"at": "17:39",
+"guest": false,
+"orders": [
+{
+"name": "Aviation",
+"base": "Gin",
+"section": "seasonal",
+"at": "17:41"
+}
+]
+},
+{
+"at": "17:44",
+"guest": false,
+"orders": [
+{
+"name": "Jackrabbit Pilsner",
+"base": "Beer",
+"section": "beer",
+"at": "17:46"
+},
+{
+"name": "Fremont Old Fashioned",
+"base": "Bourbon",
+"section": "cocktails",
+"at": "18:21"
+},
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"at": "18:52"
+}
+]
+},
+{
+"at": "17:56",
+"guest": false,
+"orders": [
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "17:58"
+},
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "18:19"
+},
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "18:52"
+}
+]
+},
+{
+"at": "17:57",
+"guest": false,
+"orders": [
+{
+"name": "Mocktail",
+"base": "No alcohol",
+"section": "none",
+"at": "17:59"
+},
+{
+"name": "Manhattan",
+"base": "Bourbon",
+"section": "request",
+"at": "18:34"
+}
+]
+},
+{
+"at": "18:12",
+"guest": false,
+"orders": [
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "18:14"
+},
+{
+"name": "Mocktail",
+"base": "No alcohol",
+"section": "none",
+"at": "18:42"
+},
+{
+"name": "Dark & Stormy",
+"base": "Rum",
+"section": "cocktails",
+"at": "19:09"
+}
+]
+},
+{
+"at": "18:26",
+"guest": false,
+"orders": [
+{
+"name": "Gin Martini",
+"base": "Gin",
+"section": "request",
+"at": "18:28"
+},
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"at": "19:03"
+},
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "19:22"
+}
+]
+}
+],
+"2026-12-01": [
+{
+"at": "17:30",
+"guest": false,
+"orders": [
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"at": "17:32"
+},
+{
+"name": "Jackrabbit Pilsner",
+"base": "Beer",
+"section": "beer",
+"at": "17:56"
+}
+]
+},
+{
+"at": "17:36",
+"guest": false,
+"orders": [
+{
+"name": "Stella Artois",
+"base": "Beer",
+"section": "beer",
+"at": "17:38"
+}
+]
+},
+{
+"at": "17:37",
+"guest": false,
+"orders": [
+{
+"name": "Stella Artois",
+"base": "Beer",
+"section": "beer",
+"at": "17:39"
+},
+{
+"name": "Golden State Cider",
+"base": "Cider",
+"section": "beer",
+"at": "18:00"
+},
+{
+"name": "Red wine",
+"base": "Red wine",
+"section": "wine",
+"at": "18:31"
+}
+]
+},
+{
+"at": "17:43",
+"guest": false,
+"orders": [
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"at": "17:45"
+},
+{
+"name": "Mocktail",
+"base": "No alcohol",
+"section": "none",
+"at": "18:15"
+}
+]
+},
+{
+"at": "17:44",
+"guest": false,
+"orders": [
+{
+"name": "White wine",
+"base": "White wine",
+"section": "wine",
+"at": "17:46"
+},
+{
+"name": "Guinness",
+"base": "Beer",
+"section": "beer",
+"at": "18:16"
+},
+{
+"name": "Guinness",
+"base": "Beer",
+"section": "beer",
+"at": "18:50"
+},
+{
+"name": "Red wine",
+"base": "Red wine",
+"section": "wine",
+"at": "19:12"
+}
+]
+},
+{
+"at": "17:45",
+"guest": false,
+"orders": [
+{
+"name": "Sparkling water",
+"base": "No alcohol",
+"section": "none",
+"at": "17:47"
+},
+{
+"name": "Guinness",
+"base": "Beer",
+"section": "beer",
+"at": "18:13"
+}
+]
+},
+{
+"at": "18:15",
+"guest": false,
+"orders": [
+{
+"name": "White wine",
+"base": "White wine",
+"section": "wine",
+"at": "18:17"
+},
+{
+"name": "Guinness",
+"base": "Beer",
+"section": "beer",
+"at": "18:46"
+}
+]
+}
+],
+"2026-12-03": [
+{
+"at": "17:33",
+"guest": false,
+"orders": [
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "17:35"
+}
+]
+},
+{
+"at": "17:45",
+"guest": false,
+"orders": [
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "17:47"
+}
+]
+},
+{
+"at": "17:46",
+"guest": false,
+"orders": [
+{
+"name": "Gin Martini",
+"base": "Gin",
+"section": "request",
+"at": "17:48"
+}
+]
+},
+{
+"at": "17:52",
+"guest": false,
+"orders": [
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "17:54"
+},
+{
+"name": "Gin Martini",
+"base": "Gin",
+"section": "request",
+"at": "18:16"
+},
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "18:51"
+}
+]
+},
+{
+"at": "18:01",
+"guest": false,
+"orders": [
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "18:03"
+}
+]
+},
+{
+"at": "18:21",
+"guest": false,
+"orders": [
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "18:23"
+},
+{
+"name": "Jackrabbit Pilsner",
+"base": "Beer",
+"section": "beer",
+"at": "18:44"
+},
+{
+"name": "Soft drink",
+"base": "No alcohol",
+"section": "none",
+"at": "18:59"
+}
+]
+},
+{
+"at": "18:35",
+"guest": false,
+"orders": [
+{
+"name": "Mocktail",
+"base": "No alcohol",
+"section": "none",
+"at": "18:37"
+},
+{
+"name": "Aviation",
+"base": "Gin",
+"section": "seasonal",
+"at": "18:56"
+}
+]
+}
+],
+"2026-12-08": [
+{
+"at": "17:31",
+"guest": false,
+"orders": [
+{
+"name": "Red wine",
+"base": "Red wine",
+"section": "wine",
+"at": "17:33"
+}
+]
+},
+{
+"at": "17:32",
+"guest": false,
+"orders": [
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"at": "17:34"
+},
+{
+"name": "Stella Artois",
+"base": "Beer",
+"section": "beer",
+"at": "17:57"
+}
+]
+},
+{
+"at": "17:32",
+"guest": false,
+"orders": [
+{
+"name": "Stella Artois",
+"base": "Beer",
+"section": "beer",
+"at": "17:34"
+},
+{
+"name": "Red wine",
+"base": "Red wine",
+"section": "wine",
+"at": "17:51"
+},
+{
+"name": "Red wine",
+"base": "Red wine",
+"section": "wine",
+"at": "18:21"
+},
+{
+"name": "Sparkling water",
+"base": "No alcohol",
+"section": "none",
+"at": "18:48"
+}
+]
+},
+{
+"at": "17:34",
+"guest": false,
+"orders": [
+{
+"name": "Modelo Especial",
+"base": "Beer",
+"section": "beer",
+"at": "17:36"
+},
+{
+"name": "Stella Artois",
+"base": "Beer",
+"section": "beer",
+"at": "17:55"
+}
+]
+},
+{
+"at": "17:43",
+"guest": false,
+"orders": [
+{
+"name": "Jackrabbit Pilsner",
+"base": "Beer",
+"section": "beer",
+"at": "17:45"
+},
+{
+"name": "Jackrabbit Pilsner",
+"base": "Beer",
+"section": "beer",
+"at": "18:00"
+}
+]
+},
+{
+"at": "18:03",
+"guest": false,
+"orders": [
+{
+"name": "Stella Artois",
+"base": "Beer",
+"section": "beer",
+"at": "18:05"
+},
+{
+"name": "White wine",
+"base": "White wine",
+"section": "wine",
+"at": "18:29"
+},
+{
+"name": "Guinness",
+"base": "Beer",
+"section": "beer",
+"at": "18:57"
+}
+]
+},
+{
+"at": "18:55",
+"guest": false,
+"orders": [
+{
+"name": "Guinness",
+"base": "Beer",
+"section": "beer",
+"at": "18:57"
+},
+{
+"name": "Red wine",
+"base": "Red wine",
+"section": "wine",
+"at": "19:21"
+}
+]
+}
+],
+"2026-12-10": [
+{
+"at": "17:31",
+"guest": false,
+"orders": [
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "17:33"
+},
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "17:48"
+},
+{
+"name": "Mocktail",
+"base": "No alcohol",
+"section": "none",
+"at": "18:18"
+}
+]
+},
+{
+"at": "17:39",
+"guest": false,
+"orders": [
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "17:41"
+},
+{
+"name": "Jackrabbit Pilsner",
+"base": "Beer",
+"section": "beer",
+"at": "17:56"
+}
+]
+},
+{
+"at": "17:47",
+"guest": false,
+"orders": [
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "17:49"
+}
+]
+},
+{
+"at": "18:03",
+"guest": false,
+"orders": [
+{
+"name": "Stella Artois",
+"base": "Beer",
+"section": "beer",
+"at": "18:05"
+},
+{
+"name": "Fremont Old Fashioned",
+"base": "Bourbon",
+"section": "cocktails",
+"at": "18:20"
+},
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "18:46"
+}
+]
+},
+{
+"at": "18:08",
+"guest": false,
+"orders": [
+{
+"name": "The 181",
+"base": "Sparkling wine",
+"section": "cocktails",
+"at": "18:10"
+},
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "18:43"
+}
+]
+},
+{
+"at": "18:20",
+"guest": false,
+"orders": [
+{
+"name": "Manhattan",
+"base": "Bourbon",
+"section": "request",
+"at": "18:22"
+},
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "18:48"
+},
+{
+"name": "Golden State Cider",
+"base": "Cider",
+"section": "beer",
+"at": "19:10"
+}
+]
+},
+{
+"at": "18:27",
+"guest": false,
+"orders": [
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "18:29"
+},
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "19:03"
+},
+{
+"name": "Candy Cane Martini",
+"base": "Vodka",
+"section": "seasonal",
+"at": "19:18"
+}
+]
+},
+{
+"at": "18:39",
+"guest": false,
+"orders": [
+{
+"name": "Negroni",
+"base": "Gin",
+"section": "cocktails",
+"at": "18:41"
+},
+{
+"name": "Stella Artois",
+"base": "Beer",
+"section": "beer",
+"at": "19:03"
+}
+]
+}
+]
+}
+}

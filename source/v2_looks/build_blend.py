@@ -978,9 +978,18 @@ def cover():
             f'<figcaption><b>{t}</b><span>{line}</span><a href="blend/{f}">Open it</a></figcaption></figure>'
             for f, t, line, g in SCREENS if g == group)
 
-    def desk(f, t):
-        return (f'<div class="desk"><iframe src="admin/{f}" title="{t}" loading="lazy"></iframe></div>'
-                f'<p><a href="admin/{f}">Open {t}</a></p>')
+    def desk(f, t, folder="admin"):
+        return (f'<div class="desk"><iframe src="{folder}/{f}" title="{t}" loading="lazy"></iframe></div>'
+                f'<p><a href="{folder}/{f}">Open {t}</a></p>')
+
+    # Leo, Dec 23: the real calendar and the happy hour tracker in the new look (build_live.py draws them)
+    real = "".join(
+        f'<figure><div class="phone"><iframe src="live/{f}" title="{t}" loading="lazy"></iframe></div>'
+        f'<figcaption><b>{t}</b><span>{line}</span><a href="live/{f}">Open it</a></figcaption></figure>'
+        for f, t, line in (("index.html", "Home", "What is coming up, straight from the live calendar."),
+                           ("calendar.html", "Calendar", "Every month the live site shows. Tap a day and it opens."),
+                           ("next.html", "An event", "The live site&rsquo;s own words and its own picture."),
+                           ("my.html", "My calendar", "A sample resident, holding real events.")))
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1018,7 +1027,15 @@ footer{{padding-top:44px;padding-bottom:60px;color:#6b6761;font-size:15px}}
   <p>Limestone and brass, carried through the resident side, and a staff side that looks like software.
   Each phone scrolls. Sample content throughout, and nothing here is published.</p>
 </header>
+<section><h2>The real calendar, in the new look</h2>
+  <p>Every event on 181residents.com today, drawn in 2.0, with the staff list beside it and the happy hour tracker
+  redrawn as software. The events are real. The resident, the people at the bar and the bar&rsquo;s numbers are samples.</p>
+  <div class="row">{real}</div>
+  {desk("events.html", "the real events list", "live-admin")}
+  {desk("bar.html", "the happy hour tracker", "live-admin")}
+  {desk("bar-patterns.html", "the tracker&rsquo;s patterns", "live-admin")}</section>
 <section><h2>For residents</h2>
+  <p>The screens below use sample content, to show what the real calendar does not have yet: notices, requests and the rest.</p>
   <div class="row">{phones("res")}</div></section>
 <section><h2>Spaces, services and the directory</h2>
   <p>The next addition. One short request for any room, help chosen from a directory of businesses whose insurance
