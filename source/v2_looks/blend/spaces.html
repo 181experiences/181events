@@ -214,6 +214,7 @@ input.v{position:absolute;opacity:0;pointer-events:none}
 .also{max-width:640px;margin:16px auto 0;text-align:center}
 .also a{display:block;padding:5px 0;text-decoration:none;font-size:16px;color:#3d362d}
 .also a span{color:var(--bronze);font-weight:600}
+.also a.mine span{display:block}
 .also .all{margin-top:6px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--bronze)}
 .day .grp{margin:16px 0 4px;padding:14px 16px 12px;text-align:center;background:#17130f;color:var(--cream)}
 .day .grp .caps{color:var(--brass)}
@@ -288,7 +289,7 @@ html{background:#14110e}
 <body class="">
 <div class="mock"><span>Mockup &middot; sample content</span><a href="reserve.html">Next: Reserve a room</a><a href="../index.html">All screens</a></div>
 
-<header class="top band"><a class="wm" href="index.html">181 FREMONT</a><details class="menu"><summary>Menu</summary><nav><a href="index.html">Home</a><a href="calendar.html">Calendar</a><a href="my.html">My calendar</a><a href="notes.html">Neighbor Notes</a><a href="notices.html">From the building</a><a href="spaces.html" class="here">Spaces</a><a href="services.html">Services</a><a href="directory.html">The directory</a><a href="signin.html">Sign in</a></nav></details></header>
+<header class="top band"><a class="wm" href="index.html">181 FREMONT</a><details class="menu"><summary>Menu</summary><nav><a href="index.html">Home</a><a href="calendar.html">Calendar</a><a href="my.html">My calendar</a><a href="notes.html">Neighbor Notes</a><a href="notices.html">From the building</a><a href="spaces.html" class="here">Spaces</a><a href="directory.html">The directory</a><a href="signin.html">Sign in</a></nav></details></header>
 <div class="pagehead"><div class="orn"><i></i></div><span class="caps">The Residents&rsquo; Club</span>
   <h1 class="cut">Reserve a space</h1>
   <p>A room that is free is yours to walk into. Reserve one when you would like it kept for you.</p></div>
@@ -300,10 +301,9 @@ html{background:#14110e}
 </section>
 </div>
 <p class="fine">Only the room and its hours are shown. Whose evening it is stays private.</p>
-<div class="wrap"><section>
-  <div class="lead"><div class="orn"><i></i></div><span class="caps">With the room</span></div>
-  <div class="doors"><a class="door slab" href="services.html" style="--p:-220px -360px"><div class="t"><h3 class="cut">Services</h3><p>An attendant, the loading dock, a later evening.</p></div></a><a class="door slab" href="directory.html" style="--p:-520px -600px"><div class="t"><h3 class="cut">The directory</h3><p>Chefs, trainers and others already cleared to work here.</p></div></a></div>
-</section></div>
+<div class="pocket"><div class="orn"><i></i></div><h2 class="cut">The directory</h2>
+  <p>Chefs, trainers and others who are already at home in the building.</p>
+  <a class="btn q" href="directory.html">Open the directory</a></div>
 <footer class="dark"><div class="ask"><div class="orn"><i></i></div><span class="caps">Resident Experience Manager</span><a href="#">leonardo@181sf.com</a><a href="#">(415) 426-7830</a></div><img class="logo" src="../img/logo-181-white.svg" alt="181 Fremont Residences"><small>Resident Experiences</small></footer>
 
 </body>

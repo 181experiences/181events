@@ -429,24 +429,24 @@ def serv_seg(on):
 def requests():
     # day, hours, what, who, waits on, small, chip, state, action, link
     rows = [
-        ("Thu, Jan 21", "9:00 to 11:00 AM", "Loading dock", "Unit 62B, a furniture delivery", "Us", "an answer", "draft", "New", "Confirm", "#"),
-        ("Fri, Jan 22", "10:00 AM to noon", "Board Room", "Unit 58A, 4 people", "Us", "an answer", "draft", "New", "Confirm", "#"),
-        ("Sat, Feb 13", "6:00 to 10:00 PM", "Dining Room and South Lounge Bar", "Unit 61B, 12 guests, 2 coming in to help", "Us", "an answer", "draft", "New", "Open", "request.html"),
-        ("Sun, Jan 24", "6:00 to 9:00 PM", "Dining Room", "Unit 66A, 8 guests, 1 coming in to help", "A business", "certificate, asked Jan 15", "soon", "Held", "Open", "request.html"),
-        ("Sat, Jan 30", "5:00 to 9:00 PM", "Dining Room", "Unit 60D, 10 guests", "The resident", "agreement and checks, by Jan 23", "soon", "Held", "Open", "request.html"),
-        ("Wed, Jan 20", "2:00 to 5:00 PM", "Board Room", "Unit 57C, 6 people", "Nobody", "", "live", "Confirmed", "Open", "request.html"),
+        ("Thu, Jan 21", "9:00 to 11:00 AM", "Loading dock", "Unit 62B, a furniture delivery", "A leader", "approval", "draft", "Requested", "Approve", "#"),
+        ("Fri, Jan 22", "10:00 AM to noon", "Board Room", "Unit 58A, 4 people", "A leader", "approval", "draft", "Requested", "Approve", "#"),
+        ("Sat, Feb 13", "6:00 to 10:00 PM", "Dining Room and South Lounge Bar", "Unit 61B, 12 guests, 2 coming in to help", "A leader", "approval", "draft", "Requested", "Open", "request.html"),
+        ("Sun, Jan 24", "6:00 to 9:00 PM", "Dining Room", "Unit 66A, 8 guests, 1 coming in to help", "A business", "certificate, asked Jan 15", "live", "Approved", "Open", "request.html"),
+        ("Sat, Jan 30", "5:00 to 9:00 PM", "Dining Room", "Unit 60D, 10 guests", "The resident", "agreement and checks, by Jan 23", "live", "Approved", "Open", "request.html"),
+        ("Wed, Jan 20", "2:00 to 5:00 PM", "Board Room", "Unit 57C, 6 people", "Nobody", "", "live", "Approved", "Open", "request.html"),
     ]
     trs = "".join(
         f'<tr><td class="t n">{day}<small>{hrs}</small></td><td class="t"><a href="{href}">{what}</a><small>{who}</small></td>'
-        f'<td class="t">{"<b>Us</b>" if waits == "Us" else waits}{"<small>" + small + "</small>" if small else ""}</td>'
+        f'<td class="t">{"<b>A leader</b>" if waits == "A leader" else waits}{"<small>" + small + "</small>" if small else ""}</td>'
         f'<td><span class="chip {cls}">{state}</span></td>'
-        f'<td style="text-align:right"><a class="b sm{" pri" if act == "Confirm" else ""}" href="{href}">{act}</a></td></tr>'
+        f'<td style="text-align:right"><a class="b sm{" pri" if act == "Approve" else ""}" href="{href}">{act}</a></td></tr>'
         for day, hrs, what, who, waits, small, cls, state, act, href in rows)
     bar = '<span class="crumb">Services / <b>Requests</b></span><span class="grow"></span><a class="b quiet" href="../blend/spaces.html">View the spaces page</a>'
     body = f"""
-<div class="h"><h1>Requests</h1>{i("What residents ask for: a room, a private occasion, or a service. A request holds nothing until one of us answers it. Once it is confirmed, every resident sees the room and its hours as spoken for, and nothing else about it.")}
+<div class="h"><h1>Requests</h1>{i("What residents ask for: a room, a private occasion, or a service. Every request stays Requested until a leader approves it. Staff see the list, so anyone can tell a resident where things stand. Once approved, every resident sees the room and its hours as spoken for, and nothing else about it.")}
   <span class="grow"></span>{serv_seg("Requests")}<a class="b pri" href="#">Add one by hand</a></div>
-<div class="state"><span><span class="chip draft">3 wait on us</span></span>
+<div class="state"><span><span class="chip draft">3 wait on a leader</span></span>
   <span><span class="chip soon">2 wait on someone else</span>{i("Nothing for you to do. They are listed so you can answer when a resident asks where things stand.")}</span></div>
 <div class="tabs"><a class="on" href="#">Open <span>6</span></a><a href="#">Past</a><a href="#">Declined or let go</a></div>
 <div class="tablewrap"><table>
@@ -457,8 +457,8 @@ def requests():
 
 
 def request_one():
-    bar = ('<span class="crumb">Services / Requests / <b>Unit 61B, Sat, Feb 13</b></span><span class="chip draft">New</span>'
-           '<span class="grow"></span><a class="b quiet" href="#">Decline</a><a class="b" href="#">Ask a question</a><a class="b pri" href="#">Hold the date</a>')
+    bar = ('<span class="crumb">Services / Requests / <b>Unit 61B, Sat, Feb 13</b></span><span class="chip draft">Requested</span>'
+           '<span class="grow"></span><a class="b quiet" href="#">Decline</a><a class="b" href="#">Ask a question</a><a class="b pri" href="#">Approve</a>')
     body = f"""
 <div class="cols">
 <div>
@@ -467,7 +467,6 @@ def request_one():
   <ul class="today">
     <li>Saturday, February 13<span>6:00 PM to 10:00 PM</span></li>
     <li>Unit 61B<span>12 guests</span></li>
-    <li>Asked for<span>An attendant</span></li>
   </ul>
   <div class="note">&ldquo;A birthday dinner. We would like the doors to the terrace open if the evening is mild.&rdquo;</div></div>
 <div class="card"><h2>That day in the building {i("Read from the calendar, the notices and the other requests, so a clash shows before you answer.")}</h2>
@@ -498,10 +497,10 @@ def request_one():
   <div class="card"><h2>Your answer</h2>
     <div class="say"><label class="lab" for="w">A word to the resident, optional</label>
       <textarea class="in short" id="w" autocapitalize="sentences" placeholder="The terrace doors are yours, weather allowing."></textarea>
-      <a class="b pri" href="#">Hold the date</a><a class="b" href="#">Copy the words for an email</a></div>
-    <div class="note" style="padding-top:8px">Holding keeps the rooms for seven days while the paperwork comes in.</div></div>
-  <div class="card"><h2>What the resident sees</h2>
-    <div class="pvd"><small>Waiting on you</small><b>The agreement and two checks</b><p>By Saturday, February 6</p></div></div>
+      <a class="b pri" href="#">Approve</a><a class="b" href="#">Copy the words for the email</a></div>
+    <div class="note" style="padding-top:8px">Approving tells the resident on the site at once. The email goes as well, with the same words.</div></div>
+  <div class="card"><h2>What the resident sees, once approved</h2>
+    <div class="pvd"><small>Before the evening</small><b>The agreement and two checks</b><p>By Saturday, February 6, if you would. The checks may be left at the front desk.</p></div></div>
   <div class="card"><h2>What the neighbors see</h2>
     <ul class="today"><li>Dining Room and South Lounge Bar<span>Spoken for</span></li><li>Sat, Feb 13<span>6:00 to 10:00 PM</span></li></ul>
     <div class="note">Never the unit, the occasion or the guests.</div></div>
@@ -533,7 +532,7 @@ def directory():
         for name, tel, kind, out, small, checks, cls, state, act in rows)
     bar = '<span class="crumb">Services / <b>The directory</b></span><span class="grow"></span><a class="b quiet" href="../blend/directory.html">View it as a resident</a>'
     body = f"""
-<div class="h"><h1>The directory</h1>{i("Businesses cleared to work in the building, each with a certificate of insurance on file. Residents see the ones marked Listed. The list looks after itself: a listing steps back the day its certificate runs out, and returns the day the new one is added.")}
+<div class="h"><h1>The directory</h1>{i("Businesses cleared to work in the building, each with a certificate of insurance on file. Residents see the ones marked Listed. Leaders add a business and its certificate, and staff can read the list. It looks after itself: a listing steps back the day its certificate runs out, and returns the day the new one is added.")}
   <span class="grow"></span>{serv_seg("The directory")}</div>
 <div class="state"><span><span class="chip live">4 listed</span></span>
   <span><span class="chip draft">1 runs out within 30 days</span>{i("It shows here and on the Dashboard thirty days ahead, so the renewal is asked for in good time.")}</span>
@@ -595,7 +594,7 @@ def staff():
   </div></div>
   <div class="card"><h2>Each level holds the one before it</h2><div class="levels">
     <p><b>Staff.</b> Sees events and the calendar. Looks after residents and RSVPs.</p>
-    <p><b>Leader.</b> All of that, and creates, edits and removes events and notices.</p>
+    <p><b>Leader.</b> All of that, and creates, edits and removes events and notices, approves requests, and keeps the directory.</p>
     <p><b>Admin.</b> All of that, and this list and the settings.</p></div></div>
 </div>
 """

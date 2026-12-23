@@ -214,6 +214,7 @@ input.v{position:absolute;opacity:0;pointer-events:none}
 .also{max-width:640px;margin:16px auto 0;text-align:center}
 .also a{display:block;padding:5px 0;text-decoration:none;font-size:16px;color:#3d362d}
 .also a span{color:var(--bronze);font-weight:600}
+.also a.mine span{display:block}
 .also .all{margin-top:6px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--bronze)}
 .day .grp{margin:16px 0 4px;padding:14px 16px 12px;text-align:center;background:#17130f;color:var(--cream)}
 .day .grp .caps{color:var(--brass)}
@@ -288,10 +289,10 @@ html{background:#14110e}
 <body class="">
 <div class="mock"><span>Mockup &middot; sample content</span><a href="request.html">Next: A request, followed</a><a href="../index.html">All screens</a></div>
 
-<header class="top band"><a class="wm" href="index.html">181 FREMONT</a><details class="menu"><summary>Menu</summary><nav><a href="index.html">Home</a><a href="calendar.html">Calendar</a><a href="my.html">My calendar</a><a href="notes.html">Neighbor Notes</a><a href="notices.html">From the building</a><a href="spaces.html" class="here">Spaces</a><a href="services.html">Services</a><a href="directory.html">The directory</a><a href="signin.html">Sign in</a></nav></details></header>
+<header class="top band"><a class="wm" href="index.html">181 FREMONT</a><details class="menu"><summary>Menu</summary><nav><a href="index.html">Home</a><a href="calendar.html">Calendar</a><a href="my.html">My calendar</a><a href="notes.html">Neighbor Notes</a><a href="notices.html">From the building</a><a href="spaces.html" class="here">Spaces</a><a href="directory.html">The directory</a><a href="signin.html">Sign in</a></nav></details></header>
 <div class="pagehead"><div class="orn"><i></i></div><span class="caps">Reserve a space</span>
   <h1 class="cut">The Dining Room</h1>
-  <p>Tell us the day and the hours. We answer within one business day.</p></div>
+  <p>Choose the day and the hours, and you will hear from us within one business day.</p></div>
 <div class="wrap"><form class="sheet slab" style="--p:-300px -180px" action="request.html">
   <label class="caps" for="d">The day</label>
   <input id="d" value="Saturday, February 13">
@@ -307,13 +308,11 @@ html{background:#14110e}
   <div class="pick"><b>Alder &amp; Rye Kitchen</b><span>Private chef &middot; cleared to come up</span></div>
   <div class="pick"><b>Fogline Bar Service</b><span>New here &middot; we will write to them</span></div>
   <div class="adds"><a href="directory.html">Add from the directory</a><a href="#">Add someone new</a></div>
-  <span class="caps">Anything we can arrange</span>
-  <div class="seg"><span class="on">An attendant</span><span>Music through the house system</span><span>Cleanup overnight</span></div>
   <label class="caps" for="n">Anything else</label>
   <textarea id="n" autocapitalize="sentences" placeholder="The occasion, in a few words"></textarea>
   <a class="btn wide" href="request.html">Send my request</a>
 </form></div>
-<p class="fine">Signed in as Unit 61B. Nothing is held until we confirm.</p>
+<p class="fine">Signed in as Unit 61B. Each request is approved by a member of our team, and the answer reaches you here and by email.</p>
 <footer class="dark"><div class="orn"><i></i></div><img class="logo" src="../img/logo-181-white.svg" alt="181 Fremont Residences"><small>Resident Experiences</small></footer>
 
 </body>
