@@ -19,7 +19,17 @@ Ruled the same evening, and drawn here:
   (card.html); the first sign-in offers to remember the phone by face or
   fingerprint (remember.html); after that it is one touch (welcome.html);
   and a sign-in renews itself while the resident keeps visiting. The code
-  stays as the way in when all else fails. This writes every resident screen into blend/ and the cover
+  stays as the way in when all else fails.
+
+Ruled later that night: the notice handling above is right, and notices stay
+on the site only (email remains with BuildingLink and Mailchimp).
+  Add to my calendar, the one-way copy. A single event added to a personal
+  calendar was a copy that never heard of a change or a cancellation. Leo's
+  fix, drawn here: the button SAVES the event to the resident's own feed,
+  with no RSVP implied. The calendar is connected once (connect.html); after
+  that a save is one tap, a moved date moves, and a cancelled event is said
+  to be cancelled and then leaves. My RSVPs becomes My calendar: what you
+  are going to, what you saved, and anything the building cancelled. This writes every resident screen into blend/ and the cover
 (index.html) that shows them together with the staff side from
 build_admin_mock.py.
 
@@ -44,9 +54,10 @@ SCREENS = [
     ("busy.html", "Home, a busy day", "An urgent notice takes the slab. The rest are one line each.", "res"),
     ("calendar.html", "Calendar", "The month and the list. A day's notices fold into one row.", "res"),
     ("notices.html", "Notices", "The whole record: now, today, coming up.", "res"),
-    ("event.html", "An event", "A photograph, the facts, one paragraph, one button.", "res"),
+    ("event.html", "An event", "A photograph, the facts, one paragraph, and two buttons: RSVP, or just save it.", "res"),
+    ("connect.html", "Save to my calendar", "The first time only: connect your calendar, once.", "res"),
     ("rsvp.html", "The RSVP", "Two questions and a button.", "res"),
-    ("my.html", "My RSVPs", "What you are down for, and the phone that remembers you.", "res"),
+    ("my.html", "My calendar", "Going, saved, and cancelled. Your phone's calendar follows it.", "res"),
     ("notes.html", "Neighbor Notes", "The board, with hands up.", "res"),
     ("hosting.html", "Hosting", "An information page, drawn the welcoming way.", "res"),
     ("card.html", "1. The card", "Point the camera at the square, and the phone is signed in.", "in"),
@@ -54,7 +65,7 @@ SCREENS = [
     ("remember.html", "2. Remember this phone", "Offered once, right after the first sign-in.", "in"),
     ("welcome.html", "3. Every time after", "One touch. And it renews itself while you keep visiting.", "in"),
 ]
-MENU = [("index.html", "Home"), ("calendar.html", "Calendar"), ("my.html", "My RSVPs"),
+MENU = [("index.html", "Home"), ("calendar.html", "Calendar"), ("my.html", "My calendar"),
         ("notes.html", "Neighbor Notes"), ("notices.html", "From the building"),
         ("hosting.html", "Hosting"), ("signin.html", "Sign in")]
 
@@ -176,10 +187,12 @@ input.v{position:absolute;opacity:0;pointer-events:none}
 .steps p{margin:0 0 12px;color:#3d362d}
 .glyph{display:block;width:64px;height:64px;margin:0 auto 14px}
 .sheet .btn + .btn{margin-top:12px}
+.sheet .caps + .btn{margin-top:14px}
 .thisphone{max-width:560px;margin:44px auto 0;padding:0 22px;text-align:center}
 .thisphone h2{font-size:clamp(24px,5.6vw,30px);line-height:1.2}
 .thisphone p{margin:10px 0 0;color:#3d362d}
 
+.week .state.c{color:#8a1f25}
 /* a short page ends in the dark footer, not in a strip of stone beneath it */
 html{background:#14110e}
 
@@ -242,7 +255,8 @@ def page(here, body, cls=""):
 
 def row(dow, d, title, when, sub, tag="", state=""):
     t = f'<span class="tag">{tag}</span><br>' if tag else ""
-    s = f'<br><span class="state{" w" if state.startswith("Waitlist") else ""}">{state}</span>' if state else ""
+    kind = " w" if state.startswith("Waitlist") else " c" if state.startswith("Cancelled") else ""
+    s = f'<br><span class="state{kind}">{state}</span>' if state else ""
     return (f'<a href="event.html"><div class="d cut"><b>{d}</b><span>{dow}</span></div>'
             f'<div>{t}<h3 class="cut">{title}</h3><p><span class="when">{when}</span> &middot; {sub}{s}</p></div></a>')
 
@@ -439,9 +453,9 @@ def event():
   <h1 class="cut">A Winter Table</h1>
   <div class="facts">Friday, January 15 &middot; 6:30 PM<br>The Dining Room &middot; 24 seats, 9 left</div>
   <p class="l">One long table, set for the season. Three courses from the kitchen, served family style, with wine poured alongside. Come as you are, and sit next to someone new.</p>
-  <div class="btns"><a class="btn" href="rsvp.html">RSVP</a><a class="btn q" href="#">Add to my calendar</a></div>
+  <div class="btns"><a class="btn" href="rsvp.html">RSVP</a><a class="btn q" href="connect.html">Save to my calendar</a></div>
 </div>
-<p class="fine">RSVPs close Wednesday, January 13. Tell us about any allergies when you RSVP.</p>
+<p class="fine">RSVPs close Wednesday, January 13. Saving is not an RSVP: it keeps the date in your calendar, and follows it if anything changes.</p>
 <div class="wrap"><section>
   <div class="lead"><div class="orn"><i></i></div><span class="caps">Also coming up</span></div>
   <div class="week">{also}</div>
@@ -464,25 +478,45 @@ def rsvp():
   <textarea id="n" autocapitalize="sentences" placeholder="Allergies, or a seat near a friend"></textarea>
   <a class="btn wide" href="my.html">Save my seats</a>
 </form></div>
-<p class="fine">Signed in as Unit 42B. Change your party or cancel any time under <a href="my.html">My RSVPs</a>.</p>
+<p class="fine">Signed in as Unit 42B. Change your party or cancel any time under <a href="my.html">My calendar</a>.</p>
+{foot()}
+"""
+
+
+def connect():
+    return f"""
+{head("my.html", False)}
+<div class="pagehead"><div class="orn"><i></i></div><span class="caps">A Winter Table &middot; Friday, January 15</span>
+  <h1 class="cut">Save to my calendar</h1>
+  <p>Connect your calendar once. After that, saving is one tap.</p></div>
+<div class="wrap"><div class="sheet slab" style="--p:-380px -260px">
+  <span class="caps">Which calendar do you use</span>
+  <a class="btn wide" href="my.html">Apple Calendar</a>
+  <a class="btn q wide" href="my.html">Google Calendar</a>
+  <a class="btn q wide" href="my.html">Outlook</a>
+</div></div>
+<p class="fine">What you save or RSVP to appears in your calendar. If we move the date, it moves. If we cancel, it says so and then leaves.</p>
+<p class="fine">Your calendar checks in on its own schedule: Apple within the hour, Google within the day.</p>
 {foot()}
 """
 
 
 def my():
     rows = (row("Thu", 7, "Happy Hour", "5:30 PM", "The Residents&rsquo; Club", state="Going")
+            + row("Tue", 12, "Book Club", "4:30 PM", "The Residents&rsquo; Club", state="Saved &middot; no RSVP")
             + row("Fri", 15, "A Winter Table", "6:30 PM", "The Dining Room", state="Confirmed &middot; 2 seats")
+            + row("Thu", 21, "An Evening of Sake", "6:00 PM", "The Residents&rsquo; Club", state="Cancelled &middot; it has left your calendar")
             + row("Sat", 23, "The Dumpling Table", "3:00 PM", "The Residents&rsquo; Club", state="Waitlist &middot; second in line"))
     return f"""
 <a class="alert" href="notices.html"><b>One elevator is out of service.</b> Allow a few extra minutes.</a>
 {head("my.html", False)}
 <div class="pagehead"><div class="orn"><i></i></div><span class="caps">Unit 42B</span>
-  <h1 class="cut">My RSVPs</h1></div>
+  <h1 class="cut">My calendar</h1></div>
 <div class="wrap"><div class="week" style="margin-top:22px">{rows}</div></div>
-<p class="fine">Tap any RSVP to change your party or cancel.</p>
-<div class="pocket"><div class="orn"><i></i></div><h2 class="cut">Your own calendar</h2>
-  <p>Subscribe once, and your RSVPs appear in your phone&rsquo;s calendar and keep themselves current.</p>
-  <a class="btn q" href="#">Subscribe</a></div>
+<p class="fine">Tap any entry to change your party, cancel, or take it off your calendar.</p>
+<div class="pocket"><div class="orn"><i></i></div><h2 class="cut">Your phone follows this page</h2>
+  <p>Connected to Apple Calendar. Whatever is listed here is in your calendar, and stays current on its own.</p>
+  <a class="btn q" href="connect.html">Connect another calendar</a></div>
 <div class="thisphone"><div class="orn"><i></i></div><h2 class="cut">This phone remembers you</h2>
   <p>It signs you in with your face or fingerprint, and stays signed in while you keep visiting.</p></div>
 <p class="fine"><a href="welcome.html">Sign out</a> &middot; <a href="signin.html">Forget this phone</a></p>
@@ -696,6 +730,7 @@ footer{{padding-top:44px;padding-bottom:60px;color:#6b6761;font-size:15px}}
   <p>Not in the resident look on purpose: plain, dense and quick, the way working software is.</p>
   {desk("notice.html", "the notice form")}
   {desk("notices.html", "the notices list")}
+  {desk("staff.html", "the staff list")}
   {desk("event.html", "the event editor")}
   {desk("events.html", "the events list")}</section>
 <footer>The first three looks are kept at <a href="looks.html">looks.html</a>.
@@ -706,7 +741,7 @@ The Building and The Neighborhood are examples of where the site could grow, not
 
 
 BUILD = {"index.html": (home, "home"), "busy.html": (busy, "home"), "card.html": (card, ""),
-         "remember.html": (remember, ""), "welcome.html": (welcome, ""), "calendar.html": (cal, ""), "event.html": (event, "info"),
+         "remember.html": (remember, ""), "connect.html": (connect, ""), "welcome.html": (welcome, ""), "calendar.html": (cal, ""), "event.html": (event, "info"),
          "rsvp.html": (rsvp, ""), "my.html": (my, ""), "notes.html": (notes, ""),
          "notices.html": (notices, ""), "hosting.html": (hosting, "info"), "signin.html": (signin, "")}
 

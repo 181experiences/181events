@@ -8,6 +8,15 @@ the resident look, and the event form is too clunky. Two screens:
   admin/event.html    the event editor
   admin/notices.html  the notices list
   admin/notice.html   the notice form
+  admin/staff.html    the staff list, under Settings
+
+The staff list. Leo, Dec 23: access to this side must be managed from within
+the site, ready for the day he leaves, with a leader level and an admin
+level. The live site already has this list (Settings, Team, since Nov 28:
+owner, staff, desk, two owners always) but it was never started. The mockup
+shows it in the new look with what is new: a Leader level for the people who
+post notices, a position on every row (notices are signed by position, never
+by a person), and Owner renamed Admin.
 
 Notices, ruled Dec 23: any leader may post one, so it has its own short form
 and its own page. A notice is planned or urgent, may come down on its own,
@@ -35,7 +44,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "admin")
 
 NAV = [("Dashboard", "#"), ("Events", "events.html"), ("Calendar", "#"), ("Notices", "notices.html"),
-       ("Residents", "#"), ("Services", "#"), ("Operations", "#"), ("Developer", "#"), ("Settings", "#")]
+       ("Residents", "#"), ("Services", "#"), ("Operations", "#"), ("Developer", "#"), ("Settings", "staff.html")]
 
 CSS = r"""
 *{box-sizing:border-box}
@@ -155,6 +164,18 @@ details.i p{position:absolute;z-index:6;left:-8px;top:26px;width:280px;margin:0;
 .kit{padding:14px 18px 16px;font-size:13px;color:var(--mute)}
 .kit code{display:block;margin-bottom:8px;padding:8px 10px;border-radius:6px;background:#f1f3f6;color:#2b3442;font:12.5px ui-monospace,Consolas,monospace}
 
+/* staff */
+.state{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;margin:0 0 16px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.state span{display:inline-flex;align-items:center;gap:8px}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;margin-top:20px;align-items:start}
+.two .card{margin:0}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.levels{margin:0;padding:6px 18px 14px}
+.levels p{margin:0;padding:8px 0;font-size:13.5px}
+.levels b{font-weight:600}
+td .lnk{margin-left:14px;font-weight:600;font-size:13px}
+td .lnk.rm{color:var(--danger)}
+
 /* notices */
 .b.danger{background:var(--danger);border-color:var(--danger);color:#fff}
 .b.sm{min-height:32px;padding:0 11px;font-size:13px}
@@ -209,7 +230,7 @@ def shell(title, here, bar, body, who="Resident Experience Manager"):
 <style>{CSS}</style>
 </head>
 <body>
-<div class="mock"><span>Mockup &middot; staff side &middot; sample content</span><a href="notices.html">Notices</a><a href="notice.html">Notice form</a><a href="events.html">Events</a><a href="event.html">Event editor</a><a href="../index.html">All screens</a></div>
+<div class="mock"><span>Mockup &middot; staff side &middot; sample content</span><a href="notices.html">Notices</a><a href="notice.html">Notice form</a><a href="events.html">Events</a><a href="event.html">Event editor</a><a href="staff.html">Staff</a><a href="../index.html">All screens</a></div>
 <div class="app">
 <aside class="side">
   <div class="brand"><b>181 Fremont</b><span>Resident Experiences</span></div>
@@ -330,6 +351,45 @@ def event():
     return shell("A Winter Table", "Events", bar, body)
 
 
+def staff():
+    # position, signs in as, level, chip, last here
+    rows = [
+        ("Resident Experience Manager", "experiences@181sf.com", "Admin", "soon", "Today"),
+        ("General Manager", "gm@181sf.com", "Admin", "soon", "Yesterday"),
+        ("Resident Experience Coordinator", "coordinator@181sf.com", "Staff", "plain", "Today"),
+        ("Chief Engineer", "engineering@181sf.com", "Leader", "plain", "Today"),
+        ("Director of Security", "security@181sf.com", "Leader", "plain", "Jan 14"),
+        ("Front Desk", "concierge@181sf.com", "Desk", "plain", "Today"),
+    ]
+    trs = "".join(
+        f'<tr><td class="t"><a href="#">{pos}</a></td><td>{mail}</td><td><span class="chip {cls}">{lvl}</span></td>'
+        f'<td class="n">{last}</td><td style="text-align:right"><a class="lnk" href="#">Change</a><a class="lnk rm" href="#">Remove</a></td></tr>'
+        for pos, mail, lvl, cls, last in rows)
+    bar = '<span class="crumb">Settings / <b>Staff</b></span><span class="grow"></span><span class="crumb">Only admins see this page</span>'
+    body = f"""
+<div class="h"><h1>Staff</h1>{i("Who may sign in to this side of the site, and as what. Adding or removing someone here is all it takes, and a removal holds on their next click.")}</div>
+<div class="state"><span><span class="chip live">2 admins</span>The site always keeps two, so it never rests on one person. {i("The last two admins cannot be removed or stepped down, and nobody can change their own level.")}</span>
+  <span><span class="chip live">The door is in step</span>{i("A lock stands in front of this side of the site. It follows this list on its own, so nobody has to open another system when staff change.")}</span></div>
+<div class="tablewrap" style="border-top:1px solid var(--line);border-radius:8px"><table style="min-width:560px">
+  <thead><tr><th>Position</th><th>Signs in as</th><th>Level</th><th>Last here</th><th></th></tr></thead>
+  <tbody>{trs}</tbody></table></div>
+<div class="two">
+  <div class="card"><h2>Add someone</h2><div class="f">
+    <div class="c6"><label class="lab">Position {i("Shown to residents on a notice. A position, never a person's name.")}</label><input class="in" placeholder="Assistant Chief Engineer" autocapitalize="words"></div>
+    <div class="c6"><label class="lab">Work email</label><input class="in" type="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@181sf.com"></div>
+    <div class="c12"><label class="lab">Level</label><div class="seg"><span>Desk</span><span>Staff</span><span class="on">Leader</span><span>Admin</span></div></div>
+    <div class="c12"><button class="b pri">Add to the list</button></div>
+  </div></div>
+  <div class="card"><h2>What each level opens</h2><div class="levels">
+    <p><b>Desk.</b> Residents and their codes, RSVPs, the Black Book.</p>
+    <p><b>Staff.</b> Events, the calendar, residents, RSVPs and notices.</p>
+    <p><b>Leader.</b> Notices: post one, take one down.</p>
+    <p><b>Admin.</b> Everything, and this list.</p></div></div>
+</div>
+"""
+    return shell("Staff", "Settings", bar, body)
+
+
 def notices():
     # title, sub, kind, shows, comes down, home screen, posted by
     rows = [
@@ -409,7 +469,7 @@ def notice():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("events.html", events), ("event.html", event), ("notices.html", notices), ("notice.html", notice)):
+    for name, fn in (("events.html", events), ("event.html", event), ("notices.html", notices), ("notice.html", notice), ("staff.html", staff)):
         with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(fn())
-    print("built 4 staff screens")
+    print("built 5 staff screens")
