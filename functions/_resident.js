@@ -229,8 +229,8 @@ export function feedState(me) {
 }
 
 // The calendar block under a held RSVP. Following already: it says so and
-// offers nothing. Not yet: the subscribe box for their own RSVP feed. Either
-// way the one-time copy of this event stays beneath, small.
+// offers nothing. Not yet: the subscribe box for their own RSVP feed. No
+// one-time copy is offered beneath (removed Dec 23).
 export async function calBox(context, me, key) {
   const tpl = await template(context, "cal");
   const on = feedState(me).follows;

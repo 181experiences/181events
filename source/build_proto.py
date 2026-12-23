@@ -86,7 +86,7 @@ SUB_CAL = subscribe_box(
     "Keep the whole calendar in your pocket",
     "Subscribe once, and every event lives in your own calendar and keeps itself current:",
     "New dates appear, changes follow along, and anything cancelled slips away on its own. "
-    "Subscribing is different from Add to My Calendar on one event: a subscription keeps following the whole calendar.",
+    "Nothing to add by hand, and nothing to remove.",
     "webcal://181residents.com/calendar/feed", "https://181residents.com/calendar/feed", style="margin:14px 0 70px",
     box_id="subscribe")
 SUB_MY = subscribe_box(
@@ -402,28 +402,33 @@ LIST = "".join(list_html)
 
 # ------------------------------------------------------------------ event screens
 def cal_menu(e):
-    # Add to My Calendar no longer hands over a copy at the first tap. It opens
-    # the choice, with the one that stays current first: for an event that
-    # takes an RSVP, the resident's own RSVP calendar (offered on their
-    # confirmation); for everything else, the whole calendar. The one-time
-    # copy stays, small, and says what it is.
-    once = (f'<div class="cp-once">Or <a href="{ics_href(e)}" download="{e["on"].isoformat()}_{e["slug"]}.ics">add this one event '
-            'as a one-time copy</a>. A copy does not update if the event moves or is cancelled.</div>')
+    # Add to My Calendar never hands over a copy. A copy was one-way: it did
+    # not move when the event moved and it stayed when the event was cancelled,
+    # so residents turned up for things that had changed (Leo, Dec 23: remove
+    # it completely). The button opens the ways that stay current: for an
+    # event that takes an RSVP, the resident's own RSVP calendar (offered on
+    # their confirmation), and beneath it the whole calendar for anyone only
+    # keeping an eye on it; for everything else, the whole calendar.
+    ics_href(e)   # the file still builds, so a link someone already holds keeps working
+    rows = ('<div class="subrow"><div class="sublab">iPhone or iPad</div>'
+            '<a class="rlink" href="webcal://181residents.com/calendar/feed">Tap here to subscribe</a></div>'
+            '<div class="subrow"><div class="sublab">Google Calendar or Outlook</div>'
+            '<div class="urlline"><span class="url">https://181residents.com/calendar/feed</span>'
+            f'<button type="button" class="copybtn" data-copy aria-label="Copy this address">{COPY_ICON}Copy</button></div></div>')
     if e["rsvp"] in ("standard", "paid"):
         body = ('<div class="cp-t">RSVP, and it arrives on its own</div>'
                 '<div class="cp-s">Your RSVPs can live in your own calendar and keep themselves current: a moved date moves, '
-                'and a cancelled one slips away. Your confirmation shows you how, once.</div>')
+                'and a cancelled one slips away. Your confirmation shows you how, once.</div>'
+                '<div class="cp-or"><div class="cp-t">Or follow the whole calendar</div>'
+                '<div class="cp-s">Not ready to RSVP? Subscribe once, and every event stays current in your own calendar.</div>'
+                f'{rows}</div>')
     else:
         body = ('<div class="cp-t">Subscribe, and it stays current</div>'
                 '<div class="cp-s">Once, for the whole calendar: new dates appear, changes follow along, and anything '
                 'cancelled slips away on its own.</div>'
-                '<div class="subrow"><div class="sublab">iPhone or iPad</div>'
-                '<a class="rlink" href="webcal://181residents.com/calendar/feed">Tap here to subscribe</a></div>'
-                '<div class="subrow"><div class="sublab">Google Calendar or Outlook</div>'
-                '<div class="urlline"><span class="url">https://181residents.com/calendar/feed</span>'
-                f'<button type="button" class="copybtn" data-copy aria-label="Copy this address">{COPY_ICON}Copy</button></div></div>')
+                f'{rows}')
     return ('<details class="calmenu"><summary class="btn ghost">Add to My Calendar</summary>'
-            f'<div class="calpanel subbox">{body}{once}</div></details>')
+            f'<div class="calpanel subbox">{body}</div></details>')
 
 def event_screen(e):
     i = e["id"]
@@ -902,8 +907,7 @@ HTML = f'''<!DOCTYPE html>
   .calpanel{{margin-top:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;max-width:36em}}
   .cp-t{{font-family:var(--fd);font-size:clamp(19px,4.8vw,22px);color:var(--ink);line-height:1.25}}
   .cp-s{{font-size:16px;color:var(--ink-soft);margin-top:6px}}
-  .cp-once{{font-size:15px;color:var(--stone);margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}}
-  .cp-once a{{color:var(--ink-soft);text-decoration:underline;text-underline-offset:2px}}
+  .cp-or{{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}}
   .btn{{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:20px 30px;min-height:62px;
     border-radius:var(--radius);font-size:16px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
     background:var(--red);color:#fff;border:1px solid var(--red);flex:1 1 auto;text-align:center}}
@@ -1298,8 +1302,6 @@ SHELL_CSS = '''
   .cta2{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
   .calbox{max-width:34em;margin:26px auto 0}
   .msgsent + .calbox{margin-bottom:70px}
-  .calonce{font-size:15px;color:var(--stone);margin:14px 0 0}
-  .calonce a{color:var(--ink-soft);text-decoration:underline;text-underline-offset:2px}
   footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--stone);font-size:15px;text-align:center}
   .stafflink{color:var(--stone);border-bottom:1px solid var(--line);padding:14px 2px}
   .stafflink:hover{color:var(--ink)}
@@ -1489,14 +1491,13 @@ T_DONE = '''<div class="msgsent">
 # The calendar block under a held RSVP, on its confirmation and on its own
 # page. ON when this resident's calendar app has fetched their RSVP feed in the
 # last few days: nothing to do, and the page says so. OFF otherwise: the
-# subscribe box, once. The one-time copy stays beneath either, small.
+# subscribe box, once. No one-time copy beneath: a copy never heard of a
+# change or a cancellation (removed Dec 23).
 T_CAL = '''<div class="calbox">
 <!--ON--><div class="guestbox"><div class="gq">On its way to your calendar</div>
 <div class="gh">Your calendar follows your RSVPs, so this one arrives on its own and keeps itself current.
 Calendar apps check in on their own schedule; allow it a little while.</div></div><!--/ON-->
 <!--OFF-->''' + SUB_RSVP + '''<!--/OFF-->
-<p class="calonce">Need it this minute? <a href="/ics/{{KEY}}.ics">Add a one-time copy</a>.
-A copy does not update if the event moves or is cancelled.</p>
 </div>'''
 
 T_MSGSTEP = '''<a class="back" href="/">&larr; Back to the calendar</a>
@@ -1527,7 +1528,7 @@ and questions about them go to the Board or building management rather than Resi
 <!--ROW--><div class="lrow">
 <span class="ldate"><span class="dnum">{{DAY}}</span><span class="dday">{{DOW}}</span></span>
 <span class="ev-body"><span class="ev-title">{{TITLE}}</span><span class="ev-meta">{{META}}</span>
-<a class="rlink" href="{{ICS}}">Add to My Calendar</a></span>
+</span>
 </div><!--/ROW-->
 </div>
 ''' + SUB_BOARD + '''<!--/ROWS-->'''

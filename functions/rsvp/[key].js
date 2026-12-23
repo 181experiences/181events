@@ -419,7 +419,7 @@ export async function onRequestPost(context) {
       ? "Your seats are requested. Resident Experiences confirms them in the order requests arrive, and payment is arranged with your confirmation."
       : "You&rsquo;re on the list, and it now appears under My RSVPs, where you can change or cancel anytime.";
   // The confirmation leads the way to the calendar: their own RSVP feed first
-  // (or the word that it is already following), the one-time copy second.
+  // (or the word that it is already following). No one-time copy.
   return donePage(context, me,
     type === "paid" ? "Request received" : "You&rsquo;re in", sub, "/my", "My RSVPs", 200,
     await calBox(context, me, key));

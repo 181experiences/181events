@@ -2,9 +2,10 @@
 // resident events calendar. Board meetings are entered in the admin like any
 // event, under the category "Board Meeting"; this page reads them live from the
 // database, so a cancellation disappears here the moment it is saved, with no
-// rebuild in between. Each meeting offers Add to My Calendar, and the page
-// offers a subscription feed, which is how a cancellation actually reaches
-// the people who cared: their calendar app refreshes the feed on its own.
+// rebuild in between. The page offers a subscription feed, which is how a
+// cancellation actually reaches the people who cared: their calendar app
+// refreshes the feed on its own. No one-time copy of a single meeting is
+// offered (removed Dec 23): a copy never heard of a change.
 
 import { esc, ensureResidentTables, todayPacific } from "./_lib.js";
 import { currentResident, template, fill, cut, inner, page, MONTHS_S, DOW, DOW_S } from "./_resident.js";

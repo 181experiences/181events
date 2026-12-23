@@ -260,7 +260,7 @@ LEAD_COL2 = [
     ("b", "Change a Live event\u2019s date, time, or place while people are signed up, and one BCC email opens to all of them, old and new spelled out, web or desktop Outlook. Read it, send it."),
     ("b", "**Cancel this date** pulls the event, holds the RSVPs, then asks whether the note opens; nothing sends itself."),
     ("b", "**Link** copies a date’s page; **Short link** copies the standing **/e/** address that always lands on the next date, made for QR and print."),
-    ("b", "Calendar subscribers update on their own; anyone holding a one-time copy adds it again after a change. The drafts say so."),
+    ("b", "Calendar subscribers update on their own; anyone still holding an old one-time copy deletes it. The site no longer hands copies out. The drafts say so."),
     ("h", "7 · RSVPs from the Dashboard"),
     ("b", "**Edit** on a row changes the party or **moves the RSVP to another event**, under the new event’s own rules. **Cancel** asks first, then asks whether a note goes."),
     ("b", "On the day, **Check in** works the door: a whole party in one tap, a number when fewer came, a note on the row. RSVPed and came stay two numbers in the CSV."),
