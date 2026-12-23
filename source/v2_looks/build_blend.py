@@ -255,12 +255,12 @@ html{background:#14110e}
 .adds,.biz .links{display:flex;flex-wrap:wrap;gap:0 24px}
 .adds{margin:4px 0 16px}
 .adds a,.biz .links a{display:inline-flex;align-items:center;min-height:44px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--bronze);text-underline-offset:4px;white-space:nowrap}
-.seg.c{justify-content:center;max-width:620px;margin:22px auto 0;padding:0 22px}
-.biz{padding:20px 20px 10px}
-.biz h3{font-size:23px;line-height:1.2;margin:5px 0 4px}
-.biz p{margin:0;font-size:16.5px;color:#3d362d}
-.biz .on{margin-top:8px;font-size:14.5px;font-weight:600;color:var(--bronze)}
-.biz .links{margin-top:2px}
+.dirh{margin:44px 0 6px}
+.biz{max-width:560px;margin:0 auto;padding:16px 22px 0;text-align:center}
+.biz h3{font-size:25px;line-height:1.2;margin:0 0 4px}
+.biz p{margin:0;font-size:17px;color:#3d362d}
+.biz .on{margin-top:6px;font-size:15px;font-weight:600;color:#7a5a2c}
+.biz .links{justify-content:center;margin-top:0}
 """
 
 STRIP_CSS = """
@@ -868,20 +868,22 @@ def services():
 
 
 def directory():
-    kinds = ("All", "Chefs and caterers", "Bartenders", "Trainers", "Florists", "Music", "Photography")
-    seg = "".join(f'<span{" class=\"on\"" if i == 0 else ""}>{k}</span>' for i, k in enumerate(kinds))
+    # Leo, Dec 23: no row of buttons up top, and no marble behind the words. The page is sorted
+    # by kind under plain headings, and each business is set straight on the stone.
+    groups = (("Chefs and caterers", ("Private chef", "Caterer")), ("Trainers", ("Personal trainer",)), ("Florists", ("Florist",)))
     cards = "".join(
-        f'<div class="biz slab" style="--p:{BLEND_POS[(i + 1) % 6]}"><span class="caps">{kind}</span><h3 class="cut">{name}</h3><p>{line}</p>'
-        f'<div class="on">Insurance on file through <span class="nb">{thru}</span></div>'
-        f'<div class="links"><a href="#">{tel}</a><a href="#">Website</a></div></div>'
-        for i, (kind, name, line, thru, tel) in enumerate(BUSINESSES))
+        f'<div class="lead dirh"><div class="orn"><i></i></div><span class="caps">{title}</span></div>' + "".join(
+            f'<div class="biz"><h3 class="cut">{name}</h3><p>{kind + ". " if len(kinds) > 1 else ""}{line}</p>'
+            f'<div class="on">Insurance on file through <span class="nb">{thru}</span></div>'
+            f'<div class="links"><a href="#">{tel}</a><a href="#">Website</a></div></div>'
+            for kind, name, line, thru, tel in BUSINESSES if kind in kinds)
+        for title, kinds in groups)
     return f"""
 {head("directory.html", False)}
 <div class="pagehead"><div class="orn"><i></i></div><span class="caps">Resident Experiences</span>
   <h1 class="cut">The directory</h1>
   <p>Chefs, trainers and others who are already at home in the building. Their insurance is on file with us, so there is no paperwork between you and your evening.</p></div>
-<div class="seg c">{seg}</div>
-<div class="notes">{cards}</div>
+{cards}
 <div class="pocket"><div class="orn"><i></i></div><h2 class="cut">Someone not listed</h2>
   <p>Introduce them, and we arrange the insurance with them directly. Once it is on file, they join this page.</p>
   <a class="btn q" href="#">Introduce someone</a></div>
