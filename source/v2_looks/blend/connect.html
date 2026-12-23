@@ -244,6 +244,9 @@ input.v{position:absolute;opacity:0;pointer-events:none}
 .thisphone p{margin:10px 0 0;color:#3d362d}
 
 .week .state.c{color:#8a1f25}
+footer .logo{display:block;height:104px;width:auto;margin:0 auto 26px}
+/* a date never breaks across two lines (Leo, Dec 23): it gets a line of its own, and is held together */
+.nb,.week .when,.also a span,.day .grp a span,.pagehead .tag,.trail b{white-space:nowrap}
 /* a notice, opened; the newest update on an urgent slab; a word from the team */
 .pagehead .tag{display:inline-block;margin-top:16px;padding:4px 10px 3px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--brass-hi);background:#17130f}
 .notice .upd{display:block;margin-top:14px;font-size:15.5px;line-height:1.45;color:#fff}
@@ -270,7 +273,7 @@ html{background:#14110e}
 <div class="mock"><span>Mockup &middot; sample content</span><a href="rsvp.html">Next: The RSVP</a><a href="../index.html">All screens</a></div>
 
 <header class="top band"><a class="wm" href="index.html">181 FREMONT</a><details class="menu"><summary>Menu</summary><nav><a href="index.html">Home</a><a href="calendar.html">Calendar</a><a href="my.html" class="here">My calendar</a><a href="notes.html">Neighbor Notes</a><a href="notices.html">From the building</a><a href="hosting.html">Hosting</a><a href="signin.html">Sign in</a></nav></details></header>
-<div class="pagehead"><div class="orn"><i></i></div><span class="caps">A Winter Table &middot; Friday, January 15</span>
+<div class="pagehead"><div class="orn"><i></i></div><span class="caps">A Winter Table<br><span class="nb">Friday, January 15</span></span>
   <h1 class="cut">Save to my calendar</h1>
   <p>Connect your calendar once. After that, saving is one tap.</p></div>
 <div class="wrap"><div class="sheet slab" style="--p:-380px -260px">
@@ -281,7 +284,7 @@ html{background:#14110e}
 </div></div>
 <p class="fine">What you save or RSVP to appears in your calendar. If we move the date, it moves. If we cancel, it says so and then leaves.</p>
 <p class="fine">Your calendar checks in on its own schedule: Apple within the hour, Google within the day.</p>
-<footer class="dark"><div class="orn"><i></i></div><span class="wm">181 FREMONT</span><small>The Residents&rsquo; Club &middot; Resident Experiences</small></footer>
+<footer class="dark"><div class="orn"><i></i></div><img class="logo" src="../img/logo-181-white.svg" alt="181 Fremont Residences"><span class="wm">181 FREMONT</span><small>Resident Experiences</small></footer>
 
 </body>
 </html>

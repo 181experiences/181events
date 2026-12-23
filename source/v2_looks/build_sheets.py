@@ -59,7 +59,7 @@ body{margin:0;background:#d9d6d0;color:#2b2620;font-family:'Hanken Grotesk',-app
 .orn i{width:.9cqw;height:.9cqw;border:.45cqw solid #a67c36;transform:rotate(45deg)}
 .caps{font-size:1.75cqw;letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase;font-weight:700;color:#8a6838}
 h1{margin:2cqw 0 0;font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:7.2cqw;line-height:1.06;color:#2b2620}
-.when{margin-top:3cqw;font-size:2.55cqw;letter-spacing:.16em;text-transform:uppercase;font-weight:700;line-height:1.6}
+.when{margin-top:3cqw;font-size:2.55cqw;letter-spacing:.16em;text-transform:uppercase;font-weight:700;line-height:1.6;white-space:nowrap}
 .tag{margin-top:2cqw;padding:.8cqw 1.8cqw .7cqw;border:.2cqw solid #2b2620;font-size:1.6cqw;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
 .say{margin:3.6cqw 0 0;max-width:68cqw;font-size:3.05cqw;line-height:1.42;color:#3d362d}
 .say.big{font-family:'Marcellus',Georgia,serif;font-size:4.7cqw;line-height:1.25;color:#2b2620;max-width:74cqw}
@@ -155,7 +155,7 @@ def urgent():
 {TOP}
 <span class="caps">Happening now</span>
 <h1>Elevator K is out of service</h1>
-<div class="when">Since 8:40 AM &middot; Tuesday, January 19</div>
+<div class="when">Tuesday, January 19<br>Since 8:40 AM</div>
 <p class="say big">Elevator L and the service elevator are running.</p>
 <p class="say">Please allow a few extra minutes.</p>
 <div class="base"><div class="foot">{qr_svg("https://181residents.com/n/elevator-k")}
@@ -170,11 +170,11 @@ def event():
 {TOP}
 <span class="caps">Community Dinner</span>
 <h1>A Winter Table</h1>
-<div class="when">Friday, January 15 &middot; 6:30 PM<br>The Dining Room</div>
+<div class="when">Friday, January 15<br>6:30 PM &middot; The Dining Room</div>
 <p class="say">One long table, set for the season. Three courses, served family style, with wine poured alongside.</p>
 <div class="base"><div class="foot">{qr_svg("https://181residents.com/q/a-winter-table")}
   <div><b>RSVP by Wednesday, January 13</b><span>Point your camera at the square, or open 181residents.com.</span></div></div>{BRAND}</div>
-<div class="fine">The Residents&rsquo; Club &middot; Resident Experiences</div>
+<div class="fine">Resident Experiences</div>
 """
 
 

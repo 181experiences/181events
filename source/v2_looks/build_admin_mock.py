@@ -384,7 +384,7 @@ def event():
 <aside class="rail">
   <div class="card"><h2>As residents will see it</h2>
     <div class="pv"><img src="../img/dining.jpg" alt=""><div><small>Community Dinner</small><b>A Winter Table</b>
-      <em>Friday, January 15 &middot; 6:30 PM<br>The Dining Room &middot; 24 seats</em><i>RSVP</i></div></div></div>
+      <em>Friday, January 15<br>6:30 PM &middot; The Dining Room<br>24 seats</em><i>RSVP</i></div></div></div>
   <div class="card"><h2>Before you publish</h2><ul class="check">
     <li class="ok">Title, date and time</li><li class="ok">Location</li><li class="ok">RSVP and capacity</li>
     <li class="ok">Description</li><li class="no">No photograph in the kit yet</li></ul></div>
@@ -574,9 +574,9 @@ def notice_up():
     <p class="note">Each resident sees their own floor&rsquo;s hour. <a href="../blend/notice.html">Open the notice</a></p></div>
   <div class="card"><h2>Say it once {i("The email and the elevator posting go out the way they do now. These carry the same words as the notice, so nothing is typed twice, and the sheet&rsquo;s square leads to the notice, which stays current after the paper is up.")}</h2>
     <div class="say"><a class="b" href="#">Copy the words for the email</a><a class="b" href="../sheets/notice.html">Print the sheet for the elevator</a></div>
-    <div class="paper"><small>181 FREMONT</small><b>Fire and life safety testing</b><em>Tuesday, January 19 &middot; 10:00 AM to 1:00 PM</em>
+    <div class="paper"><small>181 FREMONT</small><b>Fire and life safety testing</b><em>Tuesday, January 19<br>10:00 AM to 1:00 PM</em>
       <p>Alarms and strobes, floor by floor from the top down. Each floor has its own 45 minutes.</p>
-      <div class="sq">{qr_svg("https://181residents.com/n/fire-and-life-safety")}<span>Your own floor&rsquo;s hour, and anything that changes, is here.</span></div></div></div>
+      <div class="sq">{qr_svg("https://181residents.com/n/fire-and-life-safety")}<span>Your own floor&rsquo;s hour, and anything that changes, is here.</span><img src="../img/logo-181.svg" alt="181 Fremont Residences" style="flex:none;height:62px;margin-left:auto"></div></div></div>
 </aside>
 </div>
 """

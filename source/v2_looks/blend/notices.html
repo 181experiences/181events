@@ -244,6 +244,9 @@ input.v{position:absolute;opacity:0;pointer-events:none}
 .thisphone p{margin:10px 0 0;color:#3d362d}
 
 .week .state.c{color:#8a1f25}
+footer .logo{display:block;height:104px;width:auto;margin:0 auto 26px}
+/* a date never breaks across two lines (Leo, Dec 23): it gets a line of its own, and is held together */
+.nb,.week .when,.also a span,.day .grp a span,.pagehead .tag,.trail b{white-space:nowrap}
 /* a notice, opened; the newest update on an urgent slab; a word from the team */
 .pagehead .tag{display:inline-block;margin-top:16px;padding:4px 10px 3px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--brass-hi);background:#17130f}
 .notice .upd{display:block;margin-top:14px;font-size:15.5px;line-height:1.45;color:#fff}
@@ -274,8 +277,8 @@ html{background:#14110e}
   <h1 class="cut">Notices</h1></div>
 <div class="wrap">
   <div class="notice urgent flat"><span class="caps">Happening now</span><h2>Elevator K is out of service</h2><p>Elevator L and the service elevator are running. Please allow a few extra minutes.</p><span class="upd"><b>11:15 AM</b>The part has arrived and the repair has begun.</span><span class="since">Since 8:40 AM &middot; Marcus</span></div>
-  <div class="sec"><div class="orn"><i></i></div><span class="caps">Today, Tuesday, January 19</span></div>
-  <div class="week"><a href="notices.html"><div class="d cut"><b>19</b><span>Tue</span></div><div><h3 class="cut">Parking ramp closed for cleaning</h3><p><span class="when">7:00 AM to noon</span> &middot; Use the Fremont Street entrance.</p></div></a><a href="notice.html"><div class="d cut"><b>19</b><span>Tue</span></div><div><span class="tag">New date</span><br><h3 class="cut">Fire and life safety testing</h3><p><span class="when">10:00 AM to 1:00 PM</span> &middot; Alarms and strobes, floor by floor.<br><span class="state">Unit 61B &middot; 11:30 AM to 12:15 PM</span></p></div></a></div>
+  <div class="sec"><div class="orn"><i></i></div><span class="caps">Today<br><span class="nb">Tuesday, January 19</span></span></div>
+  <div class="week"><a href="notices.html"><div class="d cut"><b>19</b><span>Tue</span></div><div><h3 class="cut">Parking ramp closed for cleaning</h3><p><span class="when">7:00 AM to noon</span> &middot; Use the Fremont Street entrance.</p></div></a><a href="notice.html"><div class="d cut"><b>19</b><span>Tue</span></div><div><span class="tag">New date</span><br><h3 class="cut">Fire and life safety testing</h3><p><span class="when">10:00 AM to 1:00 PM</span> &middot; Alarms and strobes, floor by floor.<br><span class="state">Unit 61B &middot; <span class="nb">11:30 AM to 12:15 PM</span></span></p></div></a></div>
   <div class="sec"><div class="orn"><i></i></div><span class="caps">Tonight</span></div>
   <div class="week"><a href="notices.html"><div class="d cut"><b>20</b><span>Wed</span></div><div><h3 class="cut">Elevator fire service testing</h3><p><span class="when">3:00 to 5:00 AM</span> &middot; Both elevators rest. The service elevator runs: press its call button on your floor.</p></div></a></div>
   <div class="sec"><div class="orn"><i></i></div><span class="caps">Coming up</span></div>
@@ -285,7 +288,7 @@ html{background:#14110e}
     <p>They are yours to use. Kindly leave the boxes where they are, for the next neighbor.</p></div>
 </div>
 <p class="fine">Each dated notice also sits on its day in the <a href="calendar.html">calendar</a>, and comes down when it is over.</p>
-<footer class="dark"><div class="ask"><div class="orn"><i></i></div><span class="caps">Resident Experience Manager</span><a href="#">leonardo@181sf.com</a><a href="#">(415) 426-7830</a></div><span class="wm">181 FREMONT</span><small>The Residents&rsquo; Club &middot; Resident Experiences</small></footer>
+<footer class="dark"><div class="ask"><div class="orn"><i></i></div><span class="caps">Resident Experience Manager</span><a href="#">leonardo@181sf.com</a><a href="#">(415) 426-7830</a></div><img class="logo" src="../img/logo-181-white.svg" alt="181 Fremont Residences"><span class="wm">181 FREMONT</span><small>Resident Experiences</small></footer>
 
 </body>
 </html>

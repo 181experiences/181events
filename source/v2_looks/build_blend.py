@@ -215,6 +215,9 @@ input.v{position:absolute;opacity:0;pointer-events:none}
 .thisphone p{margin:10px 0 0;color:#3d362d}
 
 .week .state.c{color:#8a1f25}
+footer .logo{display:block;height:104px;width:auto;margin:0 auto 26px}
+/* a date never breaks across two lines (Leo, Dec 23): it gets a line of its own, and is held together */
+.nb,.week .when,.also a span,.day .grp a span,.pagehead .tag,.trail b{white-space:nowrap}
 /* a notice, opened; the newest update on an urgent slab; a word from the team */
 .pagehead .tag{display:inline-block;margin-top:16px;padding:4px 10px 3px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--brass-hi);background:#17130f}
 .notice .upd{display:block;margin-top:14px;font-size:15.5px;line-height:1.45;color:#fff}
@@ -261,8 +264,10 @@ def head(here, over):
 def foot(contact=False):
     ask = (f'<div class="ask"><div class="orn"><i></i></div><span class="caps">{CONTACT[0]}</span>'
            f'<a href="#">{CONTACT[1]}</a><a href="#">{CONTACT[2]}</a></div>') if contact else '<div class="orn"><i></i></div>'
-    return (f'<footer class="dark">{ask}<span class="wm">181 FREMONT</span>'
-            '<small>The Residents&rsquo; Club &middot; Resident Experiences</small></footer>')
+    # Leo, Dec 23: the logo closes every page; then "181 Fremont", then "Resident Experiences".
+    # The Residents' Club leaves the footer: the site is the whole resident experience now.
+    return (f'<footer class="dark">{ask}<img class="logo" src="../img/logo-181-white.svg" alt="181 Fremont Residences">'
+            '<span class="wm">181 FREMONT</span><small>Resident Experiences</small></footer>')
 
 
 def page(here, body, cls=""):
@@ -494,11 +499,11 @@ def event():
   <div class="orn"><i></i></div>
   <span class="caps">Community Dinner</span>
   <h1 class="cut">A Winter Table</h1>
-  <div class="facts">Friday, January 15 &middot; 6:30 PM<br>The Dining Room &middot; 24 seats, 9 left</div>
+  <div class="facts"><span class="nb">Friday, January 15</span><br>6:30 PM &middot; The Dining Room<br>24 seats, 9 left</div>
   <p class="l">One long table, set for the season. Three courses from the kitchen, served family style, with wine poured alongside. Come as you are, and sit next to someone new.</p>
   <div class="btns"><a class="btn" href="rsvp.html">RSVP</a><a class="btn q" href="connect.html">Save to my calendar</a></div>
 </div>
-<p class="fine">RSVPs close Wednesday, January 13. Saving is not an RSVP: it keeps the date in your calendar, and follows it if anything changes.</p>
+<p class="fine">RSVPs close <span class="nb">Wednesday, January 13</span>. Saving is not an RSVP: it keeps the date in your calendar, and follows it if anything changes.</p>
 <div class="wrap"><section>
   <div class="lead"><div class="orn"><i></i></div><span class="caps">Also coming up</span></div>
   <div class="week">{also}</div>
@@ -513,7 +518,7 @@ def rsvp():
 {head("rsvp.html", False)}
 <div class="pagehead"><div class="orn"><i></i></div><span class="caps">RSVP</span>
   <h1 class="cut">A Winter Table</h1>
-  <div class="facts">Friday, January 15 &middot; 6:30 PM<br>The Dining Room</div></div>
+  <div class="facts"><span class="nb">Friday, January 15</span><br>6:30 PM &middot; The Dining Room</div></div>
 <div class="wrap"><form class="sheet slab" style="--p:-120px -520px" action="my.html">
   <span class="caps">Who is coming</span>
   <div class="seg"><span>Just myself</span><span class="on">Myself and one guest</span><span>Myself and two</span></div>
@@ -529,7 +534,7 @@ def rsvp():
 def connect():
     return f"""
 {head("my.html", False)}
-<div class="pagehead"><div class="orn"><i></i></div><span class="caps">A Winter Table &middot; Friday, January 15</span>
+<div class="pagehead"><div class="orn"><i></i></div><span class="caps">A Winter Table<br><span class="nb">Friday, January 15</span></span>
   <h1 class="cut">Save to my calendar</h1>
   <p>Connect your calendar once. After that, saving is one tap.</p></div>
 <div class="wrap"><div class="sheet slab" style="--p:-380px -260px">
@@ -597,7 +602,7 @@ def notices():
     n = "notices.html"
     today = (row("Tue", 19, "Parking ramp closed for cleaning", "7:00 AM to noon", "Use the Fremont Street entrance.", href=n)
              + row("Tue", 19, "Fire and life safety testing", "10:00 AM to 1:00 PM", "Alarms and strobes, floor by floor.",
-                   "New date", "Unit 61B &middot; 11:30 AM to 12:15 PM", href="notice.html"))
+                   "New date", 'Unit 61B &middot; <span class="nb">11:30 AM to 12:15 PM</span>', href="notice.html"))
     tonight = row("Wed", 20, "Elevator fire service testing", "3:00 to 5:00 AM",
                   "Both elevators rest. The service elevator runs: press its call button on your floor.", href=n)
     later = (row("Mon", 25, "Exterior inspection", "January 25 to 27", "East side Monday, south Tuesday, west Wednesday. Close your blinds for privacy.",
@@ -610,7 +615,7 @@ def notices():
   <h1 class="cut">Notices</h1></div>
 <div class="wrap">
   <div class="notice urgent flat"><span class="caps">{URGENT[0]}</span><h2>{URGENT[1]}</h2><p>{URGENT[2]}</p>{UPDATE}<span class="since">{URGENT[3]}</span></div>
-  <div class="sec"><div class="orn"><i></i></div><span class="caps">Today, Tuesday, January 19</span></div>
+  <div class="sec"><div class="orn"><i></i></div><span class="caps">Today<br><span class="nb">Tuesday, January 19</span></span></div>
   <div class="week">{today}</div>
   <div class="sec"><div class="orn"><i></i></div><span class="caps">Tonight</span></div>
   <div class="week">{tonight}</div>
@@ -631,7 +636,7 @@ def notice_page():
         ("Every floor&rsquo;s hour", FLOORS),
         ("Coming into your home", "The testers need a moment in every home. Someone from our team unlocks your door before your "
                                   "floor&rsquo;s hour, stays with the testers throughout, and locks up after. Your keys never leave our hands."),
-        ("The full letter", '<a href="#">Fire and life safety testing, January 19</a>, one page.'))
+        ("The full letter", '<a href="#">Fire and life safety testing, <span class="nb">January 19</span></a>, one page.'))
     out = "".join(f'<details style="--p:{BLEND_POS[i + 1]}"><summary class="cut">{t}</summary><p>{b}</p></details>' for i, (t, b) in enumerate(folds))
     quiet = row("Tue", 19, "Coffee at The Residents&rsquo; Club", "10:00 AM to 12:15 PM", "Drip coffee and light bites, away from the noise.")
     return f"""
@@ -639,7 +644,7 @@ def notice_page():
 {head("notices.html", False)}
 <div class="pagehead"><div class="orn"><i></i></div><span class="caps">From the building</span>
   <h1 class="cut">Fire and life safety testing</h1>
-  <div class="facts">Tuesday, January 19 &middot; 10:00 AM to 1:00 PM</div>
+  <div class="facts"><span class="nb">Tuesday, January 19</span><br><span class="nb">10:00 AM to 1:00 PM</span></div>
   <span class="tag">New date &middot; it was January 6</span>
   <p>The yearly test of the alarms, strobes and fire doors, floor by floor from the top down.</p></div>
 <div class="wrap">
@@ -655,7 +660,7 @@ def notice_page():
 <div class="folds" style="margin-top:30px">{out}</div>
 <div class="trail"><div class="orn"><i></i></div><span class="caps">What has changed</span>
   <p><b>January 14</b>Each floor&rsquo;s hour is in.</p>
-  <p><b>January 8</b>New date: Tuesday, January 19.</p></div>
+  <p><b>January 8</b>New date: <span class="nb">Tuesday, January 19</span>.</p></div>
 <p class="fine">Graham, for The 181 Fremont Residences Team</p>
 {foot(True)}
 """
