@@ -26,6 +26,19 @@ was never started. His rulings for 2.0, drawn here:
   name or as "The 181 Fremont Residences Team", their choice on the form.
 Sample names throughout; nobody here is a real person.
 
+Spaces, services and the directory. Leo, Dec 23: the next addition is an
+elegant way to request spaces and services, and a directory of approved
+businesses with a certificate of insurance on file. Three more screens:
+  admin/requests.html   what residents have asked for, and who each waits on
+  admin/request.html    one request: the day in the building, who is coming
+                        in to help, what is still owed, and the answer
+  admin/directory.html  the businesses and their certificates
+The directory looks after itself, so it never rests on one person: a
+listing steps back from residents the day its certificate runs out and
+returns the day the new one is added. Requests take the place of typing a
+reservation into 181 Spaces by hand, though that stays possible. Every
+business named is invented. Not ruled yet, drawn as a proposal.
+
 Notices, ruled Dec 23: any leader may post one, so it has its own short form
 and its own page. A notice is planned or urgent, may come down on its own,
 and one at a time may be featured on the home screen (an urgent one takes
@@ -66,7 +79,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "admin")
 
 NAV = [("Dashboard", "#"), ("Events", "events.html"), ("Calendar", "#"), ("Notices", "notices.html"),
-       ("Residents", "#"), ("Services", "#"), ("Operations", "#"), ("Developer", "#"), ("Settings", "staff.html")]
+       ("Residents", "#"), ("Services", "requests.html"), ("Operations", "#"), ("Developer", "#"), ("Settings", "staff.html")]
 
 CSS = r"""
 *{box-sizing:border-box}
@@ -224,6 +237,15 @@ textarea.in.short{min-height:84px;border-radius:6px}
 .today li span{flex:none;color:var(--mute);font-size:12.5px}
 .today li.me{font-weight:600}
 .note{padding:0 18px 16px;font-size:12.5px;color:var(--mute)}
+/* services: requests and the directory */
+.seg a{display:inline-flex;align-items:center;min-height:38px;padding:0 13px;border-right:1px solid var(--line-2);color:#3b4656}
+.seg a:last-child{border-right:0}
+.seg a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+td.t b{font-weight:600}
+/* a closed note takes no room, so it cannot widen a narrow screen */
+details.i:not([open]) p{display:none}
+.cols > *{min-width:0}
+
 /* a notice that is up */
 .log{list-style:none;margin:0;padding:0 18px 12px}
 .log li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
@@ -262,7 +284,7 @@ textarea.in.short{min-height:84px;border-radius:6px}
 
 def shell(title, here, bar, body, who="Elena"):
     nav = "".join(
-        f'<a href="{h}"{" class=\"on\"" if t == here else ""}>{t}{"<em>new</em>" if t == "Notices" else ""}</a>'
+        f'<a href="{h}"{" class=\"on\"" if t == here else ""}>{t}{"<em>new</em>" if t in ("Notices", "Services") else ""}</a>'
         for t, h in NAV)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -275,7 +297,7 @@ def shell(title, here, bar, body, who="Elena"):
 <style>{CSS}</style>
 </head>
 <body>
-<div class="mock"><span>Mockup &middot; staff side &middot; sample content</span><a href="notices.html">Notices</a><a href="notice.html">Notice form</a><a href="notice-up.html">A notice, up</a><a href="events.html">Events</a><a href="event.html">Event editor</a><a href="staff.html">Staff</a><a href="../index.html">All screens</a></div>
+<div class="mock"><span>Mockup &middot; staff side &middot; sample content</span><a href="notices.html">Notices</a><a href="notice.html">Notice form</a><a href="notice-up.html">A notice, up</a><a href="events.html">Events</a><a href="event.html">Event editor</a><a href="staff.html">Staff</a><a href="requests.html">Requests</a><a href="request.html">A request</a><a href="directory.html">Directory</a><a href="../index.html">All screens</a></div>
 <div class="app">
 <aside class="side">
   <div class="brand"><b>181 Fremont</b><span>Resident Experiences</span></div>
@@ -396,6 +418,150 @@ def event():
 </div>
 """
     return shell("A Winter Table", "Events", bar, body)
+
+
+# ------------------------------------------------------------------ services: requests and the directory
+def serv_seg(on):
+    tabs = (("Requests", "requests.html"), ("The directory", "directory.html"), ("Black Book", "#"))
+    return '<div class="seg">' + "".join(f'<a href="{h}"{" class=\"on\"" if t == on else ""}>{t}</a>' for t, h in tabs) + '</div>'
+
+
+def requests():
+    # day, hours, what, who, waits on, small, chip, state, action, link
+    rows = [
+        ("Thu, Jan 21", "9:00 to 11:00 AM", "Loading dock", "Unit 62B, a furniture delivery", "Us", "an answer", "draft", "New", "Confirm", "#"),
+        ("Fri, Jan 22", "10:00 AM to noon", "Board Room", "Unit 58A, 4 people", "Us", "an answer", "draft", "New", "Confirm", "#"),
+        ("Sat, Feb 13", "6:00 to 10:00 PM", "Dining Room and South Lounge Bar", "Unit 61B, 12 guests, 2 coming in to help", "Us", "an answer", "draft", "New", "Open", "request.html"),
+        ("Sun, Jan 24", "6:00 to 9:00 PM", "Dining Room", "Unit 66A, 8 guests, 1 coming in to help", "A business", "certificate, asked Jan 15", "soon", "Held", "Open", "request.html"),
+        ("Sat, Jan 30", "5:00 to 9:00 PM", "Dining Room", "Unit 60D, 10 guests", "The resident", "agreement and checks, by Jan 23", "soon", "Held", "Open", "request.html"),
+        ("Wed, Jan 20", "2:00 to 5:00 PM", "Board Room", "Unit 57C, 6 people", "Nobody", "", "live", "Confirmed", "Open", "request.html"),
+    ]
+    trs = "".join(
+        f'<tr><td class="t n">{day}<small>{hrs}</small></td><td class="t"><a href="{href}">{what}</a><small>{who}</small></td>'
+        f'<td class="t">{"<b>Us</b>" if waits == "Us" else waits}{"<small>" + small + "</small>" if small else ""}</td>'
+        f'<td><span class="chip {cls}">{state}</span></td>'
+        f'<td style="text-align:right"><a class="b sm{" pri" if act == "Confirm" else ""}" href="{href}">{act}</a></td></tr>'
+        for day, hrs, what, who, waits, small, cls, state, act, href in rows)
+    bar = '<span class="crumb">Services / <b>Requests</b></span><span class="grow"></span><a class="b quiet" href="../blend/spaces.html">View the spaces page</a>'
+    body = f"""
+<div class="h"><h1>Requests</h1>{i("What residents ask for: a room, a private occasion, or a service. A request holds nothing until one of us answers it. Once it is confirmed, every resident sees the room and its hours as spoken for, and nothing else about it.")}
+  <span class="grow"></span>{serv_seg("Requests")}<a class="b pri" href="#">Add one by hand</a></div>
+<div class="state"><span><span class="chip draft">3 wait on us</span></span>
+  <span><span class="chip soon">2 wait on someone else</span>{i("Nothing for you to do. They are listed so you can answer when a resident asks where things stand.")}</span></div>
+<div class="tabs"><a class="on" href="#">Open <span>6</span></a><a href="#">Past</a><a href="#">Declined or let go</a></div>
+<div class="tablewrap"><table>
+<thead><tr><th>When</th><th>Request</th><th>Waits on</th><th>Status</th><th></th></tr></thead>
+<tbody>{trs}</tbody></table></div>
+"""
+    return shell("Requests", "Services", bar, body, who="Priya")
+
+
+def request_one():
+    bar = ('<span class="crumb">Services / Requests / <b>Unit 61B, Sat, Feb 13</b></span><span class="chip draft">New</span>'
+           '<span class="grow"></span><a class="b quiet" href="#">Decline</a><a class="b" href="#">Ask a question</a><a class="b pri" href="#">Hold the date</a>')
+    body = f"""
+<div class="cols">
+<div>
+<input class="title" value="Dining Room and South Lounge Bar" aria-label="The rooms" readonly>
+<div class="card"><h2>The request <span>received Jan 19, 4:12 PM</span></h2>
+  <ul class="today">
+    <li>Saturday, February 13<span>6:00 PM to 10:00 PM</span></li>
+    <li>Unit 61B<span>12 guests</span></li>
+    <li>Asked for<span>An attendant</span></li>
+  </ul>
+  <div class="note">&ldquo;A birthday dinner. We would like the doors to the terrace open if the evening is mild.&rdquo;</div></div>
+<div class="card"><h2>That day in the building {i("Read from the calendar, the notices and the other requests, so a clash shows before you answer.")}</h2>
+  <ul class="check">
+    <li class="ok">The Dining Room is free all day</li>
+    <li class="ok">The South Lounge Bar is free all day</li>
+    <li class="ok">Nothing on the calendar at The Residents&rsquo; Club</li>
+    <li class="ok">No notice touches the elevators or the dock</li>
+  </ul></div>
+<div class="card"><h2>Coming in to help {i("A business already in the directory is cleared by itself. A new one clears the moment its certificate is added there.")}</h2>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Business</th><th>Kind</th><th>Certificate</th><th></th></tr></thead>
+    <tbody>
+      <tr><td class="t"><a href="directory.html">Alder &amp; Rye Kitchen</a></td><td>Private chef</td><td>On file through Aug 31, 2027</td><td style="text-align:right"><span class="chip live">Cleared</span></td></tr>
+      <tr><td class="t"><a href="directory.html">Fogline Bar Service</a></td><td>Bartenders</td><td>None on file</td><td style="text-align:right"><a class="b sm" href="#">Write to them</a></td></tr>
+    </tbody></table></div></div>
+<div class="card"><h2>Before the day <span>everything in by Sat, Feb 6</span></h2>
+  <ul class="check">
+    <li>Agreement, signed</li>
+    <li>Deposit check, $1,500</li>
+    <li>Cleaning fee check, $350</li>
+    <li class="no">Certificates: 1 of 2</li>
+    <li>Vehicle details, for the dock</li>
+    <li>Guest list, by Fri, Feb 12</li>
+  </ul></div>
+</div>
+<aside class="rail">
+  <div class="card"><h2>Your answer</h2>
+    <div class="say"><label class="lab" for="w">A word to the resident, optional</label>
+      <textarea class="in short" id="w" autocapitalize="sentences" placeholder="The terrace doors are yours, weather allowing."></textarea>
+      <a class="b pri" href="#">Hold the date</a><a class="b" href="#">Copy the words for an email</a></div>
+    <div class="note" style="padding-top:8px">Holding keeps the rooms for seven days while the paperwork comes in.</div></div>
+  <div class="card"><h2>What the resident sees</h2>
+    <div class="pvd"><small>Waiting on you</small><b>The agreement and two checks</b><p>By Saturday, February 6</p></div></div>
+  <div class="card"><h2>What the neighbors see</h2>
+    <ul class="today"><li>Dining Room and South Lounge Bar<span>Spoken for</span></li><li>Sat, Feb 13<span>6:00 to 10:00 PM</span></li></ul>
+    <div class="note">Never the unit, the occasion or the guests.</div></div>
+  <div class="card"><h2>On the day {i("The guest page works as it does today: the lobby welcomes from that list, and the address goes to the resident to pass along.")}</h2>
+    <div class="opts"><div class="opt"><span class="sw on"></span><span class="name">A page where guests give their names</span></div></div></div>
+</aside>
+</div>
+"""
+    return shell("A request", "Services", bar, body, who="Priya")
+
+
+def directory():
+    # business, contact, kind, certificate runs out, small, the three checks, chip, state, action
+    rows = [
+        ("Marlowe Strings", "(415) 555-0171", "Music", "Jan 12, 2027", "a week ago", "3 of 3", "urgent", "Stepped back", "Ask for the renewal"),
+        ("Kestrel Strength", "(415) 555-0163", "Personal trainer", "Feb 9, 2027", "in 21 days", "3 of 3", "draft", "Listed", "Ask for the renewal"),
+        ("Fogline Bar Service", "(415) 555-0155", "Bartenders", "None on file", "asked Jan 19", "", "draft", "Waiting", "Add the certificate"),
+        ("Halcyon Rentals", "(415) 555-0190", "Rentals", "Nov 15, 2027", "", "2 of 3", "draft", "Not cleared", "Open"),
+        ("Juniper Lane Catering", "(415) 555-0117", "Caterer", "Apr 30, 2027", "", "3 of 3", "live", "Listed", "Open"),
+        ("Tidewater Florals", "(415) 555-0128", "Florist", "Jun 30, 2027", "", "3 of 3", "live", "Listed", "Open"),
+        ("Alder &amp; Rye Kitchen", "(415) 555-0142", "Private chef", "Aug 31, 2027", "", "3 of 3", "live", "Listed", "Open"),
+    ]
+    trs = "".join(
+        f'<tr><td class="t"><a href="#">{name}</a><small>{tel}</small></td><td>{kind}</td>'
+        f'<td class="t n">{out}{"<small>" + small + "</small>" if small else ""}</td>'
+        f'<td class="n">{checks or "<span style=\"color:var(--mute)\">Not yet</span>"}</td>'
+        f'<td><span class="chip {cls}">{state}</span></td>'
+        f'<td style="text-align:right"><a class="b sm" href="#">{act}</a></td></tr>'
+        for name, tel, kind, out, small, checks, cls, state, act in rows)
+    bar = '<span class="crumb">Services / <b>The directory</b></span><span class="grow"></span><a class="b quiet" href="../blend/directory.html">View it as a resident</a>'
+    body = f"""
+<div class="h"><h1>The directory</h1>{i("Businesses cleared to work in the building, each with a certificate of insurance on file. Residents see the ones marked Listed. The list looks after itself: a listing steps back the day its certificate runs out, and returns the day the new one is added.")}
+  <span class="grow"></span>{serv_seg("The directory")}</div>
+<div class="state"><span><span class="chip live">4 listed</span></span>
+  <span><span class="chip draft">1 runs out within 30 days</span>{i("It shows here and on the Dashboard thirty days ahead, so the renewal is asked for in good time.")}</span>
+  <span><span class="chip urgent">1 stepped back</span>{i("Its certificate has run out. Residents no longer see it, and it cannot be chosen for a request, until the new certificate is added.")}</span></div>
+<div class="tablewrap" style="border-top:1px solid var(--line);border-radius:8px"><table>
+  <thead><tr><th>Business</th><th>Kind</th><th>Certificate runs out</th><th>The three checks {i("The endorsement form numbers appear. All six additional insureds are named. The policy is written as primary. The same three as on the requirements page.")}</th><th>Residents see it</th><th></th></tr></thead>
+  <tbody>{trs}</tbody></table></div>
+<div class="two">
+  <div class="card"><h2>Add a business</h2><div class="f">
+    <div class="c6"><label class="lab" for="bn">Name</label><input class="in" id="bn" autocapitalize="words" placeholder="As residents will read it"></div>
+    <div class="c6"><label class="lab" for="bk">Kind</label><select class="in" id="bk"><option>Private chef</option><option>Caterer</option><option>Bartenders</option><option>Personal trainer</option><option>Florist</option><option>Music</option><option>Photography</option><option>Rentals</option></select></div>
+    <div class="c6"><label class="lab" for="be">Email</label><input class="in" id="be" type="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@business.com"></div>
+    <div class="c6"><label class="lab" for="bp">Telephone</label><input class="in" id="bp" type="tel" inputmode="tel" placeholder="(415) 555-0100"></div>
+    <div class="c12"><label class="lab" for="bl">One line for residents</label><input class="in" id="bl" autocapitalize="sentences" placeholder="What they do, in a sentence"></div>
+    <div class="c6"><label class="lab">The certificate {i("The PDF their broker sent. It is kept on our own site, with who added it and when.")}</label><a class="b" href="#">Choose the PDF</a></div>
+    <div class="c6"><label class="lab" for="bd">It runs out on</label><input class="in" id="bd" type="date"></div>
+    <div class="c12"><div class="opts" style="padding:0">
+      <div class="opt"><span class="sw"></span><span class="name">The endorsement form numbers appear</span></div>
+      <div class="opt"><span class="sw"></span><span class="name">All six additional insureds are named</span></div>
+      <div class="opt"><span class="sw"></span><span class="name">The policy is written as primary</span></div></div></div>
+    <div class="c12"><button class="b pri">Add to the directory</button></div>
+  </div></div>
+  <div class="card"><h2>Kestrel Strength, as residents see it</h2>
+    <div class="pv"><div><small>Personal trainer</small><b>Kestrel Strength</b><em>Insurance on file through<br>February 2027</em></div></div>
+    <div class="note">On Feb 9 this listing steps back by itself unless the renewal is in.</div></div>
+</div>
+"""
+    return shell("The directory", "Services", bar, body, who="Priya")
 
 
 def staff():
@@ -585,7 +751,8 @@ def notice_up():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("events.html", events), ("event.html", event), ("notices.html", notices), ("notice.html", notice), ("notice-up.html", notice_up), ("staff.html", staff)):
+    for name, fn in (("events.html", events), ("event.html", event), ("notices.html", notices), ("notice.html", notice), ("notice-up.html", notice_up), ("staff.html", staff),
+                     ("requests.html", requests), ("request.html", request_one), ("directory.html", directory)):
         with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(fn())
-    print("built 6 staff screens")
+    print("built 9 staff screens")

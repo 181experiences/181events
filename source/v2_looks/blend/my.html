@@ -267,13 +267,29 @@ html{background:#14110e}
 .or::after{transform:scaleX(-1)}
 .sheet details{margin-top:10px;background:none;box-shadow:none}
 .proposal{max-width:560px;margin:22px auto 0;padding:0 22px;text-align:center;font-size:14px;color:var(--soft)}
+
+/* spaces, a request, services, the directory */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sheet .ok{margin:-12px 0 22px;font-size:14.5px;font-weight:600;color:var(--bronze)}
+.pick{margin:0 0 8px;padding:12px 14px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1.5px rgba(138,104,56,.45)}
+.pick b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:20px;line-height:1.2}
+.pick span{display:block;margin-top:2px;font-size:14.5px;color:var(--soft)}
+.adds,.biz .links{display:flex;flex-wrap:wrap;gap:0 24px}
+.adds{margin:4px 0 16px}
+.adds a,.biz .links a{display:inline-flex;align-items:center;min-height:44px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--bronze);text-underline-offset:4px;white-space:nowrap}
+.seg.c{justify-content:center;max-width:620px;margin:22px auto 0;padding:0 22px}
+.biz{padding:20px 20px 10px}
+.biz h3{font-size:23px;line-height:1.2;margin:5px 0 4px}
+.biz p{margin:0;font-size:16.5px;color:#3d362d}
+.biz .on{margin-top:8px;font-size:14.5px;font-weight:600;color:var(--bronze)}
+.biz .links{margin-top:2px}
 </style>
 </head>
 <body class="">
 <div class="mock"><span>Mockup &middot; sample content</span><a href="notes.html">Next: Neighbor Notes</a><a href="../index.html">All screens</a></div>
 
 <a class="alert" href="notices.html"><b>Elevator K is out of service.</b> Elevator L is running.</a>
-<header class="top band"><a class="wm" href="index.html">181 FREMONT</a><details class="menu"><summary>Menu</summary><nav><a href="index.html">Home</a><a href="calendar.html">Calendar</a><a href="my.html" class="here">My calendar</a><a href="notes.html">Neighbor Notes</a><a href="notices.html">From the building</a><a href="hosting.html">Hosting</a><a href="signin.html">Sign in</a></nav></details></header>
+<header class="top band"><a class="wm" href="index.html">181 FREMONT</a><details class="menu"><summary>Menu</summary><nav><a href="index.html">Home</a><a href="calendar.html">Calendar</a><a href="my.html" class="here">My calendar</a><a href="notes.html">Neighbor Notes</a><a href="notices.html">From the building</a><a href="spaces.html">Spaces</a><a href="services.html">Services</a><a href="directory.html">The directory</a><a href="signin.html">Sign in</a></nav></details></header>
 <div class="pagehead"><div class="orn"><i></i></div><span class="caps">Unit 61B</span>
   <h1 class="cut">My calendar</h1></div>
 <div class="wrap"><div class="week" style="margin-top:22px"><a href="event.html"><div class="d cut"><b>7</b><span>Thu</span></div><div><h3 class="cut">Happy Hour</h3><p><span class="when">5:30 PM</span> &middot; The Residents&rsquo; Club<br><span class="state">Going</span></p></div></a><a href="event.html"><div class="d cut"><b>12</b><span>Tue</span></div><div><h3 class="cut">Book Club</h3><p><span class="when">4:30 PM</span> &middot; The Residents&rsquo; Club<br><span class="state">Saved &middot; no RSVP</span></p></div></a><a href="event.html"><div class="d cut"><b>15</b><span>Fri</span></div><div><h3 class="cut">A Winter Table</h3><p><span class="when">6:30 PM</span> &middot; The Dining Room<br><span class="state">Confirmed &middot; 2 seats</span></p></div></a><a href="event.html"><div class="d cut"><b>21</b><span>Thu</span></div><div><h3 class="cut">An Evening of Sake</h3><p><span class="when">6:00 PM</span> &middot; The Residents&rsquo; Club<br><span class="state c">Cancelled &middot; it has left your calendar</span></p></div></a><a href="event.html"><div class="d cut"><b>23</b><span>Sat</span></div><div><h3 class="cut">The Dumpling Table</h3><p><span class="when">3:00 PM</span> &middot; The Residents&rsquo; Club<br><span class="state w">Waitlist &middot; second in line</span></p></div></a></div></div>

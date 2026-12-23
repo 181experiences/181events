@@ -267,12 +267,28 @@ html{background:#14110e}
 .or::after{transform:scaleX(-1)}
 .sheet details{margin-top:10px;background:none;box-shadow:none}
 .proposal{max-width:560px;margin:22px auto 0;padding:0 22px;text-align:center;font-size:14px;color:var(--soft)}
+
+/* spaces, a request, services, the directory */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sheet .ok{margin:-12px 0 22px;font-size:14.5px;font-weight:600;color:var(--bronze)}
+.pick{margin:0 0 8px;padding:12px 14px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1.5px rgba(138,104,56,.45)}
+.pick b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:20px;line-height:1.2}
+.pick span{display:block;margin-top:2px;font-size:14.5px;color:var(--soft)}
+.adds,.biz .links{display:flex;flex-wrap:wrap;gap:0 24px}
+.adds{margin:4px 0 16px}
+.adds a,.biz .links a{display:inline-flex;align-items:center;min-height:44px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--bronze);text-underline-offset:4px;white-space:nowrap}
+.seg.c{justify-content:center;max-width:620px;margin:22px auto 0;padding:0 22px}
+.biz{padding:20px 20px 10px}
+.biz h3{font-size:23px;line-height:1.2;margin:5px 0 4px}
+.biz p{margin:0;font-size:16.5px;color:#3d362d}
+.biz .on{margin-top:8px;font-size:14.5px;font-weight:600;color:var(--bronze)}
+.biz .links{margin-top:2px}
 </style>
 </head>
 <body class="">
 <div class="mock"><span>Mockup &middot; sample content</span><a href="hosting.html">Next: Hosting</a><a href="../index.html">All screens</a></div>
 
-<header class="top band"><a class="wm" href="index.html">181 FREMONT</a><details class="menu"><summary>Menu</summary><nav><a href="index.html">Home</a><a href="calendar.html">Calendar</a><a href="my.html">My calendar</a><a href="notes.html" class="here">Neighbor Notes</a><a href="notices.html">From the building</a><a href="hosting.html">Hosting</a><a href="signin.html">Sign in</a></nav></details></header>
+<header class="top band"><a class="wm" href="index.html">181 FREMONT</a><details class="menu"><summary>Menu</summary><nav><a href="index.html">Home</a><a href="calendar.html">Calendar</a><a href="my.html">My calendar</a><a href="notes.html" class="here">Neighbor Notes</a><a href="notices.html">From the building</a><a href="spaces.html">Spaces</a><a href="services.html">Services</a><a href="directory.html">The directory</a><a href="signin.html">Sign in</a></nav></details></header>
 <div class="pagehead"><div class="orn"><i></i></div><span class="caps">Neighbor Notes</span>
   <h1 class="cut">A note to your neighbors</h1>
   <p>Going to something and wondering who else is? Pin a note and see the hands go up.</p></div>

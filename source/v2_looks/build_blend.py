@@ -81,6 +81,11 @@ SCREENS = [
     ("my.html", "My calendar", "Going, saved, and cancelled. Your phone's calendar follows it.", "res"),
     ("notes.html", "Neighbor Notes", "The board, with hands up.", "res"),
     ("hosting.html", "Hosting", "An information page, drawn the welcoming way.", "res"),
+    ("spaces.html", "Spaces", "Every room, and the hours already spoken for.", "ask"),
+    ("reserve.html", "Reserve a room", "One short form. The Board Room needs only its first three lines.", "ask"),
+    ("request.html", "A request, followed", "What is held, what waits on you, and who is cleared to come up.", "ask"),
+    ("services.html", "Services", "What the team can arrange, and one place to ask.", "ask"),
+    ("directory.html", "The directory", "Businesses with insurance on file. A lapsed one steps back by itself.", "ask"),
     ("card.html", "1. The card", "Point the camera at the square, and the phone is signed in.", "in"),
     ("signin.html", "The sign-in page", "For a phone with no card to hand: the code, typed once.", "in"),
     ("remember.html", "2. Remember this phone", "Offered once, right after the first sign-in.", "in"),
@@ -88,7 +93,8 @@ SCREENS = [
 ]
 MENU = [("index.html", "Home"), ("calendar.html", "Calendar"), ("my.html", "My calendar"),
         ("notes.html", "Neighbor Notes"), ("notices.html", "From the building"),
-        ("hosting.html", "Hosting"), ("signin.html", "Sign in")]
+        ("spaces.html", "Spaces"), ("services.html", "Services"), ("directory.html", "The directory"),
+        ("signin.html", "Sign in")]
 
 MORE_CSS = r"""
 /* the header: over the picture where there is one, a band of dark marble where there is not */
@@ -238,6 +244,22 @@ html{background:#14110e}
 .or::after{transform:scaleX(-1)}
 .sheet details{margin-top:10px;background:none;box-shadow:none}
 .proposal{max-width:560px;margin:22px auto 0;padding:0 22px;text-align:center;font-size:14px;color:var(--soft)}
+
+/* spaces, a request, services, the directory */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sheet .ok{margin:-12px 0 22px;font-size:14.5px;font-weight:600;color:var(--bronze)}
+.pick{margin:0 0 8px;padding:12px 14px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1.5px rgba(138,104,56,.45)}
+.pick b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:20px;line-height:1.2}
+.pick span{display:block;margin-top:2px;font-size:14.5px;color:var(--soft)}
+.adds,.biz .links{display:flex;flex-wrap:wrap;gap:0 24px}
+.adds{margin:4px 0 16px}
+.adds a,.biz .links a{display:inline-flex;align-items:center;min-height:44px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--bronze);text-underline-offset:4px;white-space:nowrap}
+.seg.c{justify-content:center;max-width:620px;margin:22px auto 0;padding:0 22px}
+.biz{padding:20px 20px 10px}
+.biz h3{font-size:23px;line-height:1.2;margin:5px 0 4px}
+.biz p{margin:0;font-size:16.5px;color:#3d362d}
+.biz .on{margin-top:8px;font-size:14.5px;font-weight:600;color:var(--bronze)}
+.biz .links{margin-top:2px}
 """
 
 STRIP_CSS = """
@@ -314,9 +336,11 @@ FLOORS = ("Units 70 to 67 from 10:00 to 10:45 AM. Units 66 to 62 from 10:45 to 1
 
 
 def doors_html():
-    link = {"club": "calendar.html", "hosting": "hosting.html", "notes": "notes.html", "building": "notices.html"}
+    link = {"club": "calendar.html", "hosting": "spaces.html", "notes": "notes.html", "building": "notices.html"}
     out = ""
     for i, (k, t, s, img, op) in enumerate(DOORS):
+        if k == "hosting":      # Leo, Dec 23: hosting grows into spaces, services and the directory
+            t, s = "Spaces and services", "Reserve a room, ask for a service, or find someone in the directory."
         href = link.get(k, "#")
         if i < 2:
             out += (f'<a class="door pic" href="{href}"><img src="../img/{img}.jpg" alt="" style="object-position:{op}">'
@@ -670,7 +694,7 @@ def notice_page():
 def hosting():
     folds = "".join(f'<details style="--p:{BLEND_POS[i]}"><summary class="cut">{t}</summary><p>{b}</p></details>' for i, (t, b) in enumerate(FOLDS))
     return f"""
-{head("hosting.html", True)}
+{head("spaces.html", True)}
 <div class="hero"><img src="../img/bar.jpg" alt="" style="object-position:50% 58%"></div>
 <div class="intro">
   <div class="orn"><i></i></div>
@@ -687,6 +711,177 @@ def hosting():
   <div class="orn"><i></i></div><h2 class="cut">Good to know</h2>
 </div>
 <div class="folds">{folds}</div>
+{foot(True)}
+"""
+
+
+# ------------------------------------------------------------------ spaces, services, the directory
+# Leo, Dec 23: "the next natural addition": an elegant way to request spaces (Board Room, Dining
+# Room, South Lounge Bar, East Lounge) and services, and a directory of approved businesses with a
+# certificate of insurance on file (chefs, trainers and so on). Drawn from what the live site
+# already holds: the hosting page's terms and fees, and /spaces, which shows the room and the
+# hours and never whose evening it is. Every business named here is invented.
+ROOMS = [
+    ("dining", "The Dining Room", "A long table, set for twelve.", "50% 70%"),
+    ("bar", "The South Lounge Bar", "The marble bar, and the terrace beyond its doors.", "50% 60%"),
+    ("lounge", "The East Lounge", "Sofas by the stone wall, for a quiet gathering.", "82% 50%"),
+]
+BUSINESSES = [
+    ("Private chef", "Alder &amp; Rye Kitchen", "Seated dinners for up to twenty, cooked here.", "August 2027", "(415) 555-0142"),
+    ("Caterer", "Juniper Lane Catering", "Receptions and buffets, with their own staff.", "April 2027", "(415) 555-0117"),
+    ("Personal trainer", "Kestrel Strength", "One to one sessions, mornings and evenings.", "February 2027", "(415) 555-0163"),
+    ("Florist", "Tidewater Florals", "Table flowers, delivered and set the same day.", "June 2027", "(415) 555-0128"),
+]
+
+
+def slab_door(i, href, t, s):
+    return f'<a class="door slab" href="{href}" style="--p:{BLEND_POS[i]}"><div class="t"><h3 class="cut">{t}</h3><p>{s}</p></div></a>'
+
+
+def spaces():
+    pics = "".join(
+        f'<a class="door pic" href="reserve.html"><img src="../img/{k}.jpg" alt="" style="object-position:{op}">'
+        f'<div class="t"><h3>{t}</h3><p>{s}</p></div></a>' for k, t, s, op in ROOMS)
+    rooms = pics + slab_door(2, "reserve.html", "The Board Room", "For a meeting or a call, with the door closed.") \
+        + slab_door(3, "hosting.html", "A private occasion", "The Dining Room and the bar together, for up to fifty guests.")
+    more = slab_door(4, "services.html", "Services", "An attendant, the loading dock, a later evening.") \
+        + slab_door(5, "directory.html", "The directory", "Chefs, trainers and others already cleared to work here.")
+    taken = "".join(
+        f'<a href="#"><div class="d cut"><b>{d}</b><span>{dow}</span></div><div><h3 class="cut">{room}</h3>'
+        f'<p><span class="when">{hrs}</span></p></div></a>'
+        for dow, d, room, hrs in (("Wed", 20, "The Board Room", "2:00 PM to 5:00 PM"), ("Sun", 24, "The Dining Room", "6:00 PM to 9:00 PM"),
+                                  ("Sat", 30, "The Dining Room", "5:00 PM to 9:00 PM")))
+    return f"""
+{head("spaces.html", False)}
+<div class="pagehead"><div class="orn"><i></i></div><span class="caps">The Residents&rsquo; Club</span>
+  <h1 class="cut">Reserve a space</h1>
+  <p>A room that is free is yours to walk into. Reserve one when you would like it kept for you.</p></div>
+<div class="wrap">
+<section style="padding-top:30px"><div class="doors">{rooms}</div></section>
+<section>
+  <div class="lead"><div class="orn"><i></i></div><span class="caps">Already spoken for</span></div>
+  <div class="week">{taken}</div>
+</section>
+</div>
+<p class="fine">Only the room and its hours are shown. Whose evening it is stays private.</p>
+<div class="wrap"><section>
+  <div class="lead"><div class="orn"><i></i></div><span class="caps">With the room</span></div>
+  <div class="doors">{more}</div>
+</section></div>
+{foot(True)}
+"""
+
+
+def reserve():
+    return f"""
+{head("spaces.html", False)}
+<div class="pagehead"><div class="orn"><i></i></div><span class="caps">Reserve a space</span>
+  <h1 class="cut">The Dining Room</h1>
+  <p>Tell us the day and the hours. We answer within one business day.</p></div>
+<div class="wrap"><form class="sheet slab" style="--p:-300px -180px" action="request.html">
+  <label class="caps" for="d">The day</label>
+  <input id="d" value="Saturday, February 13">
+  <p class="ok">Free all day, so far.</p>
+  <div class="pair"><div><label class="caps" for="a">From</label><input id="a" value="6:00 PM"></div>
+    <div><label class="caps" for="b">Until</label><input id="b" value="10:00 PM"></div></div>
+  <label class="caps" for="g">How many of you</label>
+  <input id="g" inputmode="numeric" value="12">
+  <span class="caps">The room</span>
+  <div class="seg"><span>The Dining Room</span><span class="on">With the South Lounge Bar</span></div>
+  <span class="caps">Is anyone coming in to help</span>
+  <div class="seg"><span>No, just us</span><span class="on">Yes</span></div>
+  <div class="pick"><b>Alder &amp; Rye Kitchen</b><span>Private chef &middot; cleared to come up</span></div>
+  <div class="pick"><b>Fogline Bar Service</b><span>New here &middot; we will write to them</span></div>
+  <div class="adds"><a href="directory.html">Add from the directory</a><a href="#">Add someone new</a></div>
+  <span class="caps">Anything we can arrange</span>
+  <div class="seg"><span class="on">An attendant</span><span>Music through the house system</span><span>Cleanup overnight</span></div>
+  <label class="caps" for="n">Anything else</label>
+  <textarea id="n" autocapitalize="sentences" placeholder="The occasion, in a few words"></textarea>
+  <a class="btn wide" href="request.html">Send my request</a>
+</form></div>
+<p class="fine">Signed in as Unit 61B. Nothing is held until we confirm.</p>
+{foot()}
+"""
+
+
+def request_page():
+    """A request, followed: what is held, what waits on the resident, and who is cleared to come up."""
+    folds = (
+        ("The day before", 'Your guest list, names only, by <span class="nb">Friday, February 12</span>, so the lobby can welcome each guest. <a href="#">Add the names</a>.'),
+        ("On the day", "Your chef and bartenders are welcome from 4:00 PM, with two hours after to pack down. "
+                       "There is a short walkthrough to sign before they arrive and once they have left."),
+        ("Change or cancel", 'Write to us, or <a href="#">let the date go</a>. The room opens to your neighbors the moment you do.'))
+    out = "".join(f'<details style="--p:{BLEND_POS[i + 2]}"><summary class="cut">{t}</summary><p>{b}</p></details>' for i, (t, b) in enumerate(folds))
+    return f"""
+{head("spaces.html", False)}
+<div class="pagehead"><div class="orn"><i></i></div><span class="caps">Your request</span>
+  <h1 class="cut">The Dining Room and South Lounge Bar</h1>
+  <div class="facts"><span class="nb">Saturday, February 13</span><br><span class="nb">6:00 PM to 10:00 PM</span><br>12 guests</div>
+  <span class="tag">Held for you</span></div>
+<div class="wrap">
+  <div class="notice flat"><span class="caps">Waiting on you</span><h2>The agreement and two checks</h2>
+    <p>By <span class="nb">Saturday, February 6</span>. The Concierge is glad to receive the checks.</p></div>
+</div>
+<div class="btns" style="margin-top:24px"><a class="btn" href="#">Read the agreement</a><a class="btn q" href="connect.html">Save to my calendar</a></div>
+<div class="wrap"><section>
+  <div class="lead"><div class="orn"><i></i></div><span class="caps">Coming in to help</span></div>
+  <div class="words"><h3 class="cut">Alder &amp; Rye Kitchen</h3><p>Private chef. Cleared to come up.</p></div>
+  <div class="words" style="margin-top:18px"><h3 class="cut">Fogline Bar Service</h3><p>New to the building. We have written to them for their insurance, so you do not have to.</p></div>
+</section></div>
+<div class="folds" style="margin-top:34px">{out}</div>
+<div class="trail"><div class="orn"><i></i></div><span class="caps">So far</span>
+  <p><b>January 20</b>Held for you by Priya.</p>
+  <p><b>January 19</b>Request received.</p></div>
+<p class="fine">Your neighbors see only that the rooms are spoken for.</p>
+{foot(True)}
+"""
+
+
+def services():
+    folds = (
+        ("An attendant", "Someone of ours on hand through your event. $51 an hour, four hours at least."),
+        ("The loading dock", "Held for a delivery, a mover, or a vendor&rsquo;s vehicle. Tell us the vehicle and the hour."),
+        ("A later evening", "The Residents&rsquo; Club past 10:00 PM. $250."),
+        ("Cleanup overnight", "The room reset by morning. $204."),
+        ("Music in the room", "Through the house system. Send a playlist ahead, and our team runs it for you."))
+    out = "".join(f'<details style="--p:{BLEND_POS[i]}"><summary class="cut">{t}</summary><p>{b}</p></details>' for i, (t, b) in enumerate(folds))
+    return f"""
+{head("services.html", False)}
+<div class="pagehead"><div class="orn"><i></i></div><span class="caps">Resident Experiences</span>
+  <h1 class="cut">Services</h1>
+  <p>Tell us what you need and when. You hear the cost before anything is set.</p></div>
+<div class="folds" style="margin-top:28px">{out}</div>
+<div class="wrap"><form class="sheet slab" style="--p:-460px -80px" action="#">
+  <label class="caps" for="w">What can we arrange</label>
+  <textarea id="w" autocapitalize="sentences" placeholder="The loading dock for a furniture delivery"></textarea>
+  <label class="caps" for="t">When</label>
+  <input id="t" value="Thursday, January 21">
+  <a class="btn wide" href="#">Send my request</a>
+</form></div>
+<p class="fine">Signed in as Unit 61B. We answer within one business day.</p>
+{foot(True)}
+"""
+
+
+def directory():
+    kinds = ("All", "Chefs and caterers", "Bartenders", "Trainers", "Florists", "Music", "Photography")
+    seg = "".join(f'<span{" class=\"on\"" if i == 0 else ""}>{k}</span>' for i, k in enumerate(kinds))
+    cards = "".join(
+        f'<div class="biz slab" style="--p:{BLEND_POS[(i + 1) % 6]}"><span class="caps">{kind}</span><h3 class="cut">{name}</h3><p>{line}</p>'
+        f'<div class="on">Insurance on file through <span class="nb">{thru}</span></div>'
+        f'<div class="links"><a href="#">{tel}</a><a href="#">Website</a></div></div>'
+        for i, (kind, name, line, thru, tel) in enumerate(BUSINESSES))
+    return f"""
+{head("directory.html", False)}
+<div class="pagehead"><div class="orn"><i></i></div><span class="caps">Resident Experiences</span>
+  <h1 class="cut">The directory</h1>
+  <p>Chefs, trainers and others who already work in the building. Their insurance is on file with us, so they come up without the paperwork.</p></div>
+<div class="seg c">{seg}</div>
+<div class="notes">{cards}</div>
+<div class="pocket"><div class="orn"><i></i></div><h2 class="cut">Someone not listed</h2>
+  <p>Introduce them, and we arrange the insurance with them directly. Once it is on file, they join this page.</p>
+  <a class="btn q" href="#">Introduce someone</a></div>
+<p class="fine">A listing means the insurance is in order. It is not a recommendation, and what you arrange with a business is between the two of you.</p>
 {foot(True)}
 """
 
@@ -821,6 +1016,13 @@ footer{{padding-top:44px;padding-bottom:60px;color:#6b6761;font-size:15px}}
 </header>
 <section><h2>For residents</h2>
   <div class="row">{phones("res")}</div></section>
+<section><h2>Spaces, services and the directory</h2>
+  <p>The next addition. One short request for any room, help chosen from a directory of businesses whose insurance
+  is already on file, and a staff side that shows what waits on whom. Every business named here is invented.</p>
+  <div class="row">{phones("ask")}</div>
+  {desk("requests.html", "the requests list")}
+  {desk("request.html", "a request, opened")}
+  {desk("directory.html", "the directory, staff side")}</section>
 <section><h2>Signing in</h2>
   <p>Three steps, all our own: no outside company, no tracking. The resident code stays as the way in when all else fails.</p>
   <div class="row">{phones("in")}</div></section>
@@ -851,7 +1053,9 @@ The Building and The Neighborhood are examples of where the site could grow, not
 BUILD = {"index.html": (home, "home"), "busy.html": (busy, "home"), "card.html": (card, ""),
          "remember.html": (remember, ""), "connect.html": (connect, ""), "welcome.html": (welcome, ""), "calendar.html": (cal, ""), "event.html": (event, "info"),
          "rsvp.html": (rsvp, ""), "my.html": (my, ""), "notes.html": (notes, ""),
-         "notices.html": (notices, ""), "notice.html": (notice_page, ""), "hosting.html": (hosting, "info"), "signin.html": (signin, "")}
+         "notices.html": (notices, ""), "notice.html": (notice_page, ""), "hosting.html": (hosting, "info"), "signin.html": (signin, ""),
+         "spaces.html": (spaces, ""), "reserve.html": (reserve, ""), "request.html": (request_page, ""),
+         "services.html": (services, ""), "directory.html": (directory, "")}
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
