@@ -484,7 +484,7 @@ take care of the room around you.</p>
   <div class="check"><span class="lab">Check one</span><div class="amt">$1,500</div><p>Damage deposit, returned after the event.</p></div>
   <div class="check"><span class="lab">Check two</span><div class="amt">$350</div><p>Cleaning fee, for the standard reset.</p></div>
 </div>
-<p class="note">Both are personal checks from your own account, payable to 181 Fremont Residences. The Concierge is glad to receive them.</p>''')}
+<p class="note">Both are personal checks from your own account, payable to 181 Fremont Residences. They may be left at the front desk.</p>''')}
 {fold("Available on request", kv([
     ("An evening past 10:00 PM", "<b>$250</b>"),
     ("An attendant during the event", "<b>$51 an hour</b>, 4-hour minimum"),
