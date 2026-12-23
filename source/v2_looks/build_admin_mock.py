@@ -2,12 +2,13 @@
 """181residents.com 2.0, the staff side. MOCKUPS.
 
 Leo, Dec 23: the back end should look more like software, it need not share
-the resident look, and the event form is too clunky. Two screens:
+the resident look, and the event form is too clunky. Six screens:
 
   admin/events.html   the events list
   admin/event.html    the event editor
   admin/notices.html  the notices list
   admin/notice.html   the notice form
+  admin/notice-up.html  a notice that is up: updates, a new date, each floor's hour
   admin/staff.html    the staff list, under Settings
 
 The staff list. Leo, Dec 23: access to this side must be managed from within
@@ -32,6 +33,18 @@ that place without asking). The form shows the notice as residents will see
 it, and says what else is up that day so the poster knows where it will sit.
 Any leader may take any notice down, so nothing waits on whoever wrote it.
 
+Leo's own notices, Dec 23: the thirteen emails the building posted from August
+to December. Drawn here from them. The form stays short, and what only some
+notices need waits behind switches: more than one day, an hour for each
+floor, a longer word, a letter, an event to point to. "What still works" has
+its own line, because every real notice said it in bold. A third kind, a
+word from the team, for a courtesy reminder or the Holiday Fund. A notice
+that is up takes updates and can be moved to a new date, so one story stays
+one notice instead of three emails' worth. All clear says it is back, then
+takes the notice down. And since the email and the elevator posting still
+go out the way they do now, the notice hands over the same words for the
+email and a printed sheet for the elevator, so nothing is typed twice.
+
 What changed in the editor, against the live one: the fields are the same,
 but they are grouped by the question they answer (what, when, RSVP, the
 words, options) instead of running in one long column; long rows of pills
@@ -45,6 +58,8 @@ HTML. Sample content. Nothing here is published.
 Run: python build_admin_mock.py
 """
 import os
+
+from build_blend import qr_svg
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "admin")
@@ -187,7 +202,8 @@ td .lnk.rm{color:var(--danger)}
 .b.sm{min-height:32px;padding:0 11px;font-size:13px}
 .count{margin-top:6px;font-size:12.5px;color:var(--mute);text-align:right}
 textarea.in.short{min-height:84px;border-radius:6px}
-.kind{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.kind{grid-template-columns:1fr}}
 .kind label{display:block;padding:13px 14px;border:1px solid var(--line-2);border-radius:8px;background:#fff;cursor:pointer}
 .kind b{display:block;font-weight:600}
 .kind span{display:block;margin-top:2px;font-size:12.5px;color:var(--mute)}
@@ -207,6 +223,28 @@ textarea.in.short{min-height:84px;border-radius:6px}
 .today li span{flex:none;color:var(--mute);font-size:12.5px}
 .today li.me{font-weight:600}
 .note{padding:0 18px 16px;font-size:12.5px;color:var(--mute)}
+/* a notice that is up */
+.log{list-style:none;margin:0;padding:0 18px 12px}
+.log li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.log li span{flex:none;color:var(--mute);font-size:12.5px}
+.card table{min-width:0}
+.card td{height:44px}
+.card td input{width:100%;min-height:32px;padding:0 8px;border:1px solid var(--line-2);border-radius:5px;background:#fff}
+.rowline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px 16px}
+.rowline b{font-weight:600}
+.rowline small{display:block;font-size:12.5px;color:var(--mute);font-weight:400}
+.pvd{margin:14px;padding:20px 18px;text-align:center;color:#e2d7c4;background:#17130f;box-shadow:inset 0 0 0 5px #17130f,inset 0 0 0 6px rgba(215,180,110,.55)}
+.pvd small{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#cba55c}
+.pvd b{display:block;margin:7px 0 6px;font:400 22px/1.2 'Marcellus',Georgia,serif;color:#f1e8d8}
+.pvd p{margin:0;font-size:13px;line-height:1.5}
+.say{display:grid;gap:8px;padding:14px 18px 6px}
+.paper{margin:8px 18px 16px;padding:18px 16px 16px;text-align:center;background:#fff;color:#2b2620;box-shadow:0 0 0 1px var(--line-2),0 10px 18px -12px rgba(10,20,35,.4)}
+.paper small{display:block;font:400 11px 'Marcellus',Georgia,serif;letter-spacing:.22em;color:#8a6838}
+.paper b{display:block;margin:10px 0 4px;font:400 19px/1.2 'Marcellus',Georgia,serif}
+.paper em{display:block;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#6a6055}
+.paper p{margin:10px 0 0;font-size:11.5px;line-height:1.5;color:#3d362d;text-align:left}
+.paper .sq{display:flex;align-items:center;gap:12px;margin-top:12px;text-align:left;font-size:11.5px;color:#3d362d}
+.paper .sq svg{flex:none;width:62px;height:62px}
 
 @media(max-width:1000px){.cols{grid-template-columns:1fr}.rail{position:static}}
 @media(max-width:760px){
@@ -236,7 +274,7 @@ def shell(title, here, bar, body, who="Elena"):
 <style>{CSS}</style>
 </head>
 <body>
-<div class="mock"><span>Mockup &middot; staff side &middot; sample content</span><a href="notices.html">Notices</a><a href="notice.html">Notice form</a><a href="events.html">Events</a><a href="event.html">Event editor</a><a href="staff.html">Staff</a><a href="../index.html">All screens</a></div>
+<div class="mock"><span>Mockup &middot; staff side &middot; sample content</span><a href="notices.html">Notices</a><a href="notice.html">Notice form</a><a href="notice-up.html">A notice, up</a><a href="events.html">Events</a><a href="event.html">Event editor</a><a href="staff.html">Staff</a><a href="../index.html">All screens</a></div>
 <div class="app">
 <aside class="side">
   <div class="brand"><b>181 Fremont</b><span>Resident Experiences</span></div>
@@ -396,24 +434,26 @@ def staff():
 
 
 def notices():
-    # title, sub, kind, shows, comes down, home screen, posted by
+    # title, sub, chip, kind, shows, comes down, home screen, posted by, what a leader can do from the list
     rows = [
-        ("One elevator is out of service", "Up since 8:40 AM", "urgent", "Urgent", "Now", "By hand", "Top of the home screen", "Marcus"),
-        ("Parking ramp closed for cleaning", "", "plain", "Planned", "Today, 7:00 AM to noon", "On its own, at noon", "One line", "Priya"),
-        ("Fire and life safety testing", "", "plain", "Planned", "Today, 10:00 AM to 2:00 PM", "On its own, at 2:00 PM", "One line", "Marcus"),
-        ("Window washing, south side", "", "plain", "Planned", "Jan 25 to Jan 27", "On its own, Jan 27", "Featured, from Jan 24", "Marcus"),
-        ("Lobby floor care", "", "plain", "Planned", "Jan 28, after 10:00 PM", "On its own, Jan 29", "Calendar only", "Graham"),
+        ("Elevator K is out of service", "up since 8:40 AM, 1 update", "urgent", "Urgent", "Now", "By hand", "On top", "Marcus", ("Update", "All clear")),
+        ("Parking ramp closed for cleaning", "", "plain", "Planned", "Today, 7:00 AM to noon", "At noon", "One line", "Priya", ("Take down",)),
+        ("Fire and life safety testing", "new date, 2 updates", "plain", "Planned", "Today, 10:00 AM to 1:00 PM", "At 1:00 PM", "One line", "Graham", ("Update",)),
+        ("Elevator fire service testing", "", "plain", "Planned", "Tonight, 3:00 to 5:00 AM", "At 5:00 AM", "From this evening", "Graham", ("Take down",)),
+        ("Exterior inspection", "three days, letter attached", "plain", "Planned", "Jan 25 to Jan 27", "Jan 27", "Featured, from Jan 24", "Priya", ("Take down",)),
+        ("Gas off for two hours", "", "plain", "Planned", "Jan 28, 10:00 AM to noon", "By hand", "One line", "Priya", ("Take down",)),
+        ("Tissues and napkins at the Club", "", "soon", "A word", "Notices page", "By hand", "Not shown", "Graham", ("Take down",)),
     ]
     trs = "".join(
-        f'<tr><td class="t"><a href="notice.html">{t}</a><small>{by}{", " + sub[0].lower() + sub[1:] if sub else ""}</small></td>'
+        f'<tr><td class="t"><a href="{"notice-up.html" if "safety" in t else "notice.html"}">{t}</a><small>{by}{", " + sub if sub else ""}</small></td>'
         f'<td><span class="chip {cls}">{kind}</span></td><td>{shows}</td><td>{down}</td><td>{home}</td>'
-        f'<td style="text-align:right"><a class="b sm" href="#">Take down</a></td></tr>'
-        for t, sub, cls, kind, shows, down, home, by in rows)
+        f'<td style="text-align:right">{"".join(f"""<a class="b sm" style="margin-left:6px" href="{"notice-up.html" if a == "Update" else "#"}">{a}</a>""" for a in acts)}</td></tr>'
+        for t, sub, cls, kind, shows, down, home, by, acts in rows)
     bar = '<span class="crumb"><b>Notices</b></span><span class="grow"></span><a class="b quiet" href="../blend/busy.html">View the home screen</a>'
     body = f"""
-<div class="h"><h1>Notices</h1>{i("What the building tells residents: an elevator out, a test, a closure. Each shows on its day in the calendar and on the Notices page. The home screen holds one at a time.")}<span class="grow"></span>
+<div class="h"><h1>Notices</h1>{i("What the building tells residents: an elevator out, a test, a closure, a word from the team. Each dated one shows on its day in the calendar and on the Notices page. The home screen holds one at a time. Update adds a line to a notice that is up. All clear says it is back in service, and the notice comes down by itself an hour later.")}<span class="grow"></span>
   <a class="b pri" href="notice.html">New notice</a></div>
-<div class="tabs"><a class="on" href="#">Up now and coming <span>5</span></a><a href="#">Come down <span>31</span></a></div>
+<div class="tabs"><a class="on" href="#">Up now and coming <span>7</span></a><a href="#">Come down <span>31</span></a></div>
 <div class="tablewrap"><table>
 <thead><tr><th>Notice</th><th>Kind</th><th>Shows</th><th>Comes down</th><th>Home screen</th><th></th></tr></thead>
 <tbody>{trs}</tbody></table></div>
@@ -428,17 +468,20 @@ def notice():
     body = f"""
 <div class="cols">
 <div>
-  <input class="title" value="One elevator is out of service" aria-label="Notice title" autocapitalize="sentences">
+  <input class="title" value="Elevator K is out of service" aria-label="Notice title" autocapitalize="sentences">
 
   <div class="card"><h2>What residents should know <span>Two sentences at most</span></h2><div class="f">
-    <div class="c12"><textarea class="in short" autocapitalize="sentences">The other two are running. Please allow a few extra minutes, and we will say here the moment it is back.</textarea>
-      <div class="count">103 of 160</div></div>
+    <div class="c12"><label class="lab">What still works {i("The first thing a resident asks. It leads the notice, so say it plainly: which elevator is running, what stays on, which entrance is open.")}</label>
+      <input class="in" value="Elevator L and the service elevator are running." autocapitalize="sentences"></div>
+    <div class="c12"><label class="lab">Anything else</label><textarea class="in short" autocapitalize="sentences">Please allow a few extra minutes.</textarea>
+      <div class="count">33 of 160</div></div>
   </div></div>
 
   <div class="card"><h2>Kind</h2><div class="f">
     <div class="c12"><div class="kind">
-      <label><b>Planned</b><span>Known ahead: a test, a cleaning, a closure.</span></label>
-      <label class="on u"><b>Urgent</b><span>Happening now, and residents need to know.</span></label></div></div>
+      <label><b>Planned</b><span>Known ahead: a test, an inspection, a closure.</span></label>
+      <label class="on u"><b>Urgent</b><span>Happening now, and residents need to know.</span></label>
+      <label><b>A word from the team</b><span>A reminder, a thank you, the Holiday Fund.</span></label></div></div>
   </div></div>
 
   <div class="card"><h2>When</h2><div class="f">
@@ -446,6 +489,14 @@ def notice():
     <div class="c12"><label class="lab">Comes down {i("On its own: the notice leaves every screen at the hour you set, with nobody needing to remember. By hand: it stays until a leader takes it down. Any leader can, not only the one who posted it.")}</label>
       <div class="seg"><span>On its own</span><span class="on">By hand, when it is fixed</span></div></div>
     <div class="c12"><div class="opt" style="border:0;min-height:0"><span class="sw on"></span><span class="name">Ask me again every four hours while it is still up</span>{i("An urgent notice with no end is the one most likely to be forgotten. The site asks its poster, then every leader, whether it still stands.")}</div></div>
+  </div></div>
+
+  <div class="card"><h2>Only when a notice needs it <span>All off for a simple one</span></h2><div class="opts">
+    <div class="opt"><span class="sw"></span><span class="name">It runs more than one day</span>{i("A first and a last day, with a short line for each day if they differ: east side Monday, south Tuesday. The calendar marks every day and the list says it once.")}</div>
+    <div class="opt"><span class="sw"></span><span class="name">Each floor has its own hour</span>{i("Enter the hours by unit number. A signed-in resident then sees their own hour first, and everyone else&rsquo;s behind a fold.")}</div>
+    <div class="opt"><span class="sw"></span><span class="name">There is more to say</span>{i("Longer words, each under its own heading, folded away beneath the notice: what to expect, coming into homes, why it moved.")}</div>
+    <div class="opt"><span class="sw"></span><span class="name">Attach a letter</span>{i("One document, kept on our own site, for a letter from counsel or a form.")}</div>
+    <div class="opt"><span class="sw"></span><span class="name">Point to an event</span>{i("For a day when the Club is the quiet place to be: the notice shows the event beneath it.")}</div>
   </div></div>
 
   <div class="card"><h2>Signed</h2><div class="f">
@@ -461,10 +512,10 @@ def notice():
 <aside class="rail">
   <div class="card"><h2>As residents will see it</h2>
     <p class="cap">On the home screen</p>
-    <div class="pvn"><small>Happening now</small><b>One elevator is out of service</b>
-      <p>The other two are running. Please allow a few extra minutes, and we will say here the moment it is back.</p><em>Since 8:40 AM &middot; Marcus</em></div>
+    <div class="pvn"><small>Happening now</small><b>Elevator K is out of service</b>
+      <p>Elevator L and the service elevator are running. Please allow a few extra minutes.</p><em>Since 8:40 AM &middot; Marcus</em></div>
     <p class="cap two">Across every other page</p>
-    <div class="pvl"><b>One elevator is out of service.</b> Allow a few extra minutes.</div></div>
+    <div class="pvl"><b>Elevator K is out of service.</b> Elevator L is running.</div></div>
   <div class="card"><h2>Also up today</h2><ul class="today">
     <li class="me">This notice<span>Top of the home screen</span></li>
     <li>Parking ramp closed for cleaning<span>One line</span></li>
@@ -476,9 +527,62 @@ def notice():
     return shell("New notice", "Notices", bar, body, who="Marcus")
 
 
+def notice_up():
+    bar = ('<span class="crumb"><a href="notices.html">Notices</a> / <b>Fire and life safety testing</b></span>'
+           '<span class="chip live">Up</span><span class="chip plain">New date</span>'
+           '<span class="grow"></span><a class="b" href="notice.html">Edit the words</a><button class="b">Take down</button>')
+    floors = (("70 to 67", "10:00 AM", "10:45 AM"), ("66 to 62", "10:45 AM", "11:30 AM"),
+              ("61 to 57", "11:30 AM", "12:15 PM"), ("56 to 54, and the Club", "12:15 PM", "1:00 PM"))
+    trs = "".join(f'<tr><td><input value="{u}" aria-label="Units"></td><td><input value="{a}" inputmode="numeric" aria-label="From"></td>'
+                  f'<td><input value="{b}" inputmode="numeric" aria-label="To"></td></tr>' for u, a, b in floors)
+    body = f"""
+<div class="cols">
+<div>
+  <div class="card"><h2>Updates <span>One notice, kept current. Residents read the newest first.</span></h2><div class="f">
+    <div class="c12"><textarea class="in short" autocapitalize="sentences" placeholder="What has changed, in a sentence"></textarea></div>
+    <div class="c12" style="display:flex;justify-content:flex-end"><button class="b pri">Add the update</button></div></div>
+    <ul class="log">
+      <li>Each floor&rsquo;s hour is in.<span>Jan 14 &middot; Graham</span></li>
+      <li>New date: Tuesday, January 19.<span>Jan 8 &middot; Graham</span></li>
+      <li>Posted for Wednesday, January 6.<span>Dec 18 &middot; Graham</span></li></ul></div>
+
+  <div class="card"><h2>The date <span>Moved once</span></h2><div class="f">
+    <div class="c4"><label class="lab">Day</label><input class="in" value="Tue, Jan 19, 2027"></div>
+    <div class="c4"><label class="lab">From</label><input class="in" value="10:00 AM" inputmode="numeric"></div>
+    <div class="c4"><label class="lab">To</label><input class="in" value="1:00 PM" inputmode="numeric"></div>
+    <div class="c12" style="display:flex;align-items:center;gap:8px"><button class="b">Move it to a new date</button>{i("The notice says New date, with the old one beside it, and leaves the old day. Anyone who saved it to their own calendar sees it move there too. Nothing is posted twice.")}</div>
+  </div></div>
+
+  <div class="card"><h2>Each floor&rsquo;s hour {i("By unit number. A resident who is signed in sees their own hour at the top of the notice and on the home screen. The whole list waits behind a fold.")}</h2>
+    <table><thead><tr><th>Units</th><th>From</th><th>To</th></tr></thead><tbody>{trs}</tbody></table>
+    <div class="rowline"><a class="b sm" href="#">Add a row</a></div></div>
+
+  <div class="card"><h2>A quiet place meanwhile</h2>
+    <div class="rowline"><span><b>Coffee at The Residents&rsquo; Club</b><small>Tue, Jan 19 &middot; 10:00 AM to 12:15 PM</small></span><span class="grow"></span><a class="b sm" href="event.html">Open the event</a><a class="b sm" href="#">Change</a></div></div>
+
+  <div class="card"><h2>The letter</h2>
+    <div class="rowline"><span><b>Fire and life safety testing, January 19</b><small>One page &middot; kept on our own site</small></span><span class="grow"></span><a class="b sm" href="#">Replace</a><a class="b sm" href="#">Remove</a></div></div>
+</div>
+
+<aside class="rail">
+  <div class="card"><h2>As a resident will see it</h2>
+    <div class="pvd"><small>Your home &middot; Unit 61B</small><b>11:30 AM to 12:15 PM</b>
+      <p>Alarms and strobes for the whole 45 minutes. Being out for that hour is the easy way through it.</p></div>
+    <p class="note">Each resident sees their own floor&rsquo;s hour. <a href="../blend/notice.html">Open the notice</a></p></div>
+  <div class="card"><h2>Say it once {i("The email and the elevator posting go out the way they do now. These carry the same words as the notice, so nothing is typed twice, and the sheet&rsquo;s square leads to the notice, which stays current after the paper is up.")}</h2>
+    <div class="say"><a class="b" href="#">Copy the words for the email</a><a class="b" href="#">Print the sheet for the elevator</a></div>
+    <div class="paper"><small>181 FREMONT</small><b>Fire and life safety testing</b><em>Tuesday, January 19 &middot; 10:00 AM to 1:00 PM</em>
+      <p>Alarms and strobes, floor by floor from the top down. Each floor has its own 45 minutes.</p>
+      <div class="sq">{qr_svg("https://181residents.com/n/fire-and-life-safety")}<span>Your own floor&rsquo;s hour, and anything that changes, is here.</span></div></div></div>
+</aside>
+</div>
+"""
+    return shell("Fire and life safety testing", "Notices", bar, body, who="Graham")
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("events.html", events), ("event.html", event), ("notices.html", notices), ("notice.html", notice), ("staff.html", staff)):
+    for name, fn in (("events.html", events), ("event.html", event), ("notices.html", notices), ("notice.html", notice), ("notice-up.html", notice_up), ("staff.html", staff)):
         with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(fn())
-    print("built 5 staff screens")
+    print("built 6 staff screens")

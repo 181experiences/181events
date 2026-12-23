@@ -534,9 +534,9 @@ def brass_info():
 # and dark marble kept for the few things that must stand out. The first of
 # those is a notice from the building, which lands on the home screen above
 # the week and again on its day in the week.
-NOTICE = ("From the building", "Elevator service on Thursday",
-          "One residential elevator is out for maintenance on Thursday, January 7, from 9:00 AM to 1:00 PM. The others run as usual.")
-NOTICE_ROW = ("Thu", "7", "January", "9:00 AM to 1:00 PM", "Elevator service", "One elevator out for maintenance.")
+NOTICE = ("From the building", "Elevator L inspection on Thursday",
+          "Elevator L is out for its yearly inspection on Thursday, January 7, from 10:00 AM to 2:00 PM. Elevator K runs as usual.")
+NOTICE_ROW = ("Thu", "7", "January", "10:00 AM to 2:00 PM", "Elevator L inspection", "Elevator K runs as usual.")
 
 BLEND_CSS = r"""
 :root{--ink:#2b2620;--soft:#6a6055;--bronze:#8a6838;--brass:#cba55c;--brass-hi:#ecd292;--brass-lo:#a67c36;--cream:#f1e8d8}

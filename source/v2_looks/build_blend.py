@@ -31,7 +31,24 @@ on the site only (email remains with BuildingLink and Mailchimp).
   with no RSVP implied. The calendar is connected once (connect.html); after
   that a save is one tap, a moved date moves, and a cancelled event is said
   to be cancelled and then leaves. My RSVPs becomes My calendar: what you
-  are going to, what you saved, and anything the building cancelled. This writes every resident screen into blend/ and the cover
+  are going to, what you saved, and anything the building cancelled.
+
+Leo's own notices, Dec 23. He sent the thirteen emails the building posted
+from August to December (twelve notices, one sent twice; three people wrote
+them). What they asked of the design, and what is drawn here for it:
+  Half were about the two residential elevators, K and L, which the building
+  names, so the notices name them. Every one said in bold what still works.
+  Three were a new date for something moved. Two ran for days, differently
+  each day. One gave every floor its own hour, which the site can turn into
+  the resident's own hour, since it knows their unit (notice.html). Two
+  were in the small hours, so they show the evening before as Tonight. Two
+  told a story over several emails; here that is one notice with updates.
+  Three carried a letter. And two were not disruptions at all (a courtesy
+  reminder, the Holiday Fund): a third kind, a word from the team, that
+  never wears the urgent look. A planned notice can be saved to a resident's
+  calendar like an event, so a moved test moves there too.
+
+This writes every resident screen into blend/ and the cover
 (index.html) that shows them together with the staff side from
 build_admin_mock.py.
 
@@ -55,7 +72,8 @@ SCREENS = [
     ("index.html", "Home, a quiet day", "The week, one notice from the building, and the doors.", "res"),
     ("busy.html", "Home, a busy day", "An urgent notice takes the slab. The rest are one line each.", "res"),
     ("calendar.html", "Calendar", "The month and the list. A day's notices fold into one row.", "res"),
-    ("notices.html", "Notices", "The whole record: now, today, coming up.", "res"),
+    ("notices.html", "Notices", "The whole record: now, today, tonight, coming up, and a word from the team.", "res"),
+    ("notice.html", "A notice, opened", "Your own floor's hour first. The detail waits behind a fold.", "res"),
     ("event.html", "An event", "A photograph, the facts, one paragraph, and two buttons: RSVP, or just save it.", "res"),
     ("connect.html", "Save to my calendar", "The first time only: connect your calendar, once.", "res"),
     ("rsvp.html", "The RSVP", "Two questions and a button.", "res"),
@@ -196,6 +214,17 @@ input.v{position:absolute;opacity:0;pointer-events:none}
 .thisphone p{margin:10px 0 0;color:#3d362d}
 
 .week .state.c{color:#8a1f25}
+/* a notice, opened; the newest update on an urgent slab; a word from the team */
+.pagehead .tag{display:inline-block;margin-top:16px;padding:4px 10px 3px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--brass-hi);background:#17130f}
+.notice .upd{display:block;margin-top:14px;font-size:15.5px;line-height:1.45;color:#fff}
+.notice .upd b{font-weight:600;color:#ffd9c6;margin-right:6px}
+.trail{max-width:560px;margin:44px auto 0;padding:0 22px;text-align:center}
+.trail p{margin:8px 0 0;font-size:16.5px;color:#3d362d}
+.trail b{font-weight:600;color:var(--bronze);margin-right:6px}
+.folds a{color:var(--bronze);text-underline-offset:3px}
+.words{max-width:560px;margin:0 auto;text-align:center}
+.words h3{font-size:23px;line-height:1.2}
+.words p{margin:4px 0 0;font-size:16px;color:var(--soft)}
 /* a short page ends in the dark footer, not in a strip of stone beneath it */
 html{background:#14110e}
 
@@ -256,20 +285,25 @@ def page(here, body, cls=""):
 """
 
 
-def row(dow, d, title, when, sub, tag="", state=""):
+def row(dow, d, title, when, sub, tag="", state="", href="event.html"):
     t = f'<span class="tag">{tag}</span><br>' if tag else ""
     kind = " w" if state.startswith("Waitlist") else " c" if state.startswith("Cancelled") else ""
     s = f'<br><span class="state{kind}">{state}</span>' if state else ""
-    return (f'<a href="event.html"><div class="d cut"><b>{d}</b><span>{dow}</span></div>'
+    return (f'<a href="{href}"><div class="d cut"><b>{d}</b><span>{dow}</span></div>'
             f'<div>{t}<h3 class="cut">{title}</h3><p><span class="when">{when}</span> &middot; {sub}{s}</p></div></a>')
 
 
 # ------------------------------------------------------------------ home
-URGENT = ("Happening now", "One elevator is out of service",
-          "The other two are running. Please allow a few extra minutes, and we will say here the moment it is back.",
+URGENT = ("Happening now", "Elevator K is out of service",
+          "Elevator L and the service elevator are running. Please allow a few extra minutes.",
           "Since 8:40 AM &middot; Marcus")
-TODAYS = [("7:00 AM to noon", "Parking ramp closed for cleaning"),
-          ("10:00 AM to 2:00 PM", "Fire and life safety testing")]
+UPDATE = '<span class="upd"><b>11:15 AM</b>The part has arrived and the repair has begun.</span>'
+ALERT = '<a class="alert" href="notices.html"><b>Elevator K is out of service.</b> Elevator L is running.</a>'
+# the second line is the resident's own hour: the site knows which floor is theirs
+TODAYS = [("7:00 AM to noon", "Parking ramp closed for cleaning", "notices.html"),
+          ("Your floor, 11:30 AM to 12:15 PM", "Fire and life safety testing", "notice.html")]
+FLOORS = ("Units 70 to 67 from 10:00 to 10:45 AM. Units 66 to 62 from 10:45 to 11:30 AM. "
+          "Units 61 to 57 from 11:30 AM to 12:15 PM. Units 56 to 54, and The Residents&rsquo; Club, from 12:15 to 1:00 PM.")
 
 
 def doors_html():
@@ -287,17 +321,17 @@ def doors_html():
 
 def busy():
     """Tuesday, January 19: one thing has gone wrong and two more are planned."""
-    week = (row("Tue", 19, "2 building notices", "From 7:00 AM", "Parking ramp, and fire and life safety testing.", "Building notice")
+    week = (row("Tue", 19, "2 building notices", "From 7:00 AM", "Parking ramp, and fire and life safety testing.", "Building notice", href="notices.html")
             + row("Tue", 19, "Happy Hour", "5:30 PM", "The full bar, at The Residents&rsquo; Club.")
             + row("Tue", 19, "Board Meeting", "6:00 PM", "The Dining Room.")
             + row("Wed", 20, "Caf&eacute; 181", "7:00 AM", "Coffee and pastries in the South Lounge."))
-    also = "".join(f'<a href="notices.html"><span>{w}</span> &middot; {t}</a>' for w, t in TODAYS)
+    also = "".join(f'<a href="{h}"><span>{w}</span> &middot; {t}</a>' for w, t, h in TODAYS)
     return f"""
 {head("index.html", True)}
 <div class="hero"><img src="../img/lounge.jpg" alt="" style="object-position:62% 50%">
   <div class="say"><div class="orn"><i></i></div><h1>Welcome home</h1><p>The Club, the building and the neighborhood, in one place.</p></div></div>
 <div class="wrap">
-<a class="notice urgent" href="notices.html"><span class="caps">{URGENT[0]}</span><h2>{URGENT[1]}</h2><p>{URGENT[2]}</p><span class="since">{URGENT[3]}</span></a>
+<a class="notice urgent" href="notices.html"><span class="caps">{URGENT[0]}</span><h2>{URGENT[1]}</h2><p>{URGENT[2]}</p>{UPDATE}<span class="since">{URGENT[3]}</span></a>
 <div class="also"><span class="caps">Also today</span>{also}<a class="all" href="notices.html">All notices</a></div>
 <section>
   <div class="lead"><div class="orn"><i></i></div><span class="caps">This week</span><h2 class="cut">At 181 Fremont</h2></div>
@@ -315,7 +349,7 @@ def busy():
 
 def home():
     rows = [EVENTS[0], NOTICE_ROW, EVENTS[1], EVENTS[2]]
-    week = "".join(row(dow, d, t, tm, s, "Building notice" if r is NOTICE_ROW else "")
+    week = "".join(row(dow, d, t, tm, s, "Building notice" if r is NOTICE_ROW else "", href="notices.html" if r is NOTICE_ROW else "event.html")
                    for r in rows for dow, d, mo, tm, t, s in [r])
     doors = doors_html()
     return f"""
@@ -340,6 +374,7 @@ def home():
 
 # ------------------------------------------------------------------ calendar
 YEAR, MONTH, TODAY, PICK = 2027, 1, 5, 19
+RUNS_ON = {12, 13, 26, 27}      # the later days of a notice that runs for days: marked in the month, said once in the list
 
 
 def clock(when):
@@ -363,12 +398,15 @@ def month_events():
             add(day, "7:00 AM", "Caf&eacute; 181", "Coffee and pastries in the South Lounge.")
         if wd in (1, 3):
             add(day, "5:30 PM", "Happy Hour", "The full bar, at The Residents&rsquo; Club.")
-    add(7, "9:00 AM to 1:00 PM", "Elevator service", "One elevator out for maintenance.", "Building notice")
+    add(7, "10:00 AM to 2:00 PM", "Elevator L inspection", "Elevator K runs as usual.", "Building notice")
     add(12, "4:30 PM", "Book Club", "This month&rsquo;s book, and a glass of something.")
     add(19, "7:00 AM to noon", "Parking ramp closed for cleaning", "Use the Fremont Street entrance.", "Building notice")
-    add(19, "10:00 AM to 2:00 PM", "Fire and life safety testing", "Alarms will sound briefly. No need to leave your home.", "Building notice")
+    add(19, "10:00 AM to 1:00 PM", "Fire and life safety testing", "Alarms and strobes, floor by floor.", "Building notice")
+    add(20, "Overnight, 3:00 to 5:00 AM", "Elevator fire service testing", "Both elevators rest. The service elevator runs.", "Building notice")
+    add(25, "January 25 to 27", "Exterior inspection", "East side Monday, south Tuesday, west Wednesday.", "Building notice")
+    add(28, "10:00 AM to noon", "Gas off for two hours", "Stoves and ovens only. Hot water and heating stay on.", "Building notice")
     add(19, "6:00 PM", "Board Meeting", "The Dining Room.")
-    add(11, "All day, through January 13", "Window washing, north side", "Keep north windows closed during the day.", "Building notice")
+    add(11, "January 11 to 13", "Window washing, north side", "Keep north windows closed during the day.", "Building notice")
     add(15, "6:30 PM", "A Winter Table", "Community Dinner in the Dining Room.")
     add(23, "3:00 PM", "The Dumpling Table", "A Culinary Experience, hands on.")
     for day in ev:
@@ -385,9 +423,10 @@ def cal():
     for day in range(1, calendar.monthrange(YEAR, MONTH)[1] + 1):
         cls = ["c"]
         marks = ""
-        if day in ev:                                            # one mark for events, one for the building
-            marks = ('<span class="ms">' + ("<i></i>" if any(not r[3] for r in ev[day]) else "")
-                     + ('<i class="n"></i>' if any(r[3] for r in ev[day]) else "") + "</span>")
+        if day in ev or day in RUNS_ON:                          # one mark for events, one for the building
+            here = ev.get(day, [])
+            marks = ('<span class="ms">' + ("<i></i>" if any(not r[3] for r in here) else "")
+                     + ('<i class="n"></i>' if day in RUNS_ON or any(r[3] for r in here) else "") + "</span>")
         if day == TODAY:
             cls.append("today")
         if day == PICK:
@@ -397,7 +436,7 @@ def cal():
     picked = ""
     if said:
         picked += ('<div class="grp"><span class="caps">From the building</span>'
-                   + "".join(f'<a href="notices.html"><span>{when}</span><b>{title}</b></a>' for when, title, sub, tag in said)
+                   + "".join(f'<a href="{"notice.html" if title.startswith("Fire") else "notices.html"}"><span>{when}</span><b>{title}</b></a>' for when, title, sub, tag in said)
                    + "</div>")
     picked += "".join(
         f'<a href="event.html"><span class="when">{when}</span><h3 class="cut">{title}</h3><p>{sub}</p></a>'
@@ -415,10 +454,10 @@ def cal():
         said = [r for r in ev[day] if r[3]]
         if len(said) == 1:
             when, title, sub, tag = said[0]
-            rows += row(dt.strftime("%a"), day, title, when, sub, tag)
+            rows += row(dt.strftime("%a"), day, title, when, sub, tag, href="notices.html")
         elif said:                                               # a day's notices fold into one row
             rows += row(dt.strftime("%a"), day, f"{len(said)} building notices", "From " + said[0][0].split(" to ")[0],
-                        ", and ".join(n if k == 0 else n[0].lower() + n[1:] for k, n in enumerate(r[1].split(" for ")[0] for r in said)) + ".", "Building notice")
+                        ", and ".join(n if k == 0 else n[0].lower() + n[1:] for k, n in enumerate(r[1].split(" for ")[0] for r in said)) + ".", "Building notice", href="notices.html")
         for when, title, sub, tag in ev[day]:
             if not tag:
                 rows += row(dt.strftime("%a"), day, title, when, sub)
@@ -481,7 +520,7 @@ def rsvp():
   <textarea id="n" autocapitalize="sentences" placeholder="Allergies, or a seat near a friend"></textarea>
   <a class="btn wide" href="my.html">Save my seats</a>
 </form></div>
-<p class="fine">Signed in as Unit 42B. Change your party or cancel any time under <a href="my.html">My calendar</a>.</p>
+<p class="fine">Signed in as Unit 61B. Change your party or cancel any time under <a href="my.html">My calendar</a>.</p>
 {foot()}
 """
 
@@ -511,9 +550,9 @@ def my():
             + row("Thu", 21, "An Evening of Sake", "6:00 PM", "The Residents&rsquo; Club", state="Cancelled &middot; it has left your calendar")
             + row("Sat", 23, "The Dumpling Table", "3:00 PM", "The Residents&rsquo; Club", state="Waitlist &middot; second in line"))
     return f"""
-<a class="alert" href="notices.html"><b>One elevator is out of service.</b> Allow a few extra minutes.</a>
+{ALERT}
 {head("my.html", False)}
-<div class="pagehead"><div class="orn"><i></i></div><span class="caps">Unit 42B</span>
+<div class="pagehead"><div class="orn"><i></i></div><span class="caps">Unit 61B</span>
   <h1 class="cut">My calendar</h1></div>
 <div class="wrap"><div class="week" style="margin-top:22px">{rows}</div></div>
 <p class="fine">Tap any entry to change your party, cancel, or take it off your calendar.</p>
@@ -529,8 +568,8 @@ def my():
 
 def notes():
     pins = [
-        ("Going to Book Club on Tuesday and bringing an extra copy. Anyone still need the book?", "Unit 42B", "3 hands up", True),
-        ("Thinking of a walk to the Ferry Building on Saturday morning, around nine. Company welcome.", "Unit 51A", "5 hands up", False),
+        ("Going to Book Club on Tuesday and bringing an extra copy. Anyone still need the book?", "Unit 61B", "3 hands up", True),
+        ("Thinking of a walk to the Ferry Building on Saturday morning, around nine. Company welcome.", "Unit 58A", "5 hands up", False),
         ("Looking for a fourth for A Winter Table. We have three and a very good bottle.", "Unit 60D", "1 hand up", False),
     ]
     out = "".join(
@@ -544,7 +583,7 @@ def notes():
   <p>Going to something and wondering who else is? Pin a note and see the hands go up.</p></div>
 <div class="notes">{out}</div>
 <div class="wrap"><form class="sheet slab" action="#">
-  <label class="caps" for="p">Your note, pinned as Unit 42B</label>
+  <label class="caps" for="p">Your note, pinned as Unit 61B</label>
   <textarea id="p" autocapitalize="sentences" placeholder="Who is in?"></textarea>
   <a class="btn wide" href="#">Pin it</a>
 </form></div>
@@ -554,22 +593,69 @@ def notes():
 
 
 def notices():
-    today = (row("Tue", 19, "Parking ramp closed for cleaning", "7:00 AM to noon", "Use the Fremont Street entrance.")
-             + row("Tue", 19, "Fire and life safety testing", "10:00 AM to 2:00 PM", "Alarms will sound briefly. No need to leave your home."))
-    later = (row("Mon", 25, "Window washing, south side", "January 25 to 27", "Keep south windows closed during the day.")
-             + row("Thu", 28, "Lobby floor care", "After 10:00 PM", "The side entrance stays open."))
+    n = "notices.html"
+    today = (row("Tue", 19, "Parking ramp closed for cleaning", "7:00 AM to noon", "Use the Fremont Street entrance.", href=n)
+             + row("Tue", 19, "Fire and life safety testing", "10:00 AM to 1:00 PM", "Alarms and strobes, floor by floor.",
+                   "New date", "Unit 61B &middot; 11:30 AM to 12:15 PM", href="notice.html"))
+    tonight = row("Wed", 20, "Elevator fire service testing", "3:00 to 5:00 AM",
+                  "Both elevators rest. The service elevator runs: press its call button on your floor.", href=n)
+    later = (row("Mon", 25, "Exterior inspection", "January 25 to 27", "East side Monday, south Tuesday, west Wednesday. Close your blinds for privacy.",
+                 state="Letter attached", href=n)
+             + row("Thu", 28, "Gas off for two hours", "10:00 AM to noon", "Stoves and ovens only. Hot water and heating stay on.",
+                   state="We will say here when it is back", href=n))
     return f"""
 {head("notices.html", False)}
 <div class="pagehead"><div class="orn"><i></i></div><span class="caps">From the building</span>
   <h1 class="cut">Notices</h1></div>
 <div class="wrap">
-  <div class="notice urgent flat"><span class="caps">{URGENT[0]}</span><h2>{URGENT[1]}</h2><p>{URGENT[2]}</p><span class="since">{URGENT[3]}</span></div>
+  <div class="notice urgent flat"><span class="caps">{URGENT[0]}</span><h2>{URGENT[1]}</h2><p>{URGENT[2]}</p>{UPDATE}<span class="since">{URGENT[3]}</span></div>
   <div class="sec"><div class="orn"><i></i></div><span class="caps">Today, Tuesday, January 19</span></div>
   <div class="week">{today}</div>
+  <div class="sec"><div class="orn"><i></i></div><span class="caps">Tonight</span></div>
+  <div class="week">{tonight}</div>
   <div class="sec"><div class="orn"><i></i></div><span class="caps">Coming up</span></div>
   <div class="week">{later}</div>
+  <div class="sec"><div class="orn"><i></i></div><span class="caps">A word from the team</span></div>
+  <div class="words"><h3 class="cut">Tissues and napkins at the Club</h3>
+    <p>They are yours to use. Kindly leave the boxes where they are, for the next neighbor.</p></div>
 </div>
-<p class="fine">Each notice also sits on its day in the <a href="calendar.html">calendar</a>, and comes down when it is over.</p>
+<p class="fine">Each dated notice also sits on its day in the <a href="calendar.html">calendar</a>, and comes down when it is over.</p>
+{foot(True)}
+"""
+
+
+def notice_page():
+    """One notice, opened: the fullest of the real ones, the yearly fire and life safety test."""
+    folds = (
+        ("Every floor&rsquo;s hour", FLOORS),
+        ("Coming into your home", "The testers need a moment in every home. Someone from our team unlocks your door before your "
+                                  "floor&rsquo;s hour, stays with the testers throughout, and locks up after. Your keys never leave our hands."),
+        ("The full letter", '<a href="#">Fire and life safety testing, January 19</a>, one page.'))
+    out = "".join(f'<details style="--p:{BLEND_POS[i + 1]}"><summary class="cut">{t}</summary><p>{b}</p></details>' for i, (t, b) in enumerate(folds))
+    quiet = row("Tue", 19, "Coffee at The Residents&rsquo; Club", "10:00 AM to 12:15 PM", "Drip coffee and light bites, away from the noise.")
+    return f"""
+{ALERT}
+{head("notices.html", False)}
+<div class="pagehead"><div class="orn"><i></i></div><span class="caps">From the building</span>
+  <h1 class="cut">Fire and life safety testing</h1>
+  <div class="facts">Tuesday, January 19 &middot; 10:00 AM to 1:00 PM</div>
+  <span class="tag">New date &middot; it was January 6</span>
+  <p>The yearly test of the alarms, strobes and fire doors, floor by floor from the top down.</p></div>
+<div class="wrap">
+  <div class="notice flat"><span class="caps">Your home &middot; Unit 61B</span><h2>11:30 AM to 12:15 PM</h2>
+    <p>Alarms and strobes for the whole 45 minutes. Being out for that hour is the easy way through it.</p></div>
+</div>
+<div class="btns" style="margin-top:24px"><a class="btn q" href="connect.html">Save to my calendar</a></div>
+<p class="fine">If the date moves again, it moves in your calendar too.</p>
+<div class="wrap"><section>
+  <div class="lead"><div class="orn"><i></i></div><span class="caps">A quiet place meanwhile</span></div>
+  <div class="week">{quiet}</div>
+</section></div>
+<div class="folds" style="margin-top:30px">{out}</div>
+<div class="trail"><div class="orn"><i></i></div><span class="caps">What has changed</span>
+  <p><b>January 14</b>Each floor&rsquo;s hour is in.</p>
+  <p><b>January 8</b>New date: Tuesday, January 19.</p></div>
+<p class="fine">Graham, for The 181 Fremont Residences Team</p>
 {foot(True)}
 """
 
@@ -652,7 +738,7 @@ def signin():
 def remember():
     return f"""
 {head("signin.html", False)}
-<div class="pagehead"><div class="orn"><i></i></div><span class="caps">Welcome, Unit 42B</span>
+<div class="pagehead"><div class="orn"><i></i></div><span class="caps">Welcome, Unit 61B</span>
   <h1 class="cut">Remember this phone?</h1>
   <p>Next time, sign in with your face or fingerprint. No code.</p></div>
 <div class="wrap"><div class="sheet slab" style="--p:-300px -180px">{FACE}
@@ -732,6 +818,7 @@ footer{{padding-top:44px;padding-bottom:60px;color:#6b6761;font-size:15px}}
 <section><h2>For staff</h2>
   <p>Not in the resident look on purpose: plain, dense and quick, the way working software is.</p>
   {desk("notice.html", "the notice form")}
+  {desk("notice-up.html", "a notice that is up")}
   {desk("notices.html", "the notices list")}
   {desk("staff.html", "the staff list")}
   {desk("event.html", "the event editor")}
@@ -746,7 +833,7 @@ The Building and The Neighborhood are examples of where the site could grow, not
 BUILD = {"index.html": (home, "home"), "busy.html": (busy, "home"), "card.html": (card, ""),
          "remember.html": (remember, ""), "connect.html": (connect, ""), "welcome.html": (welcome, ""), "calendar.html": (cal, ""), "event.html": (event, "info"),
          "rsvp.html": (rsvp, ""), "my.html": (my, ""), "notes.html": (notes, ""),
-         "notices.html": (notices, ""), "hosting.html": (hosting, "info"), "signin.html": (signin, "")}
+         "notices.html": (notices, ""), "notice.html": (notice_page, ""), "hosting.html": (hosting, "info"), "signin.html": (signin, "")}
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
