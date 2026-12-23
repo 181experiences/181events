@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hosting &middot; Steel &middot; mockup</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Hanken Grotesk',-apple-system,'Segoe UI',sans-serif;font-size:18px;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.mock{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;justify-content:center;background:#1b3a6b;color:#fff;
+  font:600 11.5px/1.3 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;
+  padding-top:max(8px,env(safe-area-inset-top))}
+.mock a{color:#cfe0ff;text-underline-offset:3px}
+
+:root{--night:#0c1117;--plate:#161d26;--text:#e8edf2;--mute:#93a1b0;--lit:#f0c27a;--edge:#c9d2dc}
+body{background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='520' viewBox='0 0 220 520'%3E%3Cpath d='M0 520L220 0M0 0l220 520' fill='none' stroke='%23aebccb' stroke-opacity='.11' stroke-width='1'/%3E%3C/svg%3E") 50% 0;color:var(--text)}
+h1,h2,h3{font-weight:300;letter-spacing:.16em;text-transform:uppercase;margin:0}
+.caps{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--lit)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.top{position:absolute;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
+.top .wm{font-weight:300;font-size:19px;letter-spacing:.34em}
+.top .wm b{font-weight:600}
+.top a{font-size:12px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;font-weight:600}
+/* the picture ends on the tower's own angle */
+.hero{position:relative;height:min(84vh,760px);min-height:520px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9vw),0 100%);overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,18,.6) 0,rgba(8,12,18,0) 26%,rgba(8,12,18,0) 46%,rgba(8,12,18,.9) 100%)}
+.hero .say{position:absolute;left:0;right:0;bottom:calc(9vw + 26px);z-index:1;padding:0 22px;max-width:1040px;margin:0 auto}
+.hero h1{font-size:clamp(30px,8.4vw,58px);line-height:1.12;letter-spacing:.2em}
+.hero p{margin:14px 0 0;font-size:clamp(16.5px,4.2vw,19px);color:#cfd8e2;max-width:24em}
+.bar{display:block;width:64px;height:3px;margin:0 0 18px;background:linear-gradient(90deg,#fff,#8e99a6 40%,#e9eef3 60%,#7d8996);transform:skewX(-24deg)}
+section{padding:38px 0 10px}
+.lead{margin:0 0 20px}
+.lead h2{font-size:clamp(21px,5.2vw,28px);margin-top:10px}
+/* the week: time in the crown's light, the name in steel */
+.week a{display:block;text-decoration:none;padding:14px 0 14px 22px;position:relative}
+.week a::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;background:linear-gradient(180deg,#e9eef3,#6f7b89);transform:skewX(-14deg)}
+.week .when{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--lit)}
+.week h3{font-size:21px;letter-spacing:.12em;margin:3px 0 2px}
+.week p{margin:0;font-size:16px;color:var(--mute)}
+.more{display:inline-block;margin:14px 0 0 22px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--edge);text-decoration:none}
+.more::after{content:" \2197"}
+/* the doors: brushed plates, each cut on the slant */
+.doors{display:grid;gap:12px}
+.door{position:relative;display:grid;grid-template-columns:1fr;text-decoration:none;min-height:96px;overflow:hidden;
+  clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%);
+  background:linear-gradient(100deg,rgba(255,255,255,.07) 0,rgba(255,255,255,0) 26%,rgba(255,255,255,.12) 52%,rgba(255,255,255,0) 70%),url(../tex/steel-dark.jpg) var(--p,0 0)/900px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.6)}
+.door .t{padding:17px 44px 18px 20px;align-self:center}
+.door h3{font-size:17.5px;letter-spacing:.2em;font-weight:400}
+.door p{margin:5px 0 0;font-size:15px;line-height:1.45;color:var(--mute)}
+.door.pic{min-height:0}
+.door.pic img{width:100%;aspect-ratio:16/8;object-fit:cover;filter:saturate(.82) contrast(1.04)}
+.door.pic .t{padding-top:15px}
+@media(min-width:760px){
+  .doors{grid-template-columns:1fr 1fr;gap:16px 20px}
+  .week{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+}
+footer{padding:60px 22px 46px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);max-width:1040px;margin:0 auto}
+footer b{display:block;color:var(--text);font-weight:300;font-size:19px;letter-spacing:.34em;margin-bottom:8px}
+
+/* the information page */
+.info .hero{height:min(62vh,600px);min-height:400px}
+.info .hero::after{background:linear-gradient(180deg,rgba(8,12,18,.6) 0,rgba(8,12,18,0) 30%,rgba(8,12,18,0) 60%,rgba(8,12,18,.55) 100%)}
+.intro{max-width:720px;margin:0 auto;padding:8px 22px 0}
+.intro h1{font-size:clamp(27px,7vw,44px);line-height:1.2;letter-spacing:.18em;margin-top:12px}
+.intro .facts{margin:20px 0 0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--mute);line-height:2}
+.intro .facts i{font-style:normal;color:var(--lit);padding:0 8px}
+.intro p.l{font-size:clamp(18px,4.6vw,21px);margin:20px 0 0;color:#d6dee7;font-weight:300}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 0}
+/* the button is the bright plate: brushed steel that catches the light */
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 40px 0 24px;text-decoration:none;color:#10161d;
+  font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;
+  clip-path:polygon(0 0,100% 0,calc(100% - 20px) 100%,0 100%);
+  background:linear-gradient(100deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.7) 46%,rgba(255,255,255,0) 62%),url(../tex/steel.jpg) 0 0/700px}
+.btn.q{color:var(--text);background:linear-gradient(100deg,rgba(255,255,255,.07) 0,rgba(255,255,255,0) 30%,rgba(255,255,255,.12) 56%,rgba(255,255,255,0) 74%),url(../tex/steel-dark.jpg) 0 0/900px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.prose{max-width:720px;margin:0 auto;padding:0 22px}
+.prose h2{font-size:clamp(19px,4.8vw,24px);margin:46px 0 12px}
+.prose h2::before{content:"";display:block;width:44px;height:2px;margin-bottom:16px;background:linear-gradient(90deg,#fff,#7d8996);transform:skewX(-24deg)}
+.prose p{margin:0 0 14px;color:#c9d2dc}
+figure.set{margin:42px 0 0;position:relative}
+figure.set img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 66%;clip-path:polygon(0 9vw,100% 0,100% calc(100% - 9vw),0 100%);filter:saturate(.85)}
+figcaption{max-width:720px;margin:14px auto 0;padding:0 22px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--mute)}
+@media(min-width:900px){figure.set img{aspect-ratio:21/9;clip-path:polygon(0 80px,100% 0,100% calc(100% - 80px),0 100%)}figcaption{margin-top:14px}}
+.folds{max-width:720px;margin:0 auto;padding:0 22px;display:grid;gap:10px}
+details{clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);
+  background:linear-gradient(100deg,rgba(255,255,255,.06) 0,rgba(255,255,255,0) 26%,rgba(255,255,255,.1) 52%,rgba(255,255,255,0) 70%),url(../tex/steel-dark.jpg) var(--p,0 0)/900px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:60px;padding:0 44px 0 20px;font-size:15.5px;letter-spacing:.2em;text-transform:uppercase}
+summary::after{content:"+";font-size:24px;font-weight:300;color:var(--lit)}
+details[open] summary::after{content:"\2212"}
+details p{margin:0;padding:0 44px 20px 20px;font-size:16.5px;color:#c9d2dc}
+.ask{max-width:720px;margin:0 auto;padding:46px 22px 0}
+.ask a{display:block;text-decoration:none;font-weight:300;font-size:clamp(19px,4.8vw,23px);letter-spacing:.04em;margin-top:4px}
+
+</style>
+</head>
+<body class="info">
+<div class="mock"><span>Mockup &middot; Steel &middot; sample content</span><a href="index.html">The home screen</a><a href="../brass/hosting.html">Next look: Marble and brass</a><a href="../index.html">All three</a></div>
+
+<header class="top"><span class="wm"><b>181</b> FREMONT</span><a href="index.html">Home</a></header>
+<div class="hero"><img src="../img/bar.jpg" alt="" style="object-position:50% 58%"></div>
+<div class="intro">
+  <span class="bar"></span><span class="caps">The Residents&rsquo; Club</span>
+  <h1>Hosting at The Residents&rsquo; Club</h1>
+  <div class="facts">Fifty guests, comfortably<i>/</i>Five days a week<i>/</i>8:00 AM to 10:00 PM</div>
+  <p class="l">Reserve the Dining Room and South Lounge Bar, bring in whoever you like to cook and pour, and we take care of the room around you.</p>
+  <div class="btns"><a class="btn" href="#">Ask about a date</a><a class="btn q" href="#">Introduce your vendor</a></div>
+</div>
+<div class="prose">
+  <h2>How it works</h2>
+  <p>Tell us the date you have in mind. Introduce us to your vendors, and we arrange their insurance with them directly. Sign the agreement, and with two checks the date is yours. Then share your guest list a day ahead, so the lobby can welcome each guest by name.</p>
+</div>
+<figure class="set"><img src="../img/dining.jpg" alt=""><figcaption>The Dining Room</figcaption></figure>
+<div class="prose">
+  <h2>Leave the insurance to us</h2>
+  <p>Each vendor sends us a certificate of insurance before the day, and with it they are cleared to come up. Introduce us, and we arrange it with them directly.</p>
+  <h2>Good to know</h2>
+</div>
+<div class="folds"><details style="--p:0 0px"><summary>Fees and timing</summary><p>A $1,500 deposit, returned after the event, and a $350 cleaning fee. We ask for everything seven days ahead, or fourteen for fifty guests or more.</p></details><details style="--p:0 -83px"><summary>The kitchen</summary><p>A residential kitchen, ideal for finishing and plating. A full menu is best prepared ahead, and we are glad to tell you what equipment is here.</p></details><details style="--p:0 -166px"><summary>Guests and arrivals</summary><p>The lobby welcomes your guests by name, from your list. Late additions are no trouble. Just let us know.</p></details><details style="--p:0 -249px"><summary>Music</summary><p>Music plays through the house system, which our team runs for you. Send a playlist ahead. Live music or a DJ is welcome when arranged in advance.</p></details><details style="--p:0 -332px"><summary>Parking and the loading dock</summary><p>We reserve the dock ahead for each vehicle. Parking here is limited, so offsite parking is the surest choice.</p></details><details style="--p:0 -415px"><summary>Documents</summary><p>The agreement, the planning notes, and two pages to pass to your vendors.</p></details></div>
+<div class="ask"><span class="caps">Resident Experience Manager</span><a href="#">leonardo@181sf.com</a><a href="#">(415) 426-7830</a></div>
+<footer><b>181 FREMONT</b>The Residents&rsquo; Club &middot; Resident Experiences</footer>
+
+</body>
+</html>
