@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Home &middot; 181 Fremont &middot; mockup</title>
+<title>Home, a quiet day &middot; 181 Fremont &middot; mockup</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
@@ -155,11 +155,13 @@ input.v{position:absolute;opacity:0;pointer-events:none}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);max-width:520px;margin:24px auto 0;padding:16px 10px 12px}
 .grid .dw{padding-bottom:8px;text-align:center;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--soft)}
 .grid .c{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding-bottom:6px;font-family:'Marcellus',serif;font-size:19px;color:#4a4136;text-decoration:none}
-.grid .c.has::after{content:"";position:absolute;bottom:17%;width:5px;height:5px;background:var(--brass-lo);transform:rotate(45deg)}
-.grid .c.note::after{background:#17130f}
+.grid .c .ms{position:absolute;left:0;right:0;bottom:17%;display:flex;justify-content:center;gap:5px}
+.grid .c .ms i{width:5px;height:5px;background:var(--brass-lo);transform:rotate(45deg)}
+.grid .c .ms i.n{background:#17130f}
 .grid .c.today{box-shadow:inset 0 0 0 1.5px var(--brass-lo)}
 .grid .c.sel{background:#17130f;color:var(--cream)}
-.grid .c.sel::after{background:var(--brass)}
+.grid .c.sel .ms i{background:var(--brass)}
+.grid .c.sel .ms i.n{background:var(--cream)}
 .key{display:flex;justify-content:center;gap:22px;margin:14px 0 0;font-size:12.5px;color:var(--soft)}
 .key i{display:inline-block;width:6px;height:6px;margin-right:8px;background:var(--brass-lo);transform:rotate(45deg) translateY(-2px)}
 .key i.n{background:#17130f}
@@ -198,6 +200,50 @@ input.v{position:absolute;opacity:0;pointer-events:none}
 .notice.flat{margin:28px auto 0}
 .rule{max-width:620px;margin:0 auto}
 
+/* urgent: garnet instead of marble, and it says when */
+.notice.urgent{background:linear-gradient(180deg,#7d1b21,#5c1217);box-shadow:0 22px 34px -20px rgba(60,10,10,.8),0 2px 3px rgba(60,10,10,.4)}
+.notice.urgent::after{border-color:rgba(255,226,208,.5)}
+.notice.urgent .caps{display:inline-flex;align-items:center;gap:9px;color:#ffd9c6}
+.notice.urgent .caps::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffd9c6}
+.notice.urgent p{color:#f6e3da}
+.notice .since{display:block;margin-top:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#f0c9b8}
+.alert{display:block;padding:11px 16px;text-align:center;text-decoration:none;font-size:14.5px;line-height:1.35;color:#fff;background:#6b151a}
+.alert b{font-weight:600}
+/* the rest of the day's notices: one line each, never a second slab */
+.also{max-width:640px;margin:16px auto 0;text-align:center}
+.also a{display:block;padding:5px 0;text-decoration:none;font-size:16px;color:#3d362d}
+.also a span{color:var(--bronze);font-weight:600}
+.also .all{margin-top:6px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--bronze)}
+.day .grp{margin:16px 0 4px;padding:14px 16px 12px;text-align:center;background:#17130f;color:var(--cream)}
+.day .grp .caps{color:var(--brass)}
+.day .grp a{padding:8px 0 0;color:var(--cream)}
+.day .grp a span{display:block;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--brass-hi)}
+.day .grp a b{font-family:'Marcellus',serif;font-weight:400;font-size:20px}
+.sec{margin:34px 0 6px;text-align:center}
+
+/* the card in a resident's hand */
+.cardwrap{padding:34px 22px 0;display:grid;gap:18px;justify-items:center}
+.rcard{position:relative;width:100%;max-width:330px;aspect-ratio:86/54;padding:20px 22px;color:var(--cream);background:#0e0d0e url(../tex/marble-dark.jpg) 30% 40%/900px;border-radius:12px;box-shadow:0 26px 40px -22px rgba(40,28,10,.85)}
+.rcard::after{content:"";position:absolute;inset:8px;border:1px solid rgba(215,180,110,.55);border-radius:7px;pointer-events:none}
+.rcard .wm{font-family:'Marcellus',serif;font-size:17px;letter-spacing:.22em}
+.rcard small{display:block;margin-top:3px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--brass)}
+.rcard .line{position:absolute;left:22px;bottom:20px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#b8ab96}
+.rcard.back{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;color:var(--ink);background:#f4f2ee url(../tex/marble-pale.jpg) 0 0/700px}
+.rcard.back::after{border-color:rgba(166,124,54,.6)}
+.rcard.back svg{display:block;width:118px;height:118px}
+.rcard.back p{margin:0;font-size:12.5px;line-height:1.45;color:#4a4136}
+.rcard.back b{display:block;margin-top:8px;font-family:'Marcellus',serif;font-weight:400;font-size:17px;letter-spacing:.16em;color:#2b2620}
+.steps{max-width:560px;margin:26px auto 0;padding:0 22px;text-align:center}
+.steps p{margin:0 0 12px;color:#3d362d}
+.glyph{display:block;width:64px;height:64px;margin:0 auto 14px}
+.sheet .btn + .btn{margin-top:12px}
+.thisphone{max-width:560px;margin:44px auto 0;padding:0 22px;text-align:center}
+.thisphone h2{font-size:clamp(24px,5.6vw,30px);line-height:1.2}
+.thisphone p{margin:10px 0 0;color:#3d362d}
+
+/* a short page ends in the dark footer, not in a strip of stone beneath it */
+html{background:#14110e}
+
 /* sign-in */
 .or{display:flex;align-items:center;gap:14px;max-width:560px;margin:26px auto 0;padding:0 22px;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--soft)}
 .or::before,.or::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--brass-lo))}
@@ -207,7 +253,7 @@ input.v{position:absolute;opacity:0;pointer-events:none}
 </style>
 </head>
 <body class="home">
-<div class="mock"><span>Mockup &middot; sample content</span><a href="calendar.html">Next: Calendar</a><a href="../index.html">All screens</a></div>
+<div class="mock"><span>Mockup &middot; sample content</span><a href="busy.html">Next: Home, a busy day</a><a href="../index.html">All screens</a></div>
 
 <header class="top"><a class="wm" href="index.html">181 FREMONT</a><details class="menu"><summary>Menu</summary><nav><a href="index.html" class="here">Home</a><a href="calendar.html">Calendar</a><a href="my.html">My RSVPs</a><a href="notes.html">Neighbor Notes</a><a href="notices.html">From the building</a><a href="hosting.html">Hosting</a><a href="signin.html">Sign in</a></nav></details></header>
 <div class="hero"><img src="../img/lounge.jpg" alt="" style="object-position:62% 50%">

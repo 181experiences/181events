@@ -6,6 +6,16 @@ the resident look, and the event form is too clunky. Two screens:
 
   admin/events.html   the events list
   admin/event.html    the event editor
+  admin/notices.html  the notices list
+  admin/notice.html   the notice form
+
+Notices, ruled Dec 23: any leader may post one, so it has its own short form
+and its own page. A notice is planned or urgent, may come down on its own,
+and one at a time may be featured on the home screen (an urgent one takes
+that place without asking). The form shows the notice as residents will see
+it, and says what else is up that day so the poster knows where it will sit.
+Posted by a position, never a person, and any leader may take any notice
+down, so nothing waits on whoever wrote it.
 
 What changed in the editor, against the live one: the fields are the same,
 but they are grouped by the question they answer (what, when, RSVP, the
@@ -24,7 +34,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "admin")
 
-NAV = [("Dashboard", "#"), ("Events", "events.html"), ("Calendar", "#"), ("Notices", "#"),
+NAV = [("Dashboard", "#"), ("Events", "events.html"), ("Calendar", "#"), ("Notices", "notices.html"),
        ("Residents", "#"), ("Services", "#"), ("Operations", "#"), ("Developer", "#"), ("Settings", "#")]
 
 CSS = r"""
@@ -61,6 +71,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .chip.draft{background:var(--warn-soft);color:var(--warn)}
 .chip.live{background:var(--ok-soft);color:var(--ok)}
 .chip.soon{background:var(--accent-soft);color:var(--accent)}
+.chip.urgent{background:#fbe9e7;color:var(--danger)}
+.chip.plain{background:#eef0f3;color:#4a5567}
+.chip.plain::before{display:none}
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border-radius:6px;border:1px solid var(--line-2);background:#fff;font-weight:600;color:var(--text);cursor:pointer}
 .b.pri{background:var(--accent);border-color:var(--accent);color:#fff}
 .b.quiet{border-color:transparent;color:var(--mute)}
@@ -76,8 +89,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .search{min-height:40px;width:260px;max-width:100%;padding:0 12px;border:1px solid var(--line-2);border-radius:6px;background:#fff}
 .tablewrap{background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:720px}
-th{padding:10px 16px;text-align:left;font-size:12px;font-weight:600;color:var(--mute);background:#fafbfc;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:0 16px;height:52px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{padding:10px 12px;text-align:left;font-size:12px;font-weight:600;color:var(--mute);background:#fafbfc;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:0 12px;height:52px;border-bottom:1px solid var(--line);white-space:nowrap}
 tr:last-child td{border-bottom:0}
 tbody tr:hover{background:#f8fafc}
 td.t a{color:var(--text);font-weight:600}
@@ -142,6 +155,32 @@ details.i p{position:absolute;z-index:6;left:-8px;top:26px;width:280px;margin:0;
 .kit{padding:14px 18px 16px;font-size:13px;color:var(--mute)}
 .kit code{display:block;margin-bottom:8px;padding:8px 10px;border-radius:6px;background:#f1f3f6;color:#2b3442;font:12.5px ui-monospace,Consolas,monospace}
 
+/* notices */
+.b.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.b.sm{min-height:32px;padding:0 11px;font-size:13px}
+.count{margin-top:6px;font-size:12.5px;color:var(--mute);text-align:right}
+textarea.in.short{min-height:84px;border-radius:6px}
+.kind{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kind label{display:block;padding:13px 14px;border:1px solid var(--line-2);border-radius:8px;background:#fff;cursor:pointer}
+.kind b{display:block;font-weight:600}
+.kind span{display:block;margin-top:2px;font-size:12.5px;color:var(--mute)}
+.kind label.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.kind label.on.u{border-color:var(--danger);box-shadow:0 0 0 2px #fbe9e7}
+.kind label.on.u b{color:var(--danger)}
+.pvn{margin:14px;padding:20px 18px 20px;text-align:center;color:#f6e3da;background:linear-gradient(180deg,#7d1b21,#5c1217);box-shadow:inset 0 0 0 5px #6b161b,inset 0 0 0 6px rgba(255,226,208,.45)}
+.pvn small{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#ffd9c6}
+.pvn b{display:block;margin:7px 0 6px;font:400 21px/1.2 'Marcellus',Georgia,serif;color:#fff}
+.pvn p{margin:0;font-size:13px;line-height:1.5}
+.pvn em{display:block;margin-top:9px;font-style:normal;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#f0c9b8}
+.pvl{margin:0 14px 14px;padding:9px 12px;text-align:center;font-size:12.5px;color:#fff;background:#6b151a;border-radius:4px}
+.cap{margin:12px 14px -6px;font-size:12px;color:var(--mute)}
+.cap.two{margin:0 14px 8px}
+.today{list-style:none;margin:0;padding:8px 18px 14px}
+.today li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13.5px}
+.today li span{flex:none;color:var(--mute);font-size:12.5px}
+.today li.me{font-weight:600}
+.note{padding:0 18px 16px;font-size:12.5px;color:var(--mute)}
+
 @media(max-width:1000px){.cols{grid-template-columns:1fr}.rail{position:static}}
 @media(max-width:760px){
   .app{grid-template-columns:1fr}
@@ -155,7 +194,7 @@ details.i p{position:absolute;z-index:6;left:-8px;top:26px;width:280px;margin:0;
 """
 
 
-def shell(title, here, bar, body):
+def shell(title, here, bar, body, who="Resident Experience Manager"):
     nav = "".join(
         f'<a href="{h}"{" class=\"on\"" if t == here else ""}>{t}{"<em>new</em>" if t == "Notices" else ""}</a>'
         for t, h in NAV)
@@ -170,12 +209,12 @@ def shell(title, here, bar, body):
 <style>{CSS}</style>
 </head>
 <body>
-<div class="mock"><span>Mockup &middot; staff side &middot; sample content</span><a href="events.html">Events list</a><a href="event.html">Event editor</a><a href="../index.html">All screens</a></div>
+<div class="mock"><span>Mockup &middot; staff side &middot; sample content</span><a href="notices.html">Notices</a><a href="notice.html">Notice form</a><a href="events.html">Events</a><a href="event.html">Event editor</a><a href="../index.html">All screens</a></div>
 <div class="app">
 <aside class="side">
   <div class="brand"><b>181 Fremont</b><span>Resident Experiences</span></div>
   {nav}
-  <div class="who">Signed in as<b>Resident Experience Manager</b></div>
+  <div class="who">Signed in as<b>{who}</b></div>
 </aside>
 <div class="main">
 <div class="bar">{bar}</div>
@@ -291,9 +330,86 @@ def event():
     return shell("A Winter Table", "Events", bar, body)
 
 
+def notices():
+    # title, sub, kind, shows, comes down, home screen, posted by
+    rows = [
+        ("One elevator is out of service", "Up since 8:40 AM", "urgent", "Urgent", "Now", "By hand", "Top of the home screen", "Chief Engineer"),
+        ("Parking ramp closed for cleaning", "", "plain", "Planned", "Today, 7:00 AM to noon", "On its own, at noon", "One line", "Director of Security"),
+        ("Fire and life safety testing", "", "plain", "Planned", "Today, 10:00 AM to 2:00 PM", "On its own, at 2:00 PM", "One line", "Chief Engineer"),
+        ("Window washing, south side", "", "plain", "Planned", "Jan 25 to Jan 27", "On its own, Jan 27", "Featured, from Jan 24", "Chief Engineer"),
+        ("Lobby floor care", "", "plain", "Planned", "Jan 28, after 10:00 PM", "On its own, Jan 29", "Calendar only", "General Manager"),
+    ]
+    trs = "".join(
+        f'<tr><td class="t"><a href="notice.html">{t}</a><small>{by}{", " + sub[0].lower() + sub[1:] if sub else ""}</small></td>'
+        f'<td><span class="chip {cls}">{kind}</span></td><td>{shows}</td><td>{down}</td><td>{home}</td>'
+        f'<td style="text-align:right"><a class="b sm" href="#">Take down</a></td></tr>'
+        for t, sub, cls, kind, shows, down, home, by in rows)
+    bar = '<span class="crumb"><b>Notices</b></span><span class="grow"></span><a class="b quiet" href="../blend/busy.html">View the home screen</a>'
+    body = f"""
+<div class="h"><h1>Notices</h1>{i("What the building tells residents: an elevator out, a test, a closure. Each shows on its day in the calendar and on the Notices page. The home screen holds one at a time.")}<span class="grow"></span>
+  <a class="b pri" href="notice.html">New notice</a></div>
+<div class="tabs"><a class="on" href="#">Up now and coming <span>5</span></a><a href="#">Come down <span>31</span></a></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Notice</th><th>Kind</th><th>Shows</th><th>Comes down</th><th>Home screen</th><th></th></tr></thead>
+<tbody>{trs}</tbody></table></div>
+"""
+    return shell("Notices", "Notices", bar, body)
+
+
+def notice():
+    bar = ('<span class="crumb"><a href="notices.html">Notices</a> / <b>New notice</b></span>'
+           '<span class="grow"></span><span class="crumb">Posting as Chief Engineer</span>'
+           '<button class="b">Save for later</button><button class="b danger">Post now</button>')
+    body = f"""
+<div class="cols">
+<div>
+  <input class="title" value="One elevator is out of service" aria-label="Notice title" autocapitalize="sentences">
+
+  <div class="card"><h2>What residents should know <span>Two sentences at most</span></h2><div class="f">
+    <div class="c12"><textarea class="in short" autocapitalize="sentences">The other two are running. Please allow a few extra minutes, and we will say here the moment it is back.</textarea>
+      <div class="count">103 of 160</div></div>
+  </div></div>
+
+  <div class="card"><h2>Kind</h2><div class="f">
+    <div class="c12"><div class="kind">
+      <label><b>Planned</b><span>Known ahead: a test, a cleaning, a closure.</span></label>
+      <label class="on u"><b>Urgent</b><span>Happening now, and residents need to know.</span></label></div></div>
+  </div></div>
+
+  <div class="card"><h2>When</h2><div class="f">
+    <div class="c12"><label class="lab">Starts</label><div class="seg"><span class="on">Now</span><span>At a set time</span></div></div>
+    <div class="c12"><label class="lab">Comes down {i("On its own: the notice leaves every screen at the hour you set, with nobody needing to remember. By hand: it stays until a leader takes it down. Any leader can, not only the one who posted it.")}</label>
+      <div class="seg"><span>On its own</span><span class="on">By hand, when it is fixed</span></div></div>
+    <div class="c12"><div class="opt" style="border:0;min-height:0"><span class="sw on"></span><span class="name">Ask me again every four hours while it is still up</span>{i("An urgent notice with no end is the one most likely to be forgotten. The site asks its poster, then every leader, whether it still stands.")}</div></div>
+  </div></div>
+
+  <div class="card"><h2>Where it shows</h2><div class="opts">
+    <div class="opt"><span class="sw on"></span><span class="name">The calendar and the Notices page</span>{i("Always. Every notice sits on its day, and the Notices page is the whole record.")}</div>
+    <div class="opt"><span class="sw on"></span><span class="name">The top of the home screen, and a line on every page</span>{i("An urgent notice takes the top of the home screen without asking, in its own color. For a planned notice this is a switch, Feature on the home screen, and the home screen features one at a time.")}</div>
+  </div></div>
+</div>
+
+<aside class="rail">
+  <div class="card"><h2>As residents will see it</h2>
+    <p class="cap">On the home screen</p>
+    <div class="pvn"><small>Happening now</small><b>One elevator is out of service</b>
+      <p>The other two are running. Please allow a few extra minutes, and we will say here the moment it is back.</p><em>Since 8:40 AM</em></div>
+    <p class="cap two">Across every other page</p>
+    <div class="pvl"><b>One elevator is out of service.</b> Allow a few extra minutes.</div></div>
+  <div class="card"><h2>Also up today</h2><ul class="today">
+    <li class="me">This notice<span>Top of the home screen</span></li>
+    <li>Parking ramp closed for cleaning<span>One line</span></li>
+    <li>Fire and life safety testing<span>One line</span></li></ul>
+    <p class="note">The home screen shows one notice in full, and two more as a line each. Past that it says &ldquo;and more&rdquo;.</p></div>
+</aside>
+</div>
+"""
+    return shell("New notice", "Notices", bar, body, who="Chief Engineer")
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("events.html", events), ("event.html", event)):
+    for name, fn in (("events.html", events), ("event.html", event), ("notices.html", notices), ("notice.html", notice)):
         with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(fn())
-    print("built 2 staff screens")
+    print("built 4 staff screens")

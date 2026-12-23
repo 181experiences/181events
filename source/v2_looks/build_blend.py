@@ -4,7 +4,22 @@
 Leo picked the blend of Limestone and Marble and brass on Dec 23 and asked to
 see the rest of the resident side in it: the calendar, an event page, the RSVP
 step, My RSVPs, Neighbor Notes, the building's notices, the sign-in, and the
-hosting page. This writes every resident screen into blend/ and the cover
+hosting page.
+
+Ruled the same evening, and drawn here:
+  Notices. Any leader may post one. Each is planned or urgent, and may come
+  down on its own. Every notice sits on its day in the calendar and on the
+  Notices page, which is the whole record. The home screen holds ONE slab:
+  an urgent notice takes it without asking, otherwise the one a leader chose
+  to feature. Anything else that day is a single line each beneath it (two at
+  most, then "and N more"), so a busy day never buries the week. In the week
+  and the list, a day's notices fold into one row. A board meeting is an
+  event, not a notice. busy.html shows such a day.
+  Sign-in, all three steps. The card carries a square that signs a phone in
+  (card.html); the first sign-in offers to remember the phone by face or
+  fingerprint (remember.html); after that it is one touch (welcome.html);
+  and a sign-in renews itself while the resident keeps visiting. The code
+  stays as the way in when all else fails. This writes every resident screen into blend/ and the cover
 (index.html) that shows them together with the staff side from
 build_admin_mock.py.
 
@@ -24,15 +39,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "blend")
 
 SCREENS = [
-    ("index.html", "Home", "The week, a notice from the building, and the doors."),
-    ("calendar.html", "Calendar", "The month and the list, with the building's notices on their days."),
-    ("event.html", "An event", "A photograph, the facts, one paragraph, one button."),
-    ("rsvp.html", "The RSVP", "Two questions and a button."),
-    ("my.html", "My RSVPs", "What you are down for, and your own calendar feed."),
-    ("notes.html", "Neighbor Notes", "The board, with hands up."),
-    ("notices.html", "Notices", "Everything the building has said, newest first."),
-    ("hosting.html", "Hosting", "An information page, drawn the welcoming way."),
-    ("signin.html", "Sign in", "A proposal: sign in once, then your phone remembers."),
+    # file, title, one line, group
+    ("index.html", "Home, a quiet day", "The week, one notice from the building, and the doors.", "res"),
+    ("busy.html", "Home, a busy day", "An urgent notice takes the slab. The rest are one line each.", "res"),
+    ("calendar.html", "Calendar", "The month and the list. A day's notices fold into one row.", "res"),
+    ("notices.html", "Notices", "The whole record: now, today, coming up.", "res"),
+    ("event.html", "An event", "A photograph, the facts, one paragraph, one button.", "res"),
+    ("rsvp.html", "The RSVP", "Two questions and a button.", "res"),
+    ("my.html", "My RSVPs", "What you are down for, and the phone that remembers you.", "res"),
+    ("notes.html", "Neighbor Notes", "The board, with hands up.", "res"),
+    ("hosting.html", "Hosting", "An information page, drawn the welcoming way.", "res"),
+    ("card.html", "1. The card", "Point the camera at the square, and the phone is signed in.", "in"),
+    ("signin.html", "The sign-in page", "For a phone with no card to hand: the code, typed once.", "in"),
+    ("remember.html", "2. Remember this phone", "Offered once, right after the first sign-in.", "in"),
+    ("welcome.html", "3. Every time after", "One touch. And it renews itself while you keep visiting.", "in"),
 ]
 MENU = [("index.html", "Home"), ("calendar.html", "Calendar"), ("my.html", "My RSVPs"),
         ("notes.html", "Neighbor Notes"), ("notices.html", "From the building"),
@@ -74,11 +94,13 @@ input.v{position:absolute;opacity:0;pointer-events:none}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);max-width:520px;margin:24px auto 0;padding:16px 10px 12px}
 .grid .dw{padding-bottom:8px;text-align:center;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--soft)}
 .grid .c{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding-bottom:6px;font-family:'Marcellus',serif;font-size:19px;color:#4a4136;text-decoration:none}
-.grid .c.has::after{content:"";position:absolute;bottom:17%;width:5px;height:5px;background:var(--brass-lo);transform:rotate(45deg)}
-.grid .c.note::after{background:#17130f}
+.grid .c .ms{position:absolute;left:0;right:0;bottom:17%;display:flex;justify-content:center;gap:5px}
+.grid .c .ms i{width:5px;height:5px;background:var(--brass-lo);transform:rotate(45deg)}
+.grid .c .ms i.n{background:#17130f}
 .grid .c.today{box-shadow:inset 0 0 0 1.5px var(--brass-lo)}
 .grid .c.sel{background:#17130f;color:var(--cream)}
-.grid .c.sel::after{background:var(--brass)}
+.grid .c.sel .ms i{background:var(--brass)}
+.grid .c.sel .ms i.n{background:var(--cream)}
 .key{display:flex;justify-content:center;gap:22px;margin:14px 0 0;font-size:12.5px;color:var(--soft)}
 .key i{display:inline-block;width:6px;height:6px;margin-right:8px;background:var(--brass-lo);transform:rotate(45deg) translateY(-2px)}
 .key i.n{background:#17130f}
@@ -117,6 +139,50 @@ input.v{position:absolute;opacity:0;pointer-events:none}
 .notice.flat{margin:28px auto 0}
 .rule{max-width:620px;margin:0 auto}
 
+/* urgent: garnet instead of marble, and it says when */
+.notice.urgent{background:linear-gradient(180deg,#7d1b21,#5c1217);box-shadow:0 22px 34px -20px rgba(60,10,10,.8),0 2px 3px rgba(60,10,10,.4)}
+.notice.urgent::after{border-color:rgba(255,226,208,.5)}
+.notice.urgent .caps{display:inline-flex;align-items:center;gap:9px;color:#ffd9c6}
+.notice.urgent .caps::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffd9c6}
+.notice.urgent p{color:#f6e3da}
+.notice .since{display:block;margin-top:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#f0c9b8}
+.alert{display:block;padding:11px 16px;text-align:center;text-decoration:none;font-size:14.5px;line-height:1.35;color:#fff;background:#6b151a}
+.alert b{font-weight:600}
+/* the rest of the day's notices: one line each, never a second slab */
+.also{max-width:640px;margin:16px auto 0;text-align:center}
+.also a{display:block;padding:5px 0;text-decoration:none;font-size:16px;color:#3d362d}
+.also a span{color:var(--bronze);font-weight:600}
+.also .all{margin-top:6px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--bronze)}
+.day .grp{margin:16px 0 4px;padding:14px 16px 12px;text-align:center;background:#17130f;color:var(--cream)}
+.day .grp .caps{color:var(--brass)}
+.day .grp a{padding:8px 0 0;color:var(--cream)}
+.day .grp a span{display:block;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--brass-hi)}
+.day .grp a b{font-family:'Marcellus',serif;font-weight:400;font-size:20px}
+.sec{margin:34px 0 6px;text-align:center}
+
+/* the card in a resident's hand */
+.cardwrap{padding:34px 22px 0;display:grid;gap:18px;justify-items:center}
+.rcard{position:relative;width:100%;max-width:330px;aspect-ratio:86/54;padding:20px 22px;color:var(--cream);background:#0e0d0e url(../tex/marble-dark.jpg) 30% 40%/900px;border-radius:12px;box-shadow:0 26px 40px -22px rgba(40,28,10,.85)}
+.rcard::after{content:"";position:absolute;inset:8px;border:1px solid rgba(215,180,110,.55);border-radius:7px;pointer-events:none}
+.rcard .wm{font-family:'Marcellus',serif;font-size:17px;letter-spacing:.22em}
+.rcard small{display:block;margin-top:3px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--brass)}
+.rcard .line{position:absolute;left:22px;bottom:20px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#b8ab96}
+.rcard.back{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;color:var(--ink);background:#f4f2ee url(../tex/marble-pale.jpg) 0 0/700px}
+.rcard.back::after{border-color:rgba(166,124,54,.6)}
+.rcard.back svg{display:block;width:118px;height:118px}
+.rcard.back p{margin:0;font-size:12.5px;line-height:1.45;color:#4a4136}
+.rcard.back b{display:block;margin-top:8px;font-family:'Marcellus',serif;font-weight:400;font-size:17px;letter-spacing:.16em;color:#2b2620}
+.steps{max-width:560px;margin:26px auto 0;padding:0 22px;text-align:center}
+.steps p{margin:0 0 12px;color:#3d362d}
+.glyph{display:block;width:64px;height:64px;margin:0 auto 14px}
+.sheet .btn + .btn{margin-top:12px}
+.thisphone{max-width:560px;margin:44px auto 0;padding:0 22px;text-align:center}
+.thisphone h2{font-size:clamp(24px,5.6vw,30px);line-height:1.2}
+.thisphone p{margin:10px 0 0;color:#3d362d}
+
+/* a short page ends in the dark footer, not in a strip of stone beneath it */
+html{background:#14110e}
+
 /* sign-in */
 .or{display:flex;align-items:center;gap:14px;max-width:560px;margin:26px auto 0;padding:0 22px;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--soft)}
 .or::before,.or::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--brass-lo))}
@@ -154,7 +220,7 @@ def foot(contact=False):
 
 
 def page(here, body, cls=""):
-    i = [f for f, _, _ in SCREENS].index(here)
+    i = [s[0] for s in SCREENS].index(here)
     nxt = SCREENS[(i + 1) % len(SCREENS)]
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -182,19 +248,59 @@ def row(dow, d, title, when, sub, tag="", state=""):
 
 
 # ------------------------------------------------------------------ home
+URGENT = ("Happening now", "One elevator is out of service",
+          "The other two are running. Please allow a few extra minutes, and we will say here the moment it is back.",
+          "Since 8:40 AM")
+TODAYS = [("7:00 AM to noon", "Parking ramp closed for cleaning"),
+          ("10:00 AM to 2:00 PM", "Fire and life safety testing")]
+
+
+def doors_html():
+    link = {"club": "calendar.html", "hosting": "hosting.html", "notes": "notes.html", "building": "notices.html"}
+    out = ""
+    for i, (k, t, s, img, op) in enumerate(DOORS):
+        href = link.get(k, "#")
+        if i < 2:
+            out += (f'<a class="door pic" href="{href}"><img src="../img/{img}.jpg" alt="" style="object-position:{op}">'
+                    f'<div class="t"><h3>{t}</h3><p>{s}</p></div></a>')
+        else:
+            out += f'<a class="door slab" href="{href}" style="--p:{BLEND_POS[i]}"><div class="t"><h3 class="cut">{t}</h3><p>{s}</p></div></a>'
+    return out
+
+
+def busy():
+    """Tuesday, January 19: one thing has gone wrong and two more are planned."""
+    week = (row("Tue", 19, "2 building notices", "From 7:00 AM", "Parking ramp, and fire and life safety testing.", "Building notice")
+            + row("Tue", 19, "Happy Hour", "5:30 PM", "The full bar, at The Residents&rsquo; Club.")
+            + row("Tue", 19, "Board Meeting", "6:00 PM", "The Dining Room.")
+            + row("Wed", 20, "Caf&eacute; 181", "7:00 AM", "Coffee and pastries in the South Lounge."))
+    also = "".join(f'<a href="notices.html"><span>{w}</span> &middot; {t}</a>' for w, t in TODAYS)
+    return f"""
+{head("index.html", True)}
+<div class="hero"><img src="../img/lounge.jpg" alt="" style="object-position:62% 50%">
+  <div class="say"><div class="orn"><i></i></div><h1>Welcome home</h1><p>The Club, the building and the neighborhood, in one place.</p></div></div>
+<div class="wrap">
+<a class="notice urgent" href="notices.html"><span class="caps">{URGENT[0]}</span><h2>{URGENT[1]}</h2><p>{URGENT[2]}</p><span class="since">{URGENT[3]}</span></a>
+<div class="also"><span class="caps">Also today</span>{also}<a class="all" href="notices.html">All notices</a></div>
+<section>
+  <div class="lead"><div class="orn"><i></i></div><span class="caps">This week</span><h2 class="cut">At 181 Fremont</h2></div>
+  <div class="week">{week}</div>
+  <a class="more" href="calendar.html">The full calendar</a>
+</section>
+<section>
+  <div class="lead"><div class="orn"><i></i></div><span class="caps">181 Fremont</span><h2 class="cut">Everything else</h2></div>
+  <div class="doors">{doors_html()}</div>
+</section>
+</div>
+{foot()}
+"""
+
+
 def home():
     rows = [EVENTS[0], NOTICE_ROW, EVENTS[1], EVENTS[2]]
     week = "".join(row(dow, d, t, tm, s, "Building notice" if r is NOTICE_ROW else "")
                    for r in rows for dow, d, mo, tm, t, s in [r])
-    link = {"club": "calendar.html", "hosting": "hosting.html", "notes": "notes.html", "building": "notices.html"}
-    doors = ""
-    for i, (k, t, s, img, op) in enumerate(DOORS):
-        href = link.get(k, "#")
-        if i < 2:
-            doors += (f'<a class="door pic" href="{href}"><img src="../img/{img}.jpg" alt="" style="object-position:{op}">'
-                      f'<div class="t"><h3>{t}</h3><p>{s}</p></div></a>')
-        else:
-            doors += f'<a class="door slab" href="{href}" style="--p:{BLEND_POS[i]}"><div class="t"><h3 class="cut">{t}</h3><p>{s}</p></div></a>'
+    doors = doors_html()
     return f"""
 {head("index.html", True)}
 <div class="hero"><img src="../img/lounge.jpg" alt="" style="object-position:62% 50%">
@@ -216,7 +322,15 @@ def home():
 
 
 # ------------------------------------------------------------------ calendar
-YEAR, MONTH, TODAY, PICK = 2027, 1, 5, 7
+YEAR, MONTH, TODAY, PICK = 2027, 1, 5, 19
+
+
+def clock(when):
+    first = when.split(" to ")[0].replace("noon", "12:00 PM")
+    try:
+        return datetime.datetime.strptime(first, "%I:%M %p")
+    except ValueError:
+        return datetime.datetime.min                              # "All day" leads
 
 
 def month_events():
@@ -234,10 +348,14 @@ def month_events():
             add(day, "5:30 PM", "Happy Hour", "The full bar, at The Residents&rsquo; Club.")
     add(7, "9:00 AM to 1:00 PM", "Elevator service", "One elevator out for maintenance.", "Building notice")
     add(12, "4:30 PM", "Book Club", "This month&rsquo;s book, and a glass of something.")
+    add(19, "7:00 AM to noon", "Parking ramp closed for cleaning", "Use the Fremont Street entrance.", "Building notice")
+    add(19, "10:00 AM to 2:00 PM", "Fire and life safety testing", "Alarms will sound briefly. No need to leave your home.", "Building notice")
+    add(19, "6:00 PM", "Board Meeting", "The Dining Room.")
+    add(11, "All day, through January 13", "Window washing, north side", "Keep north windows closed during the day.", "Building notice")
     add(15, "6:30 PM", "A Winter Table", "Community Dinner in the Dining Room.")
     add(23, "3:00 PM", "The Dumpling Table", "A Culinary Experience, hands on.")
     for day in ev:
-        ev[day].sort(key=lambda r: datetime.datetime.strptime(r[0].split(" to ")[0], "%I:%M %p"))
+        ev[day].sort(key=lambda r: (not r[3], clock(r[0])))        # the building first, then by the hour
     return ev
 
 
@@ -249,19 +367,24 @@ def cal():
     cells += "<span></span>" * lead
     for day in range(1, calendar.monthrange(YEAR, MONTH)[1] + 1):
         cls = ["c"]
-        if day in ev:
-            cls.append("has")
-            if any(r[3] for r in ev[day]):
-                cls.append("note")
+        marks = ""
+        if day in ev:                                            # one mark for events, one for the building
+            marks = ('<span class="ms">' + ("<i></i>" if any(not r[3] for r in ev[day]) else "")
+                     + ('<i class="n"></i>' if any(r[3] for r in ev[day]) else "") + "</span>")
         if day == TODAY:
             cls.append("today")
         if day == PICK:
             cls.append("sel")
-        cells += f'<a class="{" ".join(cls)}" href="#">{day}</a>'
-    picked = "".join(
-        f'<a href="event.html">{"<span class=\"tag\">" + tag + "</span><br>" if tag else ""}'
-        f'<span class="when">{when}</span><h3 class="cut">{title}</h3><p>{sub}</p></a>'
-        for when, title, sub, tag in ev[PICK])
+        cells += f'<a class="{" ".join(cls)}" href="#">{day}{marks}</a>'
+    said = [r for r in ev[PICK] if r[3]]
+    picked = ""
+    if said:
+        picked += ('<div class="grp"><span class="caps">From the building</span>'
+                   + "".join(f'<a href="notices.html"><span>{when}</span><b>{title}</b></a>' for when, title, sub, tag in said)
+                   + "</div>")
+    picked += "".join(
+        f'<a href="event.html"><span class="when">{when}</span><h3 class="cut">{title}</h3><p>{sub}</p></a>'
+        for when, title, sub, tag in ev[PICK] if not tag)
     rows, last_week = "", None
     for day in sorted(ev):
         if day < TODAY:
@@ -272,8 +395,16 @@ def cal():
             label = "This week" if last_week is None else f"Week of January {max(wk.day, 1) if wk.month == MONTH else 1}"
             rows += f'<div class="wk">{label}</div>'
             last_week = wk
-        for when, title, sub, tag in ev[day]:
+        said = [r for r in ev[day] if r[3]]
+        if len(said) == 1:
+            when, title, sub, tag = said[0]
             rows += row(dt.strftime("%a"), day, title, when, sub, tag)
+        elif said:                                               # a day's notices fold into one row
+            rows += row(dt.strftime("%a"), day, f"{len(said)} building notices", "From " + said[0][0].split(" to ")[0],
+                        ", and ".join(n if k == 0 else n[0].lower() + n[1:] for k, n in enumerate(r[1].split(" for ")[0] for r in said)) + ".", "Building notice")
+        for when, title, sub, tag in ev[day]:
+            if not tag:
+                rows += row(dt.strftime("%a"), day, title, when, sub)
     return f"""
 {head("calendar.html", False)}
 <div class="pagehead"><div class="orn"><i></i></div><span class="caps">The calendar</span>
@@ -285,7 +416,7 @@ def cal():
   <div class="monthview">
     <div class="grid slab">{cells}</div>
     <div class="key"><span><i></i>An event</span><span><i class="n"></i>A notice from the building</span></div>
-    <div class="day"><div class="orn"><i></i></div><h2 class="cut">Thursday, January 7</h2>{picked}</div>
+    <div class="day"><div class="orn"><i></i></div><h2 class="cut">Tuesday, January 19</h2>{picked}</div>
   </div>
   <div class="listview"><div class="week">{rows}</div></div>
 </div>
@@ -343,6 +474,7 @@ def my():
             + row("Fri", 15, "A Winter Table", "6:30 PM", "The Dining Room", state="Confirmed &middot; 2 seats")
             + row("Sat", 23, "The Dumpling Table", "3:00 PM", "The Residents&rsquo; Club", state="Waitlist &middot; second in line"))
     return f"""
+<a class="alert" href="notices.html"><b>One elevator is out of service.</b> Allow a few extra minutes.</a>
 {head("my.html", False)}
 <div class="pagehead"><div class="orn"><i></i></div><span class="caps">Unit 42B</span>
   <h1 class="cut">My RSVPs</h1></div>
@@ -351,7 +483,9 @@ def my():
 <div class="pocket"><div class="orn"><i></i></div><h2 class="cut">Your own calendar</h2>
   <p>Subscribe once, and your RSVPs appear in your phone&rsquo;s calendar and keep themselves current.</p>
   <a class="btn q" href="#">Subscribe</a></div>
-<p class="fine"><a href="signin.html">Sign out on this device</a></p>
+<div class="thisphone"><div class="orn"><i></i></div><h2 class="cut">This phone remembers you</h2>
+  <p>It signs you in with your face or fingerprint, and stays signed in while you keep visiting.</p></div>
+<p class="fine"><a href="welcome.html">Sign out</a> &middot; <a href="signin.html">Forget this phone</a></p>
 {foot()}
 """
 
@@ -383,18 +517,22 @@ def notes():
 
 
 def notices():
-    rows = (row("Mon", 11, "Window washing, north side", "January 11 to 13", "Keep north windows closed during the day.")
-            + row("Tue", 19, "Fire alarm test", "10:00 AM", "About fifteen minutes. No need to leave your home."))
+    today = (row("Tue", 19, "Parking ramp closed for cleaning", "7:00 AM to noon", "Use the Fremont Street entrance.")
+             + row("Tue", 19, "Fire and life safety testing", "10:00 AM to 2:00 PM", "Alarms will sound briefly. No need to leave your home."))
+    later = (row("Mon", 25, "Window washing, south side", "January 25 to 27", "Keep south windows closed during the day.")
+             + row("Thu", 28, "Lobby floor care", "After 10:00 PM", "The side entrance stays open."))
     return f"""
 {head("notices.html", False)}
 <div class="pagehead"><div class="orn"><i></i></div><span class="caps">From the building</span>
   <h1 class="cut">Notices</h1></div>
 <div class="wrap">
-  <div class="notice flat"><span class="caps">This week</span><h2>{NOTICE[1]}</h2><p>{NOTICE[2]}</p></div>
-  <section><div class="lead"><div class="orn"><i></i></div><span class="caps">Coming up</span></div>
-  <div class="week">{rows}</div></section>
+  <div class="notice urgent flat"><span class="caps">{URGENT[0]}</span><h2>{URGENT[1]}</h2><p>{URGENT[2]}</p><span class="since">{URGENT[3]}</span></div>
+  <div class="sec"><div class="orn"><i></i></div><span class="caps">Today, Tuesday, January 19</span></div>
+  <div class="week">{today}</div>
+  <div class="sec"><div class="orn"><i></i></div><span class="caps">Coming up</span></div>
+  <div class="week">{later}</div>
 </div>
-<p class="fine">Each notice also sits on its day in the <a href="calendar.html">calendar</a>.</p>
+<p class="fine">Each notice also sits on its day in the <a href="calendar.html">calendar</a>, and comes down when it is over.</p>
 {foot(True)}
 """
 
@@ -423,34 +561,97 @@ def hosting():
 """
 
 
+def qr_svg(text):
+    """The square on the card, drawn by the site's own QR maker."""
+    import qrcode
+    q = qrcode.QRCode(border=0, box_size=1, error_correction=qrcode.constants.ERROR_CORRECT_M)
+    q.add_data(text)
+    q.make(fit=True)
+    m = q.get_matrix()
+    n = len(m)
+    d = "".join(f"M{x} {y}h1v1h-1z" for y, r in enumerate(m) for x, on in enumerate(r) if on)
+    return f'<svg viewBox="-1 -1 {n + 2} {n + 2}" role="img" aria-label="The square on the card"><path d="{d}" fill="#17130f"/></svg>'
+
+
+FACE = ('<svg class="glyph" viewBox="0 0 64 64" fill="none" stroke="#a67c36" stroke-width="2.4" stroke-linecap="round">'
+        '<path d="M8 20v-6a6 6 0 0 1 6-6h6M44 8h6a6 6 0 0 1 6 6v6M56 44v6a6 6 0 0 1-6 6h-6M20 56h-6a6 6 0 0 1-6-6v-6"/>'
+        '<path d="M23 25v5M41 25v5M32 25v10l-3 2M23 42c5 5 13 5 18 0"/></svg>')
+
+
+def card():
+    return f"""
+{head("signin.html", False)}
+<div class="pagehead"><div class="orn"><i></i></div><span class="caps">Step one</span>
+  <h1 class="cut">The card</h1>
+  <p>The card from Resident Experiences, now with a square on it.</p></div>
+<div class="cardwrap">
+  <div class="rcard"><span class="wm">181 FREMONT</span><small>The Residents&rsquo; Club</small><span class="line">Your key to 181residents.com</span></div>
+  <div class="rcard back">{qr_svg("https://181residents.com/signin")}
+    <div><p>Point your camera here, and this phone signs in.</p><b>XXXX-XXXX</b></div></div>
+</div>
+<div class="steps"><p>No typing. The square holds the same code that is printed beside it, so a lost card is replaced at the front desk exactly as it is today, and the old one stops working.</p></div>
+<p class="proposal">The square shown is a sample.</p>
+{foot()}
+"""
+
+
 def signin():
     return f"""
 {head("signin.html", False)}
 <div class="pagehead"><div class="orn"><i></i></div><span class="caps">Residents</span>
   <h1 class="cut">Sign in</h1>
   <p>Once on this phone, and it remembers you.</p></div>
-<div class="wrap"><div class="sheet slab" style="--p:-300px -180px">
-  <a class="btn wide" href="my.html">Use Face ID or fingerprint</a>
-</div></div>
-<div class="or">or</div>
-<div class="wrap"><form class="sheet slab" style="--p:-460px -80px;margin-top:22px" action="my.html">
+<div class="wrap"><form class="sheet slab" style="--p:-460px -80px" action="remember.html">
   <label class="caps" for="c">Resident code</label>
   <input class="code" id="c" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX">
-  <a class="btn q wide" href="my.html">Sign in with my code</a>
+  <a class="btn wide" href="remember.html">Sign in</a>
 </form></div>
-<p class="fine">Have your card? Point your camera at the square on it, and this phone signs in on its own.</p>
+<p class="fine">Have your card? Point your camera at the square on it instead, and skip the typing.</p>
 <p class="fine">No card, or lost it? The front desk can hand you a fresh one any hour of the day.</p>
-<p class="proposal">A proposal, not how sign-in works today.</p>
+{foot()}
+"""
+
+
+def remember():
+    return f"""
+{head("signin.html", False)}
+<div class="pagehead"><div class="orn"><i></i></div><span class="caps">Welcome, Unit 42B</span>
+  <h1 class="cut">Remember this phone?</h1>
+  <p>Next time, sign in with your face or fingerprint. No code.</p></div>
+<div class="wrap"><div class="sheet slab" style="--p:-300px -180px">{FACE}
+  <a class="btn wide" href="my.html">Yes, remember this phone</a>
+  <a class="btn q wide" href="my.html">Not now</a>
+</div></div>
+<p class="fine">Your face or fingerprint never leaves your phone. We keep only a key your phone makes for this site, and nothing is shared with anyone else.</p>
+{foot()}
+"""
+
+
+def welcome():
+    return f"""
+{head("signin.html", False)}
+<div class="pagehead"><div class="orn"><i></i></div><span class="caps">181 Fremont</span>
+  <h1 class="cut">Welcome back</h1></div>
+<div class="wrap"><div class="sheet slab" style="--p:-120px -520px">{FACE}
+  <a class="btn wide" href="my.html">Sign in</a>
+</div></div>
+<p class="fine"><a href="signin.html">Use my resident code instead</a></p>
+<p class="fine">Most days you will not see this page at all. While you keep visiting, this phone stays signed in.</p>
 {foot()}
 """
 
 
 # ------------------------------------------------------------------ the cover
 def cover():
-    phones = "".join(
-        f'<figure><div class="phone"><iframe src="blend/{f}" title="{t}" loading="lazy"></iframe></div>'
-        f'<figcaption><b>{t}</b><span>{line}</span><a href="blend/{f}">Open it</a></figcaption></figure>'
-        for f, t, line in SCREENS)
+    def phones(group):
+        return "".join(
+            f'<figure><div class="phone"><iframe src="blend/{f}" title="{t}" loading="lazy"></iframe></div>'
+            f'<figcaption><b>{t}</b><span>{line}</span><a href="blend/{f}">Open it</a></figcaption></figure>'
+            for f, t, line, g in SCREENS if g == group)
+
+    def desk(f, t):
+        return (f'<div class="desk"><iframe src="admin/{f}" title="{t}" loading="lazy"></iframe></div>'
+                f'<p><a href="admin/{f}">Open {t}</a></p>')
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -476,7 +677,7 @@ figcaption b{{display:block;font-family:'Marcellus',Georgia,serif;font-weight:40
 figcaption span{{display:block}}
 a{{color:#1b3a6b}}
 .desk{{margin-top:24px;border-radius:10px;overflow:hidden;height:760px;box-shadow:0 0 0 1px #cfcac2,0 30px 50px -28px rgba(0,0,0,.45)}}
-.desk + p{{margin-top:12px}}
+.desk + p{{margin-top:12px;margin-bottom:8px}}
 footer{{padding-top:44px;padding-bottom:60px;color:#6b6761;font-size:15px}}
 </style>
 </head>
@@ -487,13 +688,16 @@ footer{{padding-top:44px;padding-bottom:60px;color:#6b6761;font-size:15px}}
   Each phone scrolls. Sample content throughout, and nothing here is published.</p>
 </header>
 <section><h2>For residents</h2>
-  <div class="row">{phones}</div></section>
+  <div class="row">{phones("res")}</div></section>
+<section><h2>Signing in</h2>
+  <p>Three steps, all our own: no outside company, no tracking. The resident code stays as the way in when all else fails.</p>
+  <div class="row">{phones("in")}</div></section>
 <section><h2>For staff</h2>
   <p>Not in the resident look on purpose: plain, dense and quick, the way working software is.</p>
-  <div class="desk"><iframe src="admin/event.html" title="The event editor" loading="lazy"></iframe></div>
-  <p><a href="admin/event.html">Open the event editor</a></p>
-  <div class="desk"><iframe src="admin/events.html" title="The events list" loading="lazy"></iframe></div>
-  <p><a href="admin/events.html">Open the events list</a></p></section>
+  {desk("notice.html", "the notice form")}
+  {desk("notices.html", "the notices list")}
+  {desk("event.html", "the event editor")}
+  {desk("events.html", "the events list")}</section>
 <footer>The first three looks are kept at <a href="looks.html">looks.html</a>.
 The Building and The Neighborhood are examples of where the site could grow, not features that exist.</footer>
 </body>
@@ -501,7 +705,8 @@ The Building and The Neighborhood are examples of where the site could grow, not
 """
 
 
-BUILD = {"index.html": (home, "home"), "calendar.html": (cal, ""), "event.html": (event, "info"),
+BUILD = {"index.html": (home, "home"), "busy.html": (busy, "home"), "card.html": (card, ""),
+         "remember.html": (remember, ""), "welcome.html": (welcome, ""), "calendar.html": (cal, ""), "event.html": (event, "info"),
          "rsvp.html": (rsvp, ""), "my.html": (my, ""), "notes.html": (notes, ""),
          "notices.html": (notices, ""), "hosting.html": (hosting, "info"), "signin.html": (signin, "")}
 
