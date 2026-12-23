@@ -802,6 +802,8 @@ figcaption span{{display:block}}
 a{{color:#1b3a6b}}
 .desk{{margin-top:24px;border-radius:10px;overflow:hidden;height:760px;box-shadow:0 0 0 1px #cfcac2,0 30px 50px -28px rgba(0,0,0,.45)}}
 .desk + p{{margin-top:12px;margin-bottom:8px}}
+.paperf{{height:auto;aspect-ratio:8.5/12.9;border-radius:4px;overflow:hidden;background:#d9d6d0;box-shadow:0 0 0 1px #cfcac2,0 30px 50px -28px rgba(0,0,0,.45)}}
+figure.sheetf{{width:400px}}
 footer{{padding-top:44px;padding-bottom:60px;color:#6b6761;font-size:15px}}
 </style>
 </head>
@@ -824,6 +826,15 @@ footer{{padding-top:44px;padding-bottom:60px;color:#6b6761;font-size:15px}}
   {desk("staff.html", "the staff list")}
   {desk("event.html", "the event editor")}
   {desk("events.html", "the events list")}</section>
+<section><h2>On paper</h2>
+  <p>One letter page, 8.5 by 11, made from the notice or the event itself. Read standing, a few feet away:
+  one title, the day and hours, one sentence, and a square that leads to the page that stays current.</p>
+  <div class="row">{"".join(
+      f'<figure class="sheetf"><div class="paperf"><iframe src="sheets/{f}" title="{t}" loading="lazy"></iframe></div>'
+      f'<figcaption><b>{t}</b><span>{line}</span><a href="sheets/{f}">Open it</a></figcaption></figure>'
+      for f, t, line in (("notice.html", "A notice", "Every floor's hour, since paper cannot know who is reading."),
+                         ("urgent.html", "An urgent notice", "Told apart by its color and the bar across the top."),
+                         ("event.html", "An event", "The photograph leads, and the square leads to the RSVP.")))}</div></section>
 <footer>The first three looks are kept at <a href="looks.html">looks.html</a>.
 The Building and The Neighborhood are examples of where the site could grow, not features that exist.</footer>
 </body>

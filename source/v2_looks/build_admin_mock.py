@@ -390,6 +390,8 @@ def event():
     <li class="ok">Description</li><li class="no">No photograph in the kit yet</li></ul></div>
   <div class="card"><h2>Asset kit</h2><div class="kit"><code>2027-01-15_a-winter-table</code>
     Every file in the kit carries this name. <a href="#">Add files</a></div></div>
+  <div class="card"><h2>On paper {i("One letter page for the elevator or the lobby frame, made from this event: its photograph, title, day and place, and a square that leads to the RSVP. Nothing is typed twice.")}</h2>
+    <div class="say" style="padding-bottom:16px"><a class="b" href="../sheets/event.html">Print the sheet</a></div></div>
 </aside>
 </div>
 """
@@ -571,7 +573,7 @@ def notice_up():
       <p>Alarms and strobes for the whole 45 minutes. Being out for that hour is the easy way through it.</p></div>
     <p class="note">Each resident sees their own floor&rsquo;s hour. <a href="../blend/notice.html">Open the notice</a></p></div>
   <div class="card"><h2>Say it once {i("The email and the elevator posting go out the way they do now. These carry the same words as the notice, so nothing is typed twice, and the sheet&rsquo;s square leads to the notice, which stays current after the paper is up.")}</h2>
-    <div class="say"><a class="b" href="#">Copy the words for the email</a><a class="b" href="#">Print the sheet for the elevator</a></div>
+    <div class="say"><a class="b" href="#">Copy the words for the email</a><a class="b" href="../sheets/notice.html">Print the sheet for the elevator</a></div>
     <div class="paper"><small>181 FREMONT</small><b>Fire and life safety testing</b><em>Tuesday, January 19 &middot; 10:00 AM to 1:00 PM</em>
       <p>Alarms and strobes, floor by floor from the top down. Each floor has its own 45 minutes.</p>
       <div class="sq">{qr_svg("https://181residents.com/n/fire-and-life-safety")}<span>Your own floor&rsquo;s hour, and anything that changes, is here.</span></div></div></div>

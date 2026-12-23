@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An urgent notice &middot; the printed sheet &middot; mockup</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#d9d6d0;color:#2b2620;font-family:'Hanken Grotesk',-apple-system,'Segoe UI',sans-serif}
+.mock{display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:center;background:#1b3a6b;color:#fff;font:600 11.5px/1.3 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px}
+.mock a{color:#cfe0ff;text-decoration:underline;text-underline-offset:3px}
+.stage{padding:22px 12px 40px}
+.paper{container-type:inline-size;position:relative;width:min(816px,100%);aspect-ratio:8.5/11;margin:0 auto;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.2),0 26px 44px -26px rgba(0,0,0,.55)}
+.in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6.6cqw 9cqw 8cqw}
+/* a fine brass line just inside the edge: a border, so it prints */
+.in::before{content:"";position:absolute;inset:3.4cqw;border:.14cqw solid #a67c36;pointer-events:none}
+.house{font-family:'Marcellus',Georgia,serif;font-size:2.7cqw;letter-spacing:.34em;margin-right:-.34em;color:#2b2620}
+.orn{display:flex;align-items:center;justify-content:center;gap:1.4cqw;margin:2.4cqw 0 3.8cqw}
+.orn::before,.orn::after{content:"";width:6cqw;border-top:.14cqw solid #a67c36}
+.orn i{width:.9cqw;height:.9cqw;border:.45cqw solid #a67c36;transform:rotate(45deg)}
+.caps{font-size:1.75cqw;letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase;font-weight:700;color:#8a6838}
+h1{margin:2cqw 0 0;font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:7.6cqw;line-height:1.06;color:#2b2620}
+.when{margin-top:3cqw;font-size:2.55cqw;letter-spacing:.16em;text-transform:uppercase;font-weight:700;line-height:1.6}
+.tag{margin-top:2cqw;padding:.8cqw 1.8cqw .7cqw;border:.2cqw solid #2b2620;font-size:1.6cqw;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.say{margin:3.6cqw 0 0;max-width:68cqw;font-size:3.05cqw;line-height:1.42;color:#3d362d}
+.say.big{font-family:'Marcellus',Georgia,serif;font-size:4.7cqw;line-height:1.25;color:#2b2620;max-width:74cqw}
+.hours{margin-top:3.2cqw}
+.hours p{margin:1cqw 0 0;font-size:2.75cqw;color:#2b2620}
+.hours b{font-weight:700;color:#8a6838;margin-left:1.6cqw}
+.also{margin:3cqw 0 0;max-width:66cqw;font-size:2.45cqw;line-height:1.45;color:#6a6055}
+.foot{margin-top:auto;padding-top:2.6cqw;display:flex;align-items:center;gap:3.2cqw;text-align:left}
+.foot svg{flex:none;width:14cqw;height:14cqw}
+.foot b{display:block;font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:3.1cqw;line-height:1.2;color:#2b2620}
+.foot span{display:block;margin-top:.8cqw;font-size:2.1cqw;line-height:1.4;color:#6a6055}
+.fine{margin-top:2.8cqw;font-size:1.45cqw;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#6a6055;line-height:1.7}
+
+/* urgent: a bar across the top and its own color. Both are borders and text, so both print. */
+.urgent .in{border-top:3.2cqw solid #8a1f25;padding-top:10cqw}
+.urgent .in::before{top:3.4cqw;border-color:#8a1f25}
+.urgent .caps,.urgent h1{color:#8a1f25}
+.urgent .orn::before,.urgent .orn::after,.urgent .orn i{border-color:#8a1f25}
+.urgent h1{font-size:9cqw}
+
+/* an event: the photograph leads. A real image, so it prints. */
+.event .in{padding:0 0 6.4cqw}
+.event .in::before{display:none}
+.event .pic{position:relative;width:100%;height:45cqw;flex:none}
+.event .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.event .pic::after{content:"";position:absolute;inset:2.4cqw;border:.14cqw solid #e6c98a}
+.event .house{margin-top:5cqw}
+.event .orn{margin:2cqw 0 3.4cqw}
+.event h1{font-size:8.6cqw}
+.event .foot{padding:0 9cqw}
+
+@page{size:8.5in 11in;margin:0}
+@media print{
+  body{background:#fff}
+  .mock{display:none}
+  .stage{padding:0}
+  .paper{width:8.5in;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="mock"><span>Mockup &middot; the printed sheet &middot; 8.5 by 11</span><a href="notice.html">A notice</a><a href="urgent.html">An urgent one</a><a href="event.html">An event</a><a href="../index.html">All screens</a></div>
+<div class="stage"><article class="paper urgent"><div class="in">
+<div class="house">181 FREMONT</div><div class="orn"><i></i></div>
+<span class="caps">Happening now</span>
+<h1>Elevator K is out of service</h1>
+<div class="when">Since 8:40 AM &middot; Tuesday, January 19</div>
+<p class="say big">Elevator L and the service elevator are running.</p>
+<p class="say">Please allow a few extra minutes.</p>
+<div class="foot"><svg viewBox="-1 -1 31 31" role="img" aria-label="The square on the card"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM9 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM14 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM1 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM27 16h1v1h-1zM1 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM8 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1z" fill="#17130f"/></svg>
+  <div><b>The latest word is here</b><span>This sheet cannot change. The notice on 181residents.com does, the moment there is news.</span></div></div>
+<div class="fine">Marcus &middot; Printed 8:45 AM &middot; Comes down when it is back</div>
+</div></article></div>
+</body>
+</html>
