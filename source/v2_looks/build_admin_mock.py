@@ -38,7 +38,8 @@ to December. Drawn here from them. The form stays short, and what only some
 notices need waits behind switches: more than one day, an hour for each
 floor, a longer word, a letter, an event to point to. "What still works" has
 its own line, because every real notice said it in bold. A third kind, a
-word from the team, for a courtesy reminder or the Holiday Fund. A notice
+word from the team, for a courtesy reminder (the Holiday Fund stays off the
+site, Leo, Dec 23: a matter of personal choice). A notice
 that is up takes updates and can be moved to a new date, so one story stays
 one notice instead of three emails' worth. All clear says it is back, then
 takes the notice down. And since the email and the elevator posting still
@@ -481,7 +482,7 @@ def notice():
     <div class="c12"><div class="kind">
       <label><b>Planned</b><span>Known ahead: a test, an inspection, a closure.</span></label>
       <label class="on u"><b>Urgent</b><span>Happening now, and residents need to know.</span></label>
-      <label><b>A word from the team</b><span>A reminder, a thank you, the Holiday Fund.</span></label></div></div>
+      <label><b>A word from the team</b><span>A courtesy reminder, or a thank you.</span></label></div></div>
   </div></div>
 
   <div class="card"><h2>When</h2><div class="f">

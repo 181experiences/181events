@@ -45,7 +45,8 @@ them). What they asked of the design, and what is drawn here for it:
   told a story over several emails; here that is one notice with updates.
   Three carried a letter. And two were not disruptions at all (a courtesy
   reminder, the Holiday Fund): a third kind, a word from the team, that
-  never wears the urgent look. A planned notice can be saved to a resident's
+  never wears the urgent look. The Holiday Fund itself stays off the site,
+  his word the same day: a matter of personal choice. A planned notice can be saved to a resident's
   calendar like an event, so a moved test moves there too.
 
 This writes every resident screen into blend/ and the cover
