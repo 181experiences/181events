@@ -24,9 +24,11 @@ Each is one letter page, 8.5 by 11, upright. What shaped the layout:
   know who is reading, so the sheet lists every floor.
   The building's logo closes every sheet, at the bottom (Leo, Dec 23: Scott
   loves the branded logo, the building with "181 Fremont Residences", and it
-  goes on the bottom). The file was not on hand when this was drawn. Save it
-  as img/logo-181.svg (or .png) and run this again: it takes the marked
-  place by itself. Until then a stand-in holds the space.
+  goes on the bottom). It is the building's own drawing, read out of the
+  brand folder's Illustrator file by make_logo.py into img/logo-181.svg,
+  shape for shape, and set large enough that its three lines of words read
+  from where a resident stands. It shares the foot of the page with the
+  square, so the two things a sheet always carries sit on one line.
 
 Every size is a share of the page's width, so the same sheet shows whole on
 a phone, on a desk and on paper. No scripts. Sample content.
@@ -65,14 +67,15 @@ h1{margin:2cqw 0 0;font-family:'Marcellus',Georgia,serif;font-weight:400;font-si
 .hours p{margin:.8cqw 0 0;font-size:2.75cqw;color:#2b2620}
 .hours b{font-weight:700;color:#8a6838;margin-left:1.6cqw}
 .also{margin:2.4cqw 0 0;max-width:66cqw;font-size:2.45cqw;line-height:1.45;color:#6a6055}
-.foot{margin-top:auto;padding-top:2.6cqw;display:flex;align-items:center;gap:3.2cqw;text-align:left}
+.base{margin-top:auto;padding-top:3cqw;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:4cqw}
+.foot{flex:1;min-width:0;display:flex;align-items:center;gap:3cqw;text-align:left}
 .foot svg{flex:none;width:12.5cqw;height:12.5cqw}
 .foot b{display:block;font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:3.1cqw;line-height:1.2;color:#2b2620}
 .foot span{display:block;margin-top:.8cqw;font-size:2.1cqw;line-height:1.4;color:#6a6055}
-.fine{margin-top:2.8cqw;font-size:1.45cqw;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#6a6055;line-height:1.7}
+.fine{margin-top:3cqw;font-size:1.45cqw;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#6a6055;line-height:1.7}
 /* the building's logo closes the sheet */
-.brand{margin-top:2.6cqw;flex:none}
-.brand img{display:block;height:9cqw;width:auto;max-width:44cqw;object-fit:contain}
+.brand{flex:none}
+.brand img{display:block;height:17cqw;width:auto}
 .brand.stand{padding:1.3cqw 4.4cqw 1.1cqw;border:.14cqw dashed #a67c36}
 .brand.stand span{display:block;margin-top:.4cqw;font-size:1.5cqw;letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase;font-weight:600;color:#6a6055}
 .brand.stand em{display:block;margin-top:.7cqw;font-style:normal;font-size:1.2cqw;color:#8a6838}
@@ -92,7 +95,7 @@ h1{margin:2cqw 0 0;font-family:'Marcellus',Georgia,serif;font-weight:400;font-si
 .event .pic::after{content:"";position:absolute;inset:2.4cqw;border:.14cqw solid #e6c98a}
 .event .orn{margin:4.6cqw 0 3cqw}
 .event h1{font-size:8.6cqw}
-.event .foot{padding:0 9cqw}
+.event .base{padding-left:9cqw;padding-right:9cqw}
 
 @page{size:8.5in 11in;margin:0}
 @media print{
@@ -141,10 +144,9 @@ def notice():
 <p class="say">Alarms and strobes, floor by floor from the top down. Each floor has its own 45 minutes.</p>
 <div class="hours">{"".join(f"<p>{u}<b>{h}</b></p>" for u, h in hours)}</div>
 <p class="also">Coffee at The Residents&rsquo; Club from 10:00 AM to 12:15 PM, away from the noise.</p>
-<div class="foot">{qr_svg("https://181residents.com/n/fire-and-life-safety")}
-  <div><b>Anything that changes is here first</b><span>Point your camera at the square, or open 181residents.com and choose Notices.</span></div></div>
+<div class="base"><div class="foot">{qr_svg("https://181residents.com/n/fire-and-life-safety")}
+  <div><b>Anything that changes is here first</b><span>Point your camera at the square, or open 181residents.com and choose Notices.</span></div></div>{BRAND}</div>
 <div class="fine">Printed January 14 &middot; Comes down January 19</div>
-{BRAND}
 """
 
 
@@ -156,10 +158,9 @@ def urgent():
 <div class="when">Since 8:40 AM &middot; Tuesday, January 19</div>
 <p class="say big">Elevator L and the service elevator are running.</p>
 <p class="say">Please allow a few extra minutes.</p>
-<div class="foot">{qr_svg("https://181residents.com/n/elevator-k")}
-  <div><b>The latest word is here</b><span>This sheet cannot change. The notice on 181residents.com does, the moment there is news.</span></div></div>
+<div class="base"><div class="foot">{qr_svg("https://181residents.com/n/elevator-k")}
+  <div><b>The latest word is here</b><span>This sheet cannot change. The notice on 181residents.com does, the moment there is news.</span></div></div>{BRAND}</div>
 <div class="fine">Marcus &middot; Printed 8:45 AM &middot; Comes down when it is back</div>
-{BRAND}
 """
 
 
@@ -171,10 +172,9 @@ def event():
 <h1>A Winter Table</h1>
 <div class="when">Friday, January 15 &middot; 6:30 PM<br>The Dining Room</div>
 <p class="say">One long table, set for the season. Three courses, served family style, with wine poured alongside.</p>
-<div class="foot">{qr_svg("https://181residents.com/q/a-winter-table")}
-  <div><b>RSVP by Wednesday, January 13</b><span>Point your camera at the square, or open 181residents.com.</span></div></div>
+<div class="base"><div class="foot">{qr_svg("https://181residents.com/q/a-winter-table")}
+  <div><b>RSVP by Wednesday, January 13</b><span>Point your camera at the square, or open 181residents.com.</span></div></div>{BRAND}</div>
 <div class="fine">The Residents&rsquo; Club &middot; Resident Experiences</div>
-{BRAND}
 """
 
 
