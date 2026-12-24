@@ -514,7 +514,7 @@ def neighborhood():
 NAV = [("Dashboard", "index.html"), ("Events", "events.html"), ("Calendar", "calendar.html"), ("Notices", "notices.html"),
        ("Residents", "residents.html"), ("Services", "requests.html"), ("Operations", "bar.html"),
        ("Developer", "pages.html"), ("Settings", "settings.html")]
-SUBS = {"Residents": [("residents.html", "Roster"), ("rsvps.html", "RSVPs"), ("messages.html", "Messages"), ("board.html", "Neighbor Notes")],
+SUBS = {"Residents": [("residents.html", "Roster"), ("messages.html", "Messages"), ("board.html", "Neighbor Notes")],
         "Developer": [("pages.html", "Pages"), ("assets.html", "Assets")],
         "Settings": [("settings.html", "The shelf"), ("staff.html", "Staff")]}
 SERV = (("Requests", "requests.html"), ("The directory", "directory.html"), ("Neighborhood", "neighborhood.html"), ("Black Book", "blackbook.html"))
@@ -574,6 +574,26 @@ table.heat{border-collapse:separate;border-spacing:2px;min-width:0}
 td .sw{display:inline-block;vertical-align:middle}
 /* the rest of the staff side */
 .log li:first-child{border-top:0}
+/* the RSVP list on the dashboard: one fold per date, one row per party */
+.rs{border-top:1px solid var(--line)}
+.rs > summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:52px;padding:8px 18px;cursor:pointer;list-style:none}
+.rs > summary::-webkit-details-marker{display:none}
+.rs > summary::before{content:"\203A";flex:none;width:10px;font-size:20px;line-height:1;color:var(--mute)}
+.rs[open] > summary::before{transform:rotate(90deg)}
+.rs > summary .d{flex:none;width:92px;white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+.rs > summary b{font-weight:600}
+.rs > summary .c{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.rs .rows{padding:0 18px 14px}
+.rr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 0;border-top:1px solid var(--line)}
+.rr .who{flex:1 1 170px;min-width:0}
+.rr .who b{display:block;font-weight:600}
+.rr .who small{font-size:12.5px;color:var(--mute)}
+.rr .acts{gap:6px}
+.rs .foot{display:flex;justify-content:flex-end;padding-top:10px;border-top:1px solid var(--line)}
+.addr{padding:12px 18px}
+.addr > summary{list-style:none;display:inline-flex;cursor:pointer}
+.addr > summary::-webkit-details-marker{display:none}
+.addr .f{padding:14px 0 2px}
 .log li span{flex:0 1 auto;text-align:right}
 .two > *{min-width:0}
 .log li a{color:var(--text);font-weight:600}
@@ -676,6 +696,50 @@ def rsvp_kind(e):
     return k + (", " + esc(e["capacity"]) if k and e["capacity"] else "")
 
 
+def parties(e, k):
+    """Sample parties for a real date. Nobody here is a resident."""
+    out = []
+    for j in range(3 + (k * 2 + e["d"].day) % 3):
+        name, unit = PEOPLE[(k * 3 + j * 2) % len(PEOPLE)]
+        out.append({"name": name, "unit": unit, "count": 1 + (j + k) % 2, "wait": False})
+    if e["capacity"] and not e["guests"] and k % 2 == 0:
+        out[-1]["wait"] = True                              # the last to ask, on a date that is full
+    return out
+
+
+def party_words(e, r):
+    n = r["count"]
+    if e["guests"]:
+        return f'{n} guest{"" if n == 1 else "s"} from outside'
+    return "Just themselves" if n == 1 else f"Party of {n}"
+
+
+def rsvp_fold(e, k, came=None, is_open=False):
+    """One date. Ahead: a Check in button for each party. Passed: who came."""
+    rows, body = parties(e, k), ""
+    heads = sum(r["count"] for r in rows if not r["wait"])
+    waiting = sum(r["count"] for r in rows if r["wait"])
+    for j, r in enumerate(rows):
+        who = f'<span class="who"><b>{r["name"]}</b><small>Unit {r["unit"]} &middot; {"Waitlist, " + party_words(e, r).lower() if r["wait"] else party_words(e, r)}</small></span>'
+        if came is not None:
+            inn = max(0, r["count"] - (1 if j == came else 0))
+            acts = f'<span class="chip {"live" if inn == r["count"] else "draft"}">{inn} of {r["count"]} in</span>'
+        elif r["wait"]:
+            acts = '<span class="acts"><a class="b" href="#">Confirm seats</a><a class="b quiet" href="#">Edit</a><a class="b quiet" href="#">Cancel</a></span>'
+        else:
+            acts = '<span class="acts"><a class="b" href="#">Check in</a><a class="b quiet" href="#">Edit</a><a class="b quiet" href="#">Cancel</a></span>'
+        body += f'<div class="rr">{who}{acts}</div>'
+    if came is not None:
+        count = f'{heads} said yes, {heads - 1} came'
+    elif e["guests"]:
+        count = f'{len(rows)} homes, {heads} guests'
+    else:
+        count = f'{heads} going' + (f', {waiting} waiting' if waiting else "")
+    foot_ = "" if came is not None else '<div class="foot"><a class="b sm quiet" href="#">Print the check-in list</a></div>'
+    return (f'<details class="rs"{" open" if is_open else ""}><summary><span class="d">{short(e["d"])}</span><b>{esc(e["title"])}</b>'
+            f'<span class="c">{count}</span></summary><div class="rows">{body}{foot_}</div></details>')
+
+
 def dashboard():
     waits = [("3 requests wait on a leader", "Services", "requests.html"),
              ("Elevator L inspection is up, and comes down Thursday at 2:00 PM", "Notices", "notice-up.html"),
@@ -685,8 +749,28 @@ def dashboard():
     hh = next((e for e in AHEAD if e["category"] == "Happy Hour"), None)
     if hh:
         waits.append((f'{esc(hh["title"])} is {"tonight" if hh["d"] == NOW else "on " + long(hh["d"])}', "Happy Hour", "bar.html"))
-    soon = "".join(f'<tr><td class="n">{short(e["d"])}</td><td class="n">{e["start"]}</td>'
-                   f'<td class="t"><a href="edit_{file(e)}">{esc(e["title"])}</a></td><td>{rsvp_kind(e) or "No RSVP"}</td></tr>' for e in AHEAD[:6])
+    # Leo, Dec 23: the RSVP list belongs on the dashboard, as it is on the live site: "a simple place to
+    # check in guests/modify an rsvp". One fold per date ahead that takes RSVPs, the next one open.
+    takes = [e for e in AHEAD if e["rsvp"]]
+    shown = [e for e in takes if e["d"] < NOW + day * 28] or takes[:6]          # the four weeks ahead
+    folds = "".join(rsvp_fold(e, k, is_open=(k == 0)) for k, e in enumerate(shown))
+    more = (f'<div class="note" style="padding-top:12px;border-top:1px solid var(--line)">{len(takes) - len(shown)} more dates ahead take RSVPs. '
+            '<a href="events.html">See them all</a></div>') if len(takes) > len(shown) else ""
+    twin = {e["title"]: e for e in takes}                                       # a passed date no longer says how it took RSVPs
+    gone = [dict(e, guests=twin[e["title"]]["guests"], capacity=twin[e["title"]]["capacity"]) for e in EVENTS if e["past"] and e["title"] in twin]
+    past = ('<div class="card"><h2>The last one <span>Who said yes, beside who came</span></h2>'
+            + rsvp_fold(gone[-1], 1, came=1).replace('class="rs"', 'class="rs" style="border-top:0"')
+            + '<div class="note" style="padding-top:12px;border-top:1px solid var(--line)"><a href="events-past.html">Past events</a> keep their lists.</div></div>') if gone else ""
+    events_ = "".join(f'<option>{short(e["d"])} &middot; {esc(e["title"])}</option>' for e in takes)
+    add = f"""<details class="addr"><summary class="b">Add an RSVP for someone</summary><div class="f">
+      <div class="c6"><label class="lab">Person</label><input class="in" placeholder="Name or unit" autocapitalize="words"></div>
+      <div class="c6"><label class="lab">Event</label><select class="in">{events_}</select></div>
+      <div class="c4"><label class="lab">Party, or outside guests</label><select class="in"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+      <div class="c8"><label class="lab">Their names, optional</label><input class="in" autocapitalize="words"></div>
+      <div class="c12"><button class="b pri">Save the RSVP</button></div></div></details>"""
+    help_ = info("Every date ahead that takes RSVPs, with its parties. At the door, tap Check in; a partial count is fine and reads as 2 of 4 in. "
+                 "Edit changes the party or the names, or moves it to another date. Cancel takes them off the list, and you choose whether a note goes. "
+                 "The same capacity and waitlist apply here as on the site, so one queue stays one queue.")
     cats = collections.Counter(e["category"] for e in AHEAD).most_common()
     bars = "".join(f'<div class="hb"><span>{esc(c)}</span><i style="width:{n / cats[0][1] * 100:.0f}%"></i><span>{n}</span></div>' for c, n in cats)
     visits = [4, 7, 3, 6, 2, 1, 3, 8, 4, 9, 3, 2, 5, 9]
@@ -695,14 +779,17 @@ def dashboard():
     body = f"""
 <div class="h"><h1>{long(NOW)}</h1></div>
 <div class="two" style="margin-top:0">
+  <div class="stack"><div class="card" id="rsvps"><h2>RSVPs {help_}</h2>
+      {add}
+      {folds}
+      {more}</div>
+    {past}</div>
   <div class="stack"><div class="card"><h2>Waiting on you</h2>{log(waits)}</div>
-    <div class="card"><h2>Coming up <span>The next six dates on the resident calendar</span></h2>
-      <div style="overflow-x:auto"><table><tbody>{soon}</tbody></table></div></div></div>
-  <div class="charts one"><div class="card"><h2>The calendar ahead, by category</h2><p>{len(AHEAD)} dates, grouped the way the budget lines are.</p>{bars}</div>
-    <div class="card"><h2>Visits, the last two weeks {info("One visit is one person opening the site, however many pages they look at. In a small building two people is a large share, so read these as counts.")}</h2><p>Sample numbers.</p>{cols}</div></div>
+    <div class="charts one"><div class="card"><h2>The calendar ahead, by category</h2><p>{len(AHEAD)} dates, grouped the way the budget lines are.</p>{bars}</div>
+    <div class="card"><h2>Visits, the last two weeks {info("One visit is one person opening the site, however many pages they look at. In a small building two people is a large share, so read these as counts.")}</h2><p>Sample numbers.</p>{cols}</div></div></div>
 </div>
 """
-    return shell("Dashboard", "Dashboard", crumb("Dashboard") + '<a class="b" href="rsvps.html">Add an RSVP for someone</a><a class="b pri" href="event.html">New event</a>', body)
+    return shell("Dashboard", "Dashboard", crumb("Dashboard") + '<a class="b pri" href="event.html">New event</a>', body)
 
 
 def events_list(past):
@@ -857,7 +944,7 @@ def resident_one():
     <div class="c6"><label class="lab">Access ends {info("Only for a temporary stay. The sign-in stops by itself that day.")}</label><input class="in" type="date"></div>
   </div></div>
   <div class="card"><h2>What they are going to</h2><div style="overflow-x:auto"><table><tbody>{rs}</tbody></table></div>
-    <div class="rowline"><a class="b sm" href="rsvps.html">Add an RSVP for them</a></div></div>
+    <div class="rowline"><a class="b sm" href="index.html#rsvps">Add an RSVP for them</a></div></div>
 </div>
 <aside class="rail">
   <div class="card"><h2>Signing in {info("The card carries a square that signs a phone in. After the first time the phone remembers them by face or fingerprint. The code is the way in when all else fails.")}</h2>
@@ -868,23 +955,6 @@ def resident_one():
 </div>
 """
     return shell(name, "Residents", bar, body)
-
-
-def rsvps():
-    e = NEXT
-    party = ["One guest", "Two guests", "One guest", "Two guests", "One guest"] if e["guests"] else ["2 seats", "1 seat", "2 seats", "3 seats", "1 seat"]
-    trs = "".join(f'<tr><td class="n">{u}</td><td class="t"><a href="resident.html">{n}</a></td><td>{party[k]}</td><td>{sw(k < 2)}</td>'
-                  f'<td><a class="lnk" href="#">Change</a><a class="lnk rm" href="#">Remove</a></td></tr>' for k, (n, u) in enumerate(PEOPLE[:5]))
-    opts = "".join(f'<option>{short(x["d"])} &middot; {esc(x["title"])}</option>' for x in AHEAD if x["rsvp"])
-    body = f"""
-<div class="h"><h1>RSVPs</h1>{info("The list the door runs from. Tick someone as they arrive. Adding an RSVP here follows the same capacity and waitlist as the site, so one queue stays one queue.")}</div>
-{sub("Residents", "rsvps.html")}
-<div class="toolsrow"><label class="fld">Event <select class="in">{opts}</select></label><span class="grow"></span>
-  <a class="b" href="#">Print the list</a><a class="b pri" href="#">Add an RSVP for someone</a></div>
-<div class="state"><span><b>{long(e["d"])}</b></span><span>5 homes</span><span>{"7 guests from outside the building" if e["guests"] else "9 seats"}</span></div>
-{grid(["Unit", "Name", "Party", "Arrived", ""], trs)}
-"""
-    return shell("RSVPs", "Residents", crumb("Residents", "RSVPs"), body)
 
 
 def messages():
@@ -1270,7 +1340,7 @@ if __name__ == "__main__":
     # the staff side
     write(OUT_ADMIN, "admin.css", ADMIN_CSS + STAFF_CSS)
     for name, fn in (("index.html", dashboard), ("events.html", lambda: events_list(False)), ("events-past.html", lambda: events_list(True)),
-                     ("residents.html", residents), ("resident.html", resident_one), ("rsvps.html", rsvps), ("messages.html", messages),
+                     ("residents.html", residents), ("resident.html", resident_one), ("messages.html", messages),
                      ("board.html", board), ("blackbook.html", blackbook), ("neighborhood.html", neighborhood_staff),
                      ("pages.html", pages), ("assets.html", assets), ("settings.html", settings),
                      ("bar.html", hh_bar), ("bar-night.html", hh_night), ("bar-patterns.html", hh_patterns),

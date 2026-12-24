@@ -251,6 +251,26 @@ table.heat{border-collapse:separate;border-spacing:2px;min-width:0}
 td .sw{display:inline-block;vertical-align:middle}
 /* the rest of the staff side */
 .log li:first-child{border-top:0}
+/* the RSVP list on the dashboard: one fold per date, one row per party */
+.rs{border-top:1px solid var(--line)}
+.rs > summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:52px;padding:8px 18px;cursor:pointer;list-style:none}
+.rs > summary::-webkit-details-marker{display:none}
+.rs > summary::before{content:"\203A";flex:none;width:10px;font-size:20px;line-height:1;color:var(--mute)}
+.rs[open] > summary::before{transform:rotate(90deg)}
+.rs > summary .d{flex:none;width:92px;white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+.rs > summary b{font-weight:600}
+.rs > summary .c{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.rs .rows{padding:0 18px 14px}
+.rr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 0;border-top:1px solid var(--line)}
+.rr .who{flex:1 1 170px;min-width:0}
+.rr .who b{display:block;font-weight:600}
+.rr .who small{font-size:12.5px;color:var(--mute)}
+.rr .acts{gap:6px}
+.rs .foot{display:flex;justify-content:flex-end;padding-top:10px;border-top:1px solid var(--line)}
+.addr{padding:12px 18px}
+.addr > summary{list-style:none;display:inline-flex;cursor:pointer}
+.addr > summary::-webkit-details-marker{display:none}
+.addr .f{padding:14px 0 2px}
 .log li span{flex:0 1 auto;text-align:right}
 .two > *{min-width:0}
 .log li a{color:var(--text);font-weight:600}
