@@ -224,7 +224,7 @@ input.v{position:absolute;opacity:0;pointer-events:none}
 .sec{margin:34px 0 6px;text-align:center}
 
 /* the card in a resident's hand */
-.cardwrap{padding:34px 22px 0;display:grid;gap:18px;justify-items:center}
+.cardwrap{padding:34px 22px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;justify-items:center}
 .rcard{position:relative;width:100%;max-width:330px;aspect-ratio:86/54;padding:20px 22px;color:var(--cream);background:#0e0d0e url(../tex/marble-dark.jpg) 30% 40%/900px;border-radius:12px;box-shadow:0 26px 40px -22px rgba(40,28,10,.85)}
 .rcard::after{content:"";position:absolute;inset:8px;border:1px solid rgba(215,180,110,.55);border-radius:7px;pointer-events:none}
 .rcard .wm{font-family:'Marcellus',serif;font-size:17px;letter-spacing:.22em}

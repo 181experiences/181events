@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The directory &middot; 181 Fremont admin &middot; mockup</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="mock"><span>Mockup &middot; staff side &middot; real events, sample people</span><a href="../live/index.html">Resident side</a><a href="../index.html">All screens</a></div>
+<div class="app">
+<aside class="side">
+  <div class="brand"><b>181 Fremont</b><span>Resident Experiences</span></div>
+  <a href="index.html">Dashboard</a><a href="events.html">Events</a><a href="calendar.html">Calendar</a><a href="notices.html">Notices</a><a href="residents.html">Residents</a><a href="requests.html" class="on">Services</a><a href="bar.html">Operations</a><a href="pages.html">Developer</a><a href="settings.html">Settings</a>
+  <div class="who">Signed in as<b>Priya</b></div>
+</aside>
+<div class="main">
+<div class="bar"><span class="crumb">Services / <b>The directory</b></span><span class="grow"></span><a class="b quiet" href="../live/directory.html">View it as a resident</a></div>
+<div class="body">
+<div class="h"><h1>The directory</h1><details class="i"><summary>i</summary><p>Businesses cleared to work in the building, each with a certificate of insurance on file. Residents see the ones marked Listed. Leaders add a business and its certificate, and staff can read the list. It looks after itself: a listing steps back the day its certificate runs out, and returns the day the new one is added.</p></details>
+  <span class="grow"></span><div class="seg"><a href="requests.html">Requests</a><a href="directory.html" class="on">The directory</a><a href="neighborhood.html">Neighborhood</a><a href="blackbook.html">Black Book</a></div></div>
+<div class="state"><span><span class="chip live">4 listed</span></span>
+  <span><span class="chip draft">1 runs out within 30 days</span><details class="i"><summary>i</summary><p>It shows here and on the Dashboard thirty days ahead, so the renewal is asked for in good time.</p></details></span>
+  <span><span class="chip urgent">1 stepped back</span><details class="i"><summary>i</summary><p>Its certificate has run out. Residents no longer see it, and it cannot be chosen for a request, until the new certificate is added.</p></details></span></div>
+<div class="tablewrap" style="border-top:1px solid var(--line);border-radius:8px"><table>
+  <thead><tr><th>Business</th><th>Kind</th><th>Certificate runs out</th><th>The three checks <details class="i"><summary>i</summary><p>The endorsement form numbers appear. All six additional insureds are named. The policy is written as primary. The same three as on the requirements page.</p></details></th><th>Residents see it</th><th></th></tr></thead>
+  <tbody><tr><td class="t"><a href="#">Marlowe Strings</a><small>(415) 555-0171</small></td><td>Music</td><td class="t n">Jan 12, 2027<small>a week ago</small></td><td class="n">3 of 3</td><td><span class="chip urgent">Stepped back</span></td><td style="text-align:right"><a class="b sm" href="#">Ask for the renewal</a></td></tr><tr><td class="t"><a href="#">Kestrel Strength</a><small>(415) 555-0163</small></td><td>Personal trainer</td><td class="t n">Feb 9, 2027<small>in 21 days</small></td><td class="n">3 of 3</td><td><span class="chip draft">Listed</span></td><td style="text-align:right"><a class="b sm" href="#">Ask for the renewal</a></td></tr><tr><td class="t"><a href="#">Fogline Bar Service</a><small>(415) 555-0155</small></td><td>Bartenders</td><td class="t n">None on file<small>asked Jan 19</small></td><td class="n"><span style="color:var(--mute)">Not yet</span></td><td><span class="chip draft">Waiting</span></td><td style="text-align:right"><a class="b sm" href="#">Add the certificate</a></td></tr><tr><td class="t"><a href="#">Halcyon Rentals</a><small>(415) 555-0190</small></td><td>Rentals</td><td class="t n">Nov 15, 2027</td><td class="n">2 of 3</td><td><span class="chip draft">Not cleared</span></td><td style="text-align:right"><a class="b sm" href="#">Open</a></td></tr><tr><td class="t"><a href="#">Juniper Lane Catering</a><small>(415) 555-0117</small></td><td>Caterer</td><td class="t n">Apr 30, 2027</td><td class="n">3 of 3</td><td><span class="chip live">Listed</span></td><td style="text-align:right"><a class="b sm" href="#">Open</a></td></tr><tr><td class="t"><a href="#">Tidewater Florals</a><small>(415) 555-0128</small></td><td>Florist</td><td class="t n">Jun 30, 2027</td><td class="n">3 of 3</td><td><span class="chip live">Listed</span></td><td style="text-align:right"><a class="b sm" href="#">Open</a></td></tr><tr><td class="t"><a href="#">Alder &amp; Rye Kitchen</a><small>(415) 555-0142</small></td><td>Private chef</td><td class="t n">Aug 31, 2027</td><td class="n">3 of 3</td><td><span class="chip live">Listed</span></td><td style="text-align:right"><a class="b sm" href="#">Open</a></td></tr></tbody></table></div>
+<div class="two">
+  <div class="card"><h2>Add a business</h2><div class="f">
+    <div class="c6"><label class="lab" for="bn">Name</label><input class="in" id="bn" autocapitalize="words" placeholder="As residents will read it"></div>
+    <div class="c6"><label class="lab" for="bk">Kind</label><select class="in" id="bk"><option>Private chef</option><option>Caterer</option><option>Bartenders</option><option>Personal trainer</option><option>Florist</option><option>Music</option><option>Photography</option><option>Rentals</option></select></div>
+    <div class="c6"><label class="lab" for="be">Email</label><input class="in" id="be" type="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@business.com"></div>
+    <div class="c6"><label class="lab" for="bp">Telephone</label><input class="in" id="bp" type="tel" inputmode="tel" placeholder="(415) 555-0100"></div>
+    <div class="c12"><label class="lab" for="bl">One line for residents</label><input class="in" id="bl" autocapitalize="sentences" placeholder="What they do, in a sentence"></div>
+    <div class="c6"><label class="lab">The certificate <details class="i"><summary>i</summary><p>The PDF their broker sent. It is kept on our own site, with who added it and when.</p></details></label><a class="b" href="#">Choose the PDF</a></div>
+    <div class="c6"><label class="lab" for="bd">It runs out on</label><input class="in" id="bd" type="date"></div>
+    <div class="c12"><div class="opts" style="padding:0">
+      <div class="opt"><span class="sw"></span><span class="name">The endorsement form numbers appear</span></div>
+      <div class="opt"><span class="sw"></span><span class="name">All six additional insureds are named</span></div>
+      <div class="opt"><span class="sw"></span><span class="name">The policy is written as primary</span></div></div></div>
+    <div class="c12"><button class="b pri">Add to the directory</button></div>
+  </div></div>
+  <div class="card"><h2>Kestrel Strength, as residents see it</h2>
+    <div class="pv"><div><small>Personal trainer</small><b>Kestrel Strength</b><em>Insurance on file through<br>February 2027</em></div></div>
+    <div class="note">On Feb 9 this listing steps back by itself unless the renewal is in.</div></div>
+</div>
+</div>
+</div></div>
+</body>
+</html>

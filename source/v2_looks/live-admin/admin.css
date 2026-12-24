@@ -223,11 +223,12 @@ details.i:not([open]) p{display:none}
 .dr small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:var(--mute)}
 .toolsrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
 .plain{border:1px solid var(--line);border-radius:8px}
-.plain td.off{color:var(--mute)}
 .read{max-width:74ch;margin:0 0 18px;font-size:15px}
 .read p{margin:0 0 6px}
 .charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.charts.one{display:block}
 .charts .card{margin:0;padding:0 18px 18px}
+.charts .card + .card{margin-top:16px}
 .charts .card > h2{margin:0 -18px 14px}
 .charts h3{margin:18px 0 0;font-size:13px;font-weight:600}
 .charts p{margin:2px 0 12px;font-size:12.5px;color:var(--mute)}
@@ -248,6 +249,28 @@ table.heat{border-collapse:separate;border-spacing:2px;min-width:0}
 .line code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;padding:9px 10px;border-radius:6px;background:#f1f3f6;color:#2b3442;font:12.5px ui-monospace,Consolas,monospace}
 .card > p.txt{margin:0;padding:14px 18px;max-width:78ch}
 td .sw{display:inline-block;vertical-align:middle}
+/* the rest of the staff side */
+.log li:first-child{border-top:0}
+.log li span{flex:0 1 auto;text-align:right}
+.two > *{min-width:0}
+.log li a{color:var(--text);font-weight:600}
+.two .stack > * + *{margin-top:16px}
+.mcal{display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));min-width:860px;border-top:1px solid var(--line);border-left:1px solid var(--line);background:#fff}
+.mcal > div{min-height:104px;padding:6px 6px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.mcal .dw{min-height:0;padding:8px;font-size:12px;font-weight:600;color:var(--mute);background:#fafbfc}
+.mcal b{display:block;margin-bottom:2px;font-size:12px;font-weight:600;color:var(--mute)}
+.mcal .now{box-shadow:inset 0 0 0 2px var(--accent)}
+.mcal .now b{color:var(--accent)}
+.mcal a{display:block;margin-top:3px;padding:2px 6px;border-radius:4px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--ok-soft);color:#145c39}
+.mcal a.n{background:#1b2330;color:#fff}
+.mcal a.q{background:var(--warn-soft);color:var(--warn)}
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.places .card{margin:0;padding:14px 16px}
+.places b{display:block;font-size:15px;font-weight:600}
+.places small{display:block;color:var(--mute);font-size:12.5px}
+.places p{margin:8px 0 0;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:14px 18px 4px}
+td.w{white-space:normal;min-width:240px;padding-top:8px;padding-bottom:8px;color:#3b4656}
 @media(max-width:1000px){.hh{grid-template-columns:260px minmax(0,1fr)}.charts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
   .hh{grid-template-columns:minmax(0,1fr)}

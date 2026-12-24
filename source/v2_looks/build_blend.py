@@ -201,7 +201,7 @@ input.v{position:absolute;opacity:0;pointer-events:none}
 .sec{margin:34px 0 6px;text-align:center}
 
 /* the card in a resident's hand */
-.cardwrap{padding:34px 22px 0;display:grid;gap:18px;justify-items:center}
+.cardwrap{padding:34px 22px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;justify-items:center}
 .rcard{position:relative;width:100%;max-width:330px;aspect-ratio:86/54;padding:20px 22px;color:var(--cream);background:#0e0d0e url(../tex/marble-dark.jpg) 30% 40%/900px;border-radius:12px;box-shadow:0 26px 40px -22px rgba(40,28,10,.85)}
 .rcard::after{content:"";position:absolute;inset:8px;border:1px solid rgba(215,180,110,.55);border-radius:7px;pointer-events:none}
 .rcard .wm{font-family:'Marcellus',serif;font-size:17px;letter-spacing:.22em}
@@ -989,7 +989,8 @@ def cover():
         for f, t, line in (("index.html", "Home", "What is coming up, straight from the live calendar."),
                            ("calendar.html", "Calendar", "Every month the live site shows. Tap a day and it opens."),
                            ("next.html", "An event", "The live site&rsquo;s own words and its own picture."),
-                           ("my.html", "My calendar", "A sample resident, holding real events.")))
+                           ("my.html", "My calendar", "A sample resident, holding real events."),
+                           ("neighborhood.html", "The neighborhood", "Begun from the Black Book: the tables the front desk already keeps.")))
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1027,15 +1028,19 @@ footer{{padding-top:44px;padding-bottom:60px;color:#6b6761;font-size:15px}}
   <p>Limestone and brass, carried through the resident side, and a staff side that looks like software.
   Each phone scrolls. Sample content throughout, and nothing here is published.</p>
 </header>
-<section><h2>The real calendar, in the new look</h2>
-  <p>Every event on 181residents.com today, drawn in 2.0, with the staff list beside it and the happy hour tracker
-  redrawn as software. The events are real. The resident, the people at the bar and the bar&rsquo;s numbers are samples.</p>
+<section><h2>Walk around 2.0</h2>
+  <p>The whole of 2.0 in two walks, and every link stays inside its walk.
+  <a href="live/index.html">Start on the resident side</a>, or <a href="live-admin/index.html">start on the staff side</a>.
+  The events are the real calendar and the neighborhood is the real Black Book. The residents, the notices,
+  the requests and the bar&rsquo;s numbers are samples, and the screens stand on Tuesday, January 5.</p>
   <div class="row">{real}</div>
-  {desk("events.html", "the real events list", "live-admin")}
-  {desk("bar.html", "the happy hour tracker", "live-admin")}
-  {desk("bar-patterns.html", "the tracker&rsquo;s patterns", "live-admin")}</section>
+  {desk("index.html", "the dashboard", "live-admin")}
+  {desk("edit-next.html", "a real event, in the editor", "live-admin")}
+  {desk("neighborhood.html", "the neighborhood, staff side", "live-admin")}
+  {desk("residents.html", "the roster", "live-admin")}
+  {desk("bar.html", "the happy hour tracker", "live-admin")}</section>
 <section><h2>For residents</h2>
-  <p>The screens below use sample content, to show what the real calendar does not have yet: notices, requests and the rest.</p>
+  <p>From here down, the first drawings, each screen on its own with sample content throughout.</p>
   <div class="row">{phones("res")}</div></section>
 <section><h2>Spaces, services and the directory</h2>
   <p>The next addition. One short request for any room, help chosen from a directory of businesses whose insurance
@@ -1065,7 +1070,7 @@ footer{{padding-top:44px;padding-bottom:60px;color:#6b6761;font-size:15px}}
                          ("urgent.html", "An urgent notice", "Told apart by its color and the bar across the top."),
                          ("event.html", "An event", "The photograph leads, and the square leads to the RSVP.")))}</div></section>
 <footer>The first three looks are kept at <a href="looks.html">looks.html</a>.
-The Building and The Neighborhood are examples of where the site could grow, not features that exist.</footer>
+The Building is an example of where the site could grow, not a feature that exists.</footer>
 </body>
 </html>
 """
