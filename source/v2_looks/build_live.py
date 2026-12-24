@@ -574,23 +574,29 @@ table.heat{border-collapse:separate;border-spacing:2px;min-width:0}
 td .sw{display:inline-block;vertical-align:middle}
 /* the rest of the staff side */
 .log li:first-child{border-top:0}
-/* the RSVP list on the dashboard: one fold per date, one row per party */
-.rs{border-top:1px solid var(--line)}
-.rs > summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:52px;padding:8px 18px;cursor:pointer;list-style:none}
+/* the RSVP list on the dashboard: each date is a block of its own with a shaded heading; its parties sit
+   inside, set in from the heading and lighter, so a date never reads as one more name in the list (Leo, Dec 23) */
+.rs{margin:0 18px 10px;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;background:#fff}
+.rs > summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:48px;padding:8px 14px;cursor:pointer;list-style:none;background:var(--bg)}
 .rs > summary::-webkit-details-marker{display:none}
 .rs > summary::before{content:"\203A";flex:none;width:10px;font-size:20px;line-height:1;color:var(--mute)}
 .rs[open] > summary::before{transform:rotate(90deg)}
+.rs[open]{border-color:var(--accent)}
+.rs[open] > summary{background:var(--accent);color:#fff}
+.rs[open] > summary::before,.rs[open] > summary .d,.rs[open] > summary .c{color:#fff}
 .rs > summary .d{flex:none;width:92px;white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
-.rs > summary b{font-weight:600}
-.rs > summary .c{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
-.rs .rows{padding:0 18px 14px}
+.rs > summary b{font-weight:700}
+.rs > summary .c{margin-left:auto;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
+.rs .rows{padding:2px 14px 0 36px}
 .rr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 0;border-top:1px solid var(--line)}
+.rr:first-child{border-top:0}
 .rr .who{flex:1 1 170px;min-width:0}
-.rr .who b{display:block;font-weight:600}
+.rr .who b{display:block;font-weight:500}
 .rr .who small{font-size:12.5px;color:var(--mute)}
 .rr .acts{gap:6px}
-.rs .foot{display:flex;justify-content:flex-end;padding-top:10px;border-top:1px solid var(--line)}
-.addr{padding:12px 18px}
+.rs .foot{display:flex;justify-content:flex-end;padding:8px 0;border-top:1px solid var(--line)}
+@media(max-width:600px){.rs{margin:0 10px 10px}.rs .rows{padding-left:14px}}
+.addr{padding:14px 18px 16px}
 .addr > summary{list-style:none;display:inline-flex;cursor:pointer}
 .addr > summary::-webkit-details-marker{display:none}
 .addr .f{padding:14px 0 2px}
@@ -759,7 +765,7 @@ def dashboard():
     twin = {e["title"]: e for e in takes}                                       # a passed date no longer says how it took RSVPs
     gone = [dict(e, guests=twin[e["title"]]["guests"], capacity=twin[e["title"]]["capacity"]) for e in EVENTS if e["past"] and e["title"] in twin]
     past = ('<div class="card"><h2>The last one <span>Who said yes, beside who came</span></h2>'
-            + rsvp_fold(gone[-1], 1, came=1).replace('class="rs"', 'class="rs" style="border-top:0"')
+            + rsvp_fold(gone[-1], 1, came=1).replace('class="rs"', 'class="rs" style="margin-top:16px"')
             + '<div class="note" style="padding-top:12px;border-top:1px solid var(--line)"><a href="events-past.html">Past events</a> keep their lists.</div></div>') if gone else ""
     events_ = "".join(f'<option>{short(e["d"])} &middot; {esc(e["title"])}</option>' for e in takes)
     add = f"""<details class="addr"><summary class="b">Add an RSVP for someone</summary><div class="f">
