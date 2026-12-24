@@ -70,7 +70,14 @@ if (NOW.year, NOW.month) == NOTICE_MONTH:
         told = [(w, t, s) for w, t, s, tag in lst if tag]
         if told:
             NOTICES[datetime.date(bb.YEAR, bb.MONTH, n)] = told
-RUNS_ON = {datetime.date(bb.YEAR, bb.MONTH, n) for n in bb.RUNS_ON} if NOTICES else set()
+# Leo, Dec 23: a day with the black mark must open. A notice that runs for days is said once in a list, on
+# its first day, but in the month every one of its days carries the mark and opens to the notice.
+RUNNING = {}
+for d0, told in NOTICES.items():
+    for w, t, s in told:
+        m = re.match(r"\w+ (\d+) to (\d+)$", w)
+        for n in (range(int(m.group(1)), int(m.group(2)) + 1) if m else [d0.day]):
+            RUNNING.setdefault(datetime.date(d0.year, d0.month, n), []).append((w, t, s))
 
 
 def long(d):
@@ -137,6 +144,20 @@ for p in GUIDE:
     p["walk"] = walk(p)
 GUIDE.sort(key=lambda p: (p["walk"], p["name"]))
 NEAR = [p for p in GUIDE if p["walk"] <= 20]
+# Leo, Dec 23: beyond restaurants it holds "coffee, parks and walks, markets, gyms, and dry cleaners".
+# neighborhood_start.json is a starter list from public listings; nobody on the team has confirmed it yet.
+KINDS = [("coffee", "Coffee", "Coffee"), ("parks", "Parks and walks", "A park or a walk"), ("markets", "Markets", "A market"),
+         ("gyms", "Gyms", "A gym"), ("cleaners", "Dry cleaners", "A dry cleaner")]
+START = json.load(io.open(os.path.join(HERE, "neighborhood_start.json"), encoding="utf-8"))
+GATHERED = datetime.date.fromisoformat(START["gathered"])
+EXTRA = START["places"]
+for p in EXTRA:
+    p["walk"] = max(1, walk(p))
+EXTRA.sort(key=lambda p: (p["walk"], p["name"]))
+
+
+def on_foot(p):
+    return p.get("where") or f'About {p["walk"]} minutes on foot'
 BANDS = (("Ten minutes or less, on foot", lambda p: p["walk"] <= 10),
          ("A longer walk", lambda p: 10 < p["walk"] <= 20),
          ("Worth the ride", lambda p: p["walk"] > 20))
@@ -285,19 +306,19 @@ def cal(ym):
     year, month = ym
     last_day = calendar.monthrange(year, month)[1]
     dates = [datetime.date(year, month, n) for n in range(1, last_day + 1)]
-    open_days = [d for d in dates if d in BY or d in NOTICES]             # a day with something to open
+    open_days = [d for d in dates if d in BY or d in RUNNING]             # a day with a mark is a day that opens
     ahead = [d for d in open_days if d >= NOW]
     pick = ahead[0] if ahead else open_days[0]
     cells = "".join(f'<span class="dw">{d}</span>' for d in ("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"))
     cells += "<span></span>" * ((dates[0].weekday() + 1) % 7)             # the week starts on Sunday
     for d in dates:
         cls = "c" + (" today" if d == NOW else "") + (" sel" if d == pick else "")
-        marks = ("<i></i>" if d in BY else "") + ('<i class="n"></i>' if d in NOTICES or d in RUNS_ON else "")
+        marks = ("<i></i>" if d in BY else "") + ('<i class="n"></i>' if d in RUNNING else "")
         marks = f'<span class="ms">{marks}</span>' if marks else ""
         cells += f'<a class="{cls}" href="#d{d.day}">{d.day}{marks}</a>' if d in open_days else f'<span class="{cls}">{d.day}{marks}</span>'
     days = ""
     for d in [x for x in open_days if x != pick] + [pick]:                # the one shown at first comes last
-        ns = NOTICES.get(d, [])
+        ns = RUNNING.get(d, [])
         grp = ('<div class="grp"><span class="caps">From the building</span>'
                + "".join(f'<a href="{notice_href(t)}"><span>{w}</span><b>{t}</b></a>' for w, t, s in ns) + "</div>") if ns else ""
         days += (f'<div class="day{" first" if d == pick else ""}" id="d{d.day}"><div class="orn"><i></i></div><h2 class="cut">{long(d)}</h2>{grp}'
@@ -313,7 +334,7 @@ def cal(ym):
     style = (",".join(on) + "{background:#17130f;color:var(--cream)}" + ",".join(s + " .ms i" for s in on) + "{background:var(--brass)}"
              + ",".join(s + " .ms i.n" for s in on) + "{background:var(--cream)}")
     key = ('<div class="key"><span><i></i>An event</span><span><i class="n"></i>A notice from the building</span></div>'
-           if any(d in NOTICES for d in dates) else "")
+           if any(d in RUNNING for d in dates) else "")
     return page(dates[0].strftime("%B") + " calendar", f"""
 {head("calendar.html", False)}
 <div class="pagehead"><div class="orn"><i></i></div><span class="caps">The calendar</span>
@@ -327,7 +348,7 @@ def cal(ym):
     {key}
     <div class="days">{days}</div>
   </div>
-  <div class="listview">{listing(ahead or open_days)}</div>
+  <div class="listview">{listing([d for d in (ahead or open_days) if d in BY or d in NOTICES])}</div>
 </div>
 <div class="pocket"><div class="orn"><i></i></div><h2 class="cut">Keep the calendar in your pocket</h2>
   <p>Subscribe once, and every event lives in your own calendar and keeps itself current.</p>
@@ -451,26 +472,36 @@ def my():
 """)
 
 
+def links_of(p, booking=""):
+    return ((f'<a href="tel:{re.sub(r"[^0-9]", "", p["phone"])}">{esc(p["phone"])}</a>' if p["phone"] else "")
+            + (f'<a href="{esc(booking)}">Reserve</a>' if booking else f'<a href="{esc(p["website"])}">Website</a>' if p["website"] else ""))
+
+
 def place_card(p):
+    """A table from the Black Book. The last fact sits on its own line, never broken."""
     facts = " &middot; ".join([esc(", ".join(p["cuisines"][:2]))] + ([p["price"]] if p["price"] else []))
-    where = esc(p["neighborhood"]) if p["walk"] > 20 else f'About {p["walk"]} minutes on foot'      # on its own line, never broken
-    links = ((f'<a href="tel:{re.sub(r"[^0-9]", "", p["phone"])}">{esc(p["phone"])}</a>' if p["phone"] else "")
-             + (f'<a href="{esc(p["book"]["url"])}">Reserve</a>' if p["book"]["url"]
-                else f'<a href="{esc(p["website"])}">Website</a>' if p["website"] else ""))
+    where = esc(p["neighborhood"]) if p["walk"] > 20 else on_foot(p)
     return (f'<div class="biz"><h3 class="cut">{esc(p["name"])}</h3><p>{esc(one_line(p["description"]))}</p>'
-            f'<div class="on">{facts}<br><span class="nb">{where}</span></div><div class="links">{links}</div></div>')
+            f'<div class="on">{facts}<br><span class="nb">{where}</span></div><div class="links">{links_of(p, p["book"]["url"])}</div></div>')
+
+
+def near_card(p):
+    """Coffee, a park, a market, a gym, a dry cleaner: the same card."""
+    return (f'<div class="biz"><h3 class="cut">{esc(p["name"])}</h3><p>{esc(p["line"])}</p>'
+            f'<div class="on">{esc(p["address"])}<br><span class="nb">{on_foot(p)}</span></div><div class="links">{links_of(p)}</div></div>')
 
 
 def neighborhood():
-    folds = "".join(
-        f'<details{" open" if n == 0 else ""} style="--p:{BLEND_POS[n]}"><summary class="cut">{title}</summary>'
-        + "".join(place_card(p) for p in GUIDE if test(p)) + "</details>"
-        for n, (title, test) in enumerate(BANDS))
+    folds = [("Where to eat", "".join(place_card(p) for p in NEAR))]
+    folds += [(title, "".join(near_card(p) for p in EXTRA if p["kind"] == k)) for k, title, one in KINDS]
+    folds += [("Tables worth the ride", "".join(place_card(p) for p in GUIDE if p["walk"] > 20))]
+    folds = "".join(f'<details{" open" if n == 0 else ""} style="--p:{BLEND_POS[n % len(BLEND_POS)]}"><summary class="cut">{title}</summary>{cards}</details>'
+                    for n, (title, cards) in enumerate(folds))
     return page("The neighborhood", f"""
 {head("neighborhood.html", False)}
 <div class="pagehead"><div class="orn"><i></i></div><span class="caps">Resident Experiences</span>
   <h1 class="cut">The neighborhood</h1>
-  <p>Where we send our own guests to eat, nearest first.</p></div>
+  <p>The places we point our own guests to, nearest first.</p></div>
 <div class="folds" style="margin-top:28px">{folds}</div>
 <div class="pocket"><div class="orn"><i></i></div><h2 class="cut">Somewhere in mind</h2>
   <p>The front desk is glad to call ahead for you, or to suggest a table for the evening you have planned.</p>
@@ -649,7 +680,8 @@ def dashboard():
     waits = [("3 requests wait on a leader", "Services", "requests.html"),
              ("Elevator L inspection is up, and comes down Thursday at 2:00 PM", "Notices", "notice-up.html"),
              ("2 messages are new", "Residents", "messages.html"),
-             ("1 certificate runs out within 30 days", "The directory", "directory.html")]
+             ("1 certificate runs out within 30 days", "The directory", "directory.html"),
+             (f"{len(EXTRA)} neighborhood places wait to be confirmed", "Services", hood_file(KINDS[0][0]))]
     hh = next((e for e in AHEAD if e["category"] == "Happy Hour"), None)
     if hh:
         waits.append((f'{esc(hh["title"])} is {"tonight" if hh["d"] == NOW else "on " + long(hh["d"])}', "Happy Hour", "bar.html"))
@@ -771,7 +803,7 @@ def staff_cal(ym):
     cells = "".join(f'<div class="dw">{d}</div>' for d in ("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"))
     cells += "<div></div>" * ((dates[0].weekday() + 1) % 7)
     for d in dates:
-        chips = "".join(f'<a class="n" href="notices.html">{t}</a>' for w, t, s in NOTICES.get(d, []))
+        chips = "".join(f'<a class="n" href="notices.html">{t}</a>' for w, t, s in RUNNING.get(d, []))
         chips += "".join(f'<a href="edit_{file(e)}">{e["start"].replace(":00", "").replace(" ", "").lower()} {esc(e["title"])}</a>' for e in BY.get(d, []))
         if d in asks:
             chips += f'<a class="q" href="request.html">{asks[d]}</a>'
@@ -897,33 +929,59 @@ def blackbook():
     return shell("The Black Book", "Services", crumb("Services", "Black Book"), body)
 
 
-def neighborhood_staff():
-    listed = GUIDE[:14]
-    trs = "".join(
-        f'<tr><td>{sw(p["walk"] <= 20)}</td><td class="t"><b>{esc(p["name"])}</b><small>{esc(", ".join(p["cuisines"][:2]))} &middot; {esc(p["neighborhood"])}</small></td>'
-        f'<td class="n">{p["walk"]} min</td><td class="w">{esc(one_line(p["description"]))}</td><td><a class="lnk" href="#">Edit the line</a></td></tr>'
-        for p in listed)
-    eg = NEAR[0]
+def hood_file(k):
+    return "neighborhood.html" if not k else f"neighborhood-{k}.html"
+
+
+def neighborhood_staff(kind=""):
+    """Services > Neighborhood. One screen per kind: the tables come from the Black Book, the rest are typed here."""
+    tabs = [("", "Where to eat", len(GUIDE))] + [(k, title, sum(1 for p in EXTRA if p["kind"] == k)) for k, title, one in KINDS]
+    tabs = '<div class="tabs loose">' + "".join(f'<a href="{hood_file(k)}"{" class=\"on\"" if k == kind else ""}>{t} <span>{n}</span></a>' for k, t, n in tabs) + "</div>"
+    if kind:
+        title = next(t for k, t, one in KINDS if k == kind)
+        mine = [p for p in EXTRA if p["kind"] == kind]
+        trs = "".join(
+            f'<tr><td>{sw()}</td><td class="t"><b>{esc(p["name"])}</b><small>{esc(p["address"])}</small></td>'
+            f'<td class="n">{esc(p["where"]) if p.get("where") else str(p["walk"]) + " min"}</td><td class="w">{esc(p["line"])}</td>'
+            f'<td><span class="chip draft">To confirm</span></td><td><a class="lnk" href="#">Edit</a><a class="lnk" href="#">Confirm</a></td></tr>' for p in mine)
+        help_ = info(f"A starter list, gathered from public listings on {said(GATHERED)}. Nobody on the team has confirmed these yet. In the working version a place reaches residents only once someone has confirmed it; this mockup shows them all on the resident page so the look can be judged. Walking times are worked out from the address, and are close, not exact.")
+        state = (f'<div class="state"><span><b>{len(mine)}</b> under {title}</span><span><span class="chip draft">{len(mine)} to confirm</span></span>'
+                 '<span class="grow"></span><a href="../live/neighborhood.html">As residents see it</a></div>')
+        listing_ = grid(["Shown", "Place", "On foot", "The line residents read", "", ""], trs)
+        eg = {"small": on_foot(mine[0]), "name": mine[0]["name"], "line": mine[0]["line"]}
+    else:
+        title = "Where to eat"
+        listed = GUIDE[:14]
+        trs = "".join(
+            f'<tr><td>{sw(p["walk"] <= 20)}</td><td class="t"><b>{esc(p["name"])}</b><small>{esc(", ".join(p["cuisines"][:2]))} &middot; {esc(p["neighborhood"])}</small></td>'
+            f'<td class="n">{p["walk"]} min</td><td class="w">{esc(one_line(p["description"]))}</td><td><a class="lnk" href="#">Edit the line</a></td></tr>'
+            for p in listed)
+        help_ = info("The tables come from the Black Book, so nobody types a restaurant twice. This screen only chooses which ones residents see, and the one line they read. The desk's private notes and contacts never leave the Black Book. A place that closes steps back by itself when the Black Book marks it closed. Walking times are worked out from the address, and are close, not exact.")
+        state = (f'<div class="state"><span><b>{len(GUIDE)}</b> places in the Black Book</span><span><span class="chip live">{len(NEAR)} shown to residents</span></span>'
+                 f'<span><span class="chip plain">{len(GUIDE) - len(NEAR)} kept for the desk</span></span><span class="grow"></span><a href="../live/neighborhood.html">As residents see it</a></div>')
+        listing_ = (grid(["Shown", "Place", "On foot", "The line residents read", ""], trs)
+                    + f'<div class="hint">The nearest {len(listed)} of {len(GUIDE)}. <a href="#">Show them all</a></div>')
+        eg = {"small": on_foot(NEAR[0]), "name": NEAR[0]["name"], "line": one_line(NEAR[0]["description"])}
+    what = "".join(f'<option{" selected" if k == kind else ""}>{one}</option>' for k, t, one in KINDS) + "<option>Something else</option>"
     body = f"""
-<div class="h"><h1>The neighborhood</h1>{info("The resident page begins from the Black Book, so nobody types a restaurant twice. This screen only chooses which places residents see, and the one line they read. The desk's private notes and contacts never leave the Black Book. A place that closes steps back by itself when the Black Book marks it closed. Walking times are worked out from the address, and are close, not exact.")}<span class="grow"></span>{serv_seg("Neighborhood")}</div>
-<div class="state"><span><b>{len(GUIDE)}</b> places in the Black Book</span><span><span class="chip live">{len(NEAR)} shown to residents</span></span>
-  <span><span class="chip plain">{len(GUIDE) - len(NEAR)} kept for the desk</span></span><span class="grow"></span><a href="../live/neighborhood.html">As residents see it</a></div>
-{grid(["Shown", "Place", "On foot", "The line residents read", ""], trs)}
-<div class="hint" style="margin-bottom:20px">The nearest {len(listed)} of {len(GUIDE)}. <a href="#">Show them all</a></div>
-<div class="two" style="margin-top:0">
-  <div class="card"><h2>Add something that is not a restaurant {info("A park, a market, a dry cleaner, a gym. It appears on the resident page under its own heading and never enters the Black Book.")}</h2><div class="f">
+<div class="h"><h1>The neighborhood</h1>{help_}<span class="grow"></span>{serv_seg("Neighborhood")}</div>
+{tabs}
+{state}
+{listing_}
+<div class="two">
+  <div class="card"><h2>Add a place {info("Coffee, a park, a market, a gym, a dry cleaner. It appears on the resident page under its own heading. A restaurant is added in the Black Book instead, and arrives here by itself.")}</h2><div class="f">
     <div class="c6"><label class="lab">Name</label><input class="in" autocapitalize="words"></div>
-    <div class="c6"><label class="lab">What it is</label><select class="in"><option>A park or a walk</option><option>Coffee</option><option>A market or a shop</option><option>Fitness and wellness</option><option>A service</option><option>Something to see</option></select></div>
+    <div class="c6"><label class="lab">What it is</label><select class="in">{what}</select></div>
     <div class="c6"><label class="lab">Address {info("The walking time works itself out from this.")}</label><input class="in" autocapitalize="words"></div>
     <div class="c6"><label class="lab">Website</label><input class="in" type="url" inputmode="url" autocapitalize="none"></div>
     <div class="c12"><label class="lab">One line, as you would say it to a resident</label><textarea class="in short" autocapitalize="sentences"></textarea></div>
     <div class="c12"><button class="b pri">Add it</button></div>
   </div></div>
-  <div class="card"><h2>As residents see it</h2><div class="pv"><div><small>About {eg["walk"]} minutes on foot</small><b>{esc(eg["name"])}</b>
-    <em style="text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:400;line-height:1.5">{esc(one_line(eg["description"]))}</em></div></div></div>
+  <div class="card"><h2>As residents see it</h2><div class="pv"><div><small>{esc(eg["small"])}</small><b>{esc(eg["name"])}</b>
+    <em style="text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:400;line-height:1.5">{esc(eg["line"])}</em></div></div></div>
 </div>
 """
-    return shell("The neighborhood", "Services", crumb("Services", "Neighborhood"), body)
+    return shell("The neighborhood", "Services", crumb("Services", "Neighborhood", title), body)
 
 
 def pages():
@@ -1223,6 +1281,8 @@ if __name__ == "__main__":
     for e in EVENTS:
         write(OUT_ADMIN, "edit_" + file(e), editor(e))
     write(OUT_ADMIN, "edit-next.html", editor(NEXT))         # for the cover
+    for k, title, one in KINDS:
+        write(OUT_ADMIN, hood_file(k), neighborhood_staff(k))
     bm.shell, bm.serv_seg = shell, serv_seg                  # the sample staff screens, under this menu
     for name, fn in (("event.html", bm.event), ("notices.html", bm.notices), ("notice.html", bm.notice), ("notice-up.html", bm.notice_up),
                      ("staff.html", bm.staff), ("requests.html", bm.requests), ("request.html", bm.request_one), ("directory.html", bm.directory)):

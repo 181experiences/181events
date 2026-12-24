@@ -1,0 +1,31 @@
+{
+  "note": "A starter list for the neighborhood page, beyond restaurants. Gathered December 23, 2026 from public listings (the East Cut neighborhood directory, the Ferry Plaza market's own page, and business listings). Nobody on the team has confirmed any of it yet: names, addresses and phone numbers want a look before a resident sees them. The map points are close guesses from the address, good enough for a walking time that says 'about'.",
+  "gathered": "2026-12-23",
+  "places": [
+    {"kind": "coffee", "name": "Andytown Coffee Roasters", "address": "181 Fremont Street, park level", "lat": 37.789788, "lon": -122.395356, "where": "In our own building", "line": "Coffee, pastries and breakfast sandwiches, without leaving the building.", "phone": "(415) 375-5984", "website": "https://www.andytownsf.com"},
+    {"kind": "coffee", "name": "Blue Bottle Cafe", "address": "250 Howard Street", "lat": 37.7903, "lon": -122.3939, "line": "Pour-over coffee and espresso at the foot of Park Tower.", "phone": "", "website": "https://bluebottlecoffee.com"},
+    {"kind": "coffee", "name": "Q Specialty Coffee", "address": "405 Howard Street", "lat": 37.7887, "lon": -122.3967, "line": "A specialty coffee bar on Howard Street, open every day.", "phone": "", "website": "https://www.qspecialtycoffee.com"},
+    {"kind": "coffee", "name": "Philz Coffee", "address": "300 Folsom Street", "lat": 37.7888, "lon": -122.3932, "line": "Each cup blended and poured to order.", "phone": "(415) 230-6359", "website": "https://www.philzcoffee.com"},
+    {"kind": "coffee", "name": "Saint Frank Coffee", "address": "120 Folsom Street", "lat": 37.7904, "lon": -122.3912, "line": "The Polk Street cafe's second home, on the ground floor of the MIRA building.", "phone": "", "website": "https://www.saintfrankcoffee.com"},
+    {"kind": "coffee", "name": "Bluestone Lane", "address": "420 Folsom Street", "lat": 37.7872, "lon": -122.3945, "line": "An Australian-style cafe with brunch served all day.", "phone": "", "website": "https://bluestonelane.com"},
+
+    {"kind": "parks", "name": "Salesforce Park", "address": "On the roof of the Transit Center", "lat": 37.7897, "lon": -122.3962, "where": "From our own park level", "line": "More than five acres of gardens and a walking loop, above the street.", "phone": "", "website": "https://salesforcetransitcenter.com/salesforce-park"},
+    {"kind": "parks", "name": "The Crossing at East Cut", "address": "Howard Street at Beale", "lat": 37.7900, "lon": -122.3930, "line": "Pickleball courts to reserve, a beer garden, and something on most weekends.", "phone": "", "website": "https://www.theeastcut.org"},
+    {"kind": "parks", "name": "Rincon Park", "address": "The Embarcadero at Folsom Street", "lat": 37.7912, "lon": -122.3893, "line": "A lawn on the waterfront beneath the Bay Bridge, beside the great bow and arrow.", "phone": "", "website": ""},
+    {"kind": "parks", "name": "The Embarcadero", "address": "The waterfront, from Howard Street", "lat": 37.7925, "lon": -122.3915, "line": "A level walk along the water: north to the Ferry Building, south to the ballpark.", "phone": "", "website": ""},
+    {"kind": "parks", "name": "Emerald Park", "address": "Harrison Street, on Rincon Hill", "lat": 37.7866, "lon": -122.3920, "line": "A small, fenced green, closed at night.", "phone": "", "website": ""},
+    {"kind": "parks", "name": "Guy Place Mini Park", "address": "Guy Place, off First Street", "lat": 37.7862, "lon": -122.3945, "line": "A pocket garden with seating, tucked behind First Street.", "phone": "", "website": ""},
+
+    {"kind": "markets", "name": "Woodlands Market", "address": "203 Folsom Street", "lat": 37.7896, "lon": -122.3922, "line": "The neighborhood grocer and deli, with a pet shop beside it. Open every day.", "phone": "(415) 356-4000", "website": "https://www.woodlandsmarket.com"},
+    {"kind": "markets", "name": "Ferry Plaza Farmers Market", "address": "The Ferry Building", "lat": 37.7955, "lon": -122.3937, "line": "Tuesdays and Thursdays from 10:00 AM to 2:00 PM, and Saturdays from 8:00 AM to 2:00 PM, all year.", "phone": "", "website": "https://foodwise.org"},
+    {"kind": "markets", "name": "Ferry Building Marketplace", "address": "The Ferry Building", "lat": 37.7955, "lon": -122.3937, "line": "Bakers, cheesemongers, butchers and wine merchants under one long roof.", "phone": "", "website": "https://www.ferrybuildingmarketplace.com"},
+
+    {"kind": "gyms", "name": "Fitness SF Transbay", "address": "425 Mission Street, in the Transit Center", "lat": 37.7897, "lon": -122.3968, "line": "A full club with two class studios, the largest of its family.", "phone": "", "website": "https://www.fitnesssf.com"},
+    {"kind": "gyms", "name": "Pvolve", "address": "301 Howard Street", "lat": 37.7899, "lon": -122.3942, "line": "Low-impact classes for strength, mobility and balance.", "phone": "", "website": "https://studios.pvolve.com/san-francisco-soma"},
+    {"kind": "gyms", "name": "CorePower Yoga", "address": "215 Fremont Street", "lat": 37.7890, "lon": -122.3944, "line": "Heated yoga and sculpt classes, on our own street.", "phone": "", "website": "https://www.corepoweryoga.com"},
+    {"kind": "gyms", "name": "Equinox", "address": "320 Mission Street", "lat": 37.7908, "lon": -122.3967, "line": "A members' club with classes, training and a full floor of equipment.", "phone": "(415) 228-0024", "website": "https://www.equinox.com"},
+
+    {"kind": "cleaners", "name": "Shine Cleaners", "address": "216 Beale Street", "lat": 37.7896, "lon": -122.3938, "line": "Dry cleaning and garment care, on Beale Street.", "phone": "(415) 777-5678", "website": ""},
+    {"kind": "cleaners", "name": "Mulberrys Garment Care", "address": "244 Townsend Street", "lat": 37.7776, "lon": -122.3942, "line": "Dry cleaning and laundry, with pickup and delivery.", "phone": "(415) 546-0629", "website": "https://www.mulberryscleaners.com"}
+  ]
+}
